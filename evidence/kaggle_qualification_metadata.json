@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-12-15T16:12:19+08:00",
+  "dataset_ref": "patelris/crop-yield-prediction-dataset",
+  "dataset_url": "https://www.kaggle.com/datasets/patelris/crop-yield-prediction-dataset",
+  "title": "🌾 Crop Yield Prediction Dataset",
+  "creator": "Rishi Patel",
+  "current_version": 7,
+  "last_updated": "2026-05-18T12:15:37.357Z",
+  "medal_url": "/static/images/medals/datasets/goldl@2x.png",
+  "medal": "gold",
+  "license": "World Bank Dataset Terms of Use",
+  "download_count": 68955,
+  "vote_count": 361,
+  "code_count": 86,
+  "total_bytes": 7614113,
+  "expected_row_count": 28242,
+  "qualification_checks": {
+    "has_kaggle_medal": true,
+    "updated_within_one_year_of_2026_12_15": true,
+    "raw_rows_at_least_10000": true,
+    "numeric_direction": true
+  }
+}
