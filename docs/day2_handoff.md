@@ -30,12 +30,16 @@
 
 ## 成员 B 请先复核
 
-- [ ] 读取 `data/processed/crop_yield_clean.csv`，确认为 13,130 行、7 列。
-- [ ] 确认主键 `area + crop + year` 无重复。
-- [ ] 确认缺失单元格为 0。
-- [ ] 确认读数与 `docs/data_dictionary.md` 的字段名、单位说明一致。
-- [ ] 在读取层统一把物理列 `area` 映射为 `docs/requirements.md` 的逻辑字段 `country`，不要在各脚本重复改名。
-- [ ] 如需核对温度均值，可查看 `temperature_aggregation_audit.csv`。
+- [x] 读取 `data/processed/crop_yield_clean.csv`，确认为 13,130 行、7 列。
+- [x] 确认主键 `area + crop + year` 无重复。
+- [x] 确认缺失单元格为 0。
+- [x] 确认读数与 `docs/data_dictionary.md` 的字段名、单位说明一致。
+- [x] 在读取层统一把物理列 `area` 映射为 `docs/requirements.md` 的逻辑字段 `country`，不要在各脚本重复改名。
+- [x] 如需核对温度均值，可查看 `temperature_aggregation_audit.csv`。
+
+成员 B 已于 2026-12-16 独立复核以上各项：冻结文件哈希与交接记录一致，单产、降雨、农药和气温均逐值回到原始来源重算；`area -> country` 映射集中在 `src/data_access.py`。机器可读检查见 `reports/tables/eda_review_checks.csv`（45 项记录，39 PASS、4 INFO、2 WARNING、0 FAIL）。
+
+复核新增一项需同步给成员 A 的数据事实：数据跨度为 1990–2013，但实际只有 23 个不同年份，**2003 年完全缺失**。原因是原始 `rainfall.csv` 没有 2003 年记录，发布者 `yield_df.csv` 和冻结表也都没有 2003 年；这不是清洗脚本误删。数据字典的年份范围无需改变，但后续时间序列、切分说明和报告必须明确“23 个有记录年份，2003 缺口”，不要插值伪造该年。该问题已记录在 `docs/eda_notes.md` 与共享设计日志中。
 
 ## 成员 B 第二日产出
 

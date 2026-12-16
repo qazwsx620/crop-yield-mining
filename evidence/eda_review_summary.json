@@ -1,0 +1,13 @@
+{
+  "reviewed_at": "2026-12-16T20:19:26+08:00",
+  "reviewer": "成员 B",
+  "input_file": "data/processed/crop_yield_clean.csv",
+  "sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+  "checks_total": 45,
+  "checks_passed": 39,
+  "checks_info": 4,
+  "checks_warning": 2,
+  "checks_failed": 0,
+  "all_hard_checks_passed": true,
+  "output": "reports/tables/eda_review_checks.csv"
+}

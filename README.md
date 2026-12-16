@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 1 天任务已完成，成员 A 的第 2 天任务已完成**。原始数据、资格证据、研究问题确认、需求与接口约定、功能模块与数据流图、参考文献、清洗数据 v1、数据字典、数据质量表和第二天交接单均已建立。
+当前状态：**成员 A 与成员 B 的第 2 天任务均已完成**。成员 A 提供冻结清洗数据 v1 和质量文件；成员 B 已独立复核并通过五张核心 EDA 图、三条主要发现和两条数据限制完成分析交接。第一天和第二天交付均已入库。
 
 ## 当前进度
 
@@ -19,6 +19,10 @@
 - [x] 识别并处理降雨中的 6 个 `..` 无效值
 - [x] 验证清洗数据为 13,130 条唯一记录、0 缺失、0 重复键
 - [x] 生成数据质量表、描述统计、温度聚合审计和数据字典
+- [x] 成员 B 独立复核冻结表：45 项检查，39 PASS、4 INFO、2 WARNING、0 FAIL
+- [x] 在共享读取层统一把物理列 `area` 映射为逻辑字段 `country`
+- [x] 成员 B 完成五张核心 EDA 图、六张支撑表、三条主要发现和两条数据限制
+- [x] 发现并记录 2003 年因原始降雨表无记录而完全缺失，图表不插值
 
 ## 项目结构
 
@@ -64,6 +68,13 @@ crop_yield_project/
 - 温度聚合审计：`reports/tables/temperature_aggregation_audit.csv`
 - 清洗数据清单：`evidence/clean_data_manifest.json`
 - 第二日交接单：`docs/day2_handoff.md`
+- 独立复核脚本：`src/02_review_clean_data.py`
+- 成员 B 集中读取层：`src/data_access.py`
+- EDA 主脚本：`src/03_eda.py`
+- EDA 口径、发现与限制：`docs/eda_notes.md`
+- 五张核心 EDA 图：`reports/figures/eda_crop_distribution.png`、`eda_year_trend.png`、`eda_country_differences.png`、`eda_climate_relationships.png`、`eda_quality_summary.png`
+- 复核证据：`reports/tables/eda_review_checks.csv`、`evidence/eda_review_summary.json`
+- EDA 运行摘要：`evidence/eda_run_summary.json`
 
 ## 复现数据准备
 
@@ -89,5 +100,5 @@ python src/01_clean_data.py
 
 ## 下一日目标
 
-第三天成员 A 冻结低产标签与时间切分，跑通逻辑回归和随机森林基线，并按 `docs/requirements.md` 第 5 节落实物理字段映射与预测接口。成员 B 使用清洗数据 v1 完成核心探索性分析，不得各自修改原始或清洗数据。
+第三天成员 A 在训练集内按作物确定低产阈值，冻结标签与按年切分，跑通逻辑回归和随机森林基线，并按 `docs/requirements.md` 第 5 节落实预测接口。成员 B 使用已复核的冻结数据 v1 和 EDA 结论，在训练期内准备国家画像聚类与关联规则，不各自修改原始或清洗数据。
 

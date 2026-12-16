@@ -1,0 +1,5 @@
+feature,iqr_group,observations,low_flag_count,high_flag_count,high_flag_pct,retained_in_frozen_data
+yield_hg_per_ha,crop,13130,0,403,3.0693069306930694,True
+rainfall_mm_per_year,all,13130,0,207,1.5765422696115767,True
+pesticides_tonnes,all,13130,0,1936,14.744859101294743,True
+avg_temp,all,13130,0,0,0.0,True

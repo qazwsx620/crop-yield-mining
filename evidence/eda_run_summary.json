@@ -1,0 +1,78 @@
+{
+  "input": "data/processed/crop_yield_clean.csv",
+  "logical_mapping": {
+    "area": "country"
+  },
+  "rows": 13130,
+  "columns_after_read_layer": [
+    "country",
+    "crop",
+    "year",
+    "yield_hg_per_ha",
+    "rainfall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp"
+  ],
+  "crop_median_min": {
+    "crop": "Sorghum",
+    "median_hg_per_ha": 12333.0
+  },
+  "crop_median_max": {
+    "crop": "Potatoes",
+    "median_hg_per_ha": 161890.0
+  },
+  "crop_median_ratio_max_to_min": 13.126570988405092,
+  "year_1990": {
+    "records": 515,
+    "countries": 85,
+    "median_yield_hg_per_ha": 35159.0,
+    "median_crop_relative_yield": 0.8637828571428572
+  },
+  "year_2013": {
+    "records": 592,
+    "countries": 101,
+    "median_yield_hg_per_ha": 49184.0,
+    "median_crop_relative_yield": 1.2066399659030584
+  },
+  "median_yield_change_1990_to_2013": 0.3989021303222504,
+  "crop_relative_median_change_1990_to_2013": 0.39692511367298144,
+  "fixed_panel_change_1990_to_2013": 0.3552818828680897,
+  "fixed_panel_country_crop_pairs": 507,
+  "missing_calendar_years": [
+    2003
+  ],
+  "yearly_records_min": 515,
+  "yearly_records_max": 593,
+  "country_adjusted_index_min": {
+    "country": "Botswana",
+    "value": 0.29145382307629936
+  },
+  "country_adjusted_index_max": {
+    "country": "Belgium",
+    "value": 3.456051976890022
+  },
+  "spearman_crop_relative": {
+    "rainfall_mm_per_year": -0.025,
+    "avg_temp": -0.318,
+    "log10_pesticides_tonnes": 0.465
+  },
+  "figures": [
+    "eda_crop_distribution.png",
+    "eda_year_trend.png",
+    "eda_country_differences.png",
+    "eda_climate_relationships.png",
+    "eda_quality_summary.png"
+  ],
+  "tables": [
+    "eda_crop_summary.csv",
+    "eda_year_summary.csv",
+    "eda_country_summary.csv",
+    "eda_climate_correlations.csv",
+    "eda_climate_bins.csv",
+    "eda_quality_flags.csv"
+  ],
+  "review_evidence": [
+    "eda_review_checks.csv",
+    "evidence/eda_review_summary.json"
+  ]
+}

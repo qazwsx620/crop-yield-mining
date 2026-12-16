@@ -1,0 +1,46 @@
+check_id,section,check,expected,observed,status,notes
+R01,schema,central logical-name mapping,area -> country; other columns unchanged,logical view equals physical view after one rename,PASS,Mapping exists only in src/data_access.py.
+R02,schema,physical columns,"['area', 'crop', 'year', 'yield_hg_per_ha', 'rainfall_mm_per_year', 'pesticides_tonnes', 'avg_temp']","['area', 'crop', 'year', 'yield_hg_per_ha', 'rainfall_mm_per_year', 'pesticides_tonnes', 'avg_temp']",PASS,Frozen CSV follows the data dictionary.
+R03,shape,rows x columns,13130 x 7,13130 x 7,PASS,Includes header check through pandas parsing.
+R04,schema,integer columns,"['year', 'yield_hg_per_ha']","['year', 'yield_hg_per_ha']",PASS,Year and yield parse as integers; source-level columns parse as floats.
+R05,schema,numeric columns parsed as numeric,all four numeric fields numeric,all four numeric fields numeric,PASS,No numeric text placeholders remain in the frozen table.
+R06,integrity,SHA-256 against manifest,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11,PASS,Independently hashes the frozen CSV bytes.
+R07,integrity,hash also recorded in dictionary and handoff,same digest in both documents,same digest in both documents,PASS,Detects documentation drift from the frozen artifact.
+R08,keys,duplicate area-crop-year keys,0,0,PASS,Composite primary key must be unique.
+R09,missing,missing cells,0,0,PASS,Includes categorical and numeric columns.
+R10,labels,country and crop text is trimmed and non-empty,no surrounding whitespace or empty labels,trimmed and non-empty,PASS,Join labels were normalized consistently.
+R11,coverage,countries,101,101,PASS,Distinct normalized area labels.
+R12,coverage,crops,10,10,PASS,Distinct crop labels.
+R13,coverage,distinct recorded years,23,23,PASS,"Min-to-max span is 24 calendar years, so one year is absent."
+R14,coverage,year minimum and maximum,1990-2013,1990-2013,PASS,Observed endpoints match the contract.
+R15,coverage,calendar years absent inside 1990-2013,no gaps expected for a continuous annual panel,[2003],WARNING,"2003 is absent because rainfall.csv has no Year=2003 rows; record as a limitation, not a cleaning mismatch."
+R16,values,all numeric values finite,no NaN or infinity,finite,PASS,Missingness was removed before freeze.
+R17,values,plausible sign constraints,yield > 0; rainfall >= 0; pesticides > 0,constraints satisfied,PASS,No non-positive yield or pesticide values; no negative rainfall.
+R18-rainfall_mm_per_year,structure,rainfall_mm_per_year constant within area-year,1,1,PASS,National-year variables are shared by all crops in that country-year.
+R18-pesticides_tonnes,structure,pesticides_tonnes constant within area-year,1,1,PASS,National-year variables are shared by all crops in that country-year.
+R18-avg_temp,structure,avg_temp constant within area-year,1,1,PASS,National-year variables are shared by all crops in that country-year.
+S01,raw_yield,source key uniqueness,0,0,PASS,raw yield.csv has one normalized key per observation.
+S02,raw_yield,all frozen yields reproduce from yield.csv,"13,130 exact matches",13130 matched; 0 mismatches,PASS,Compared after trimming text labels and numeric conversion only.
+S03a,raw_rainfall,empty rainfall strings before parsing,774,774,PASS,Counted from text-preserving raw read.
+S03b,raw_rainfall,literal double-dot rainfall values,6,6,PASS,Pandas numeric conversion silently maps these literals to missing; they must not be treated as numeric.
+S04a,raw_rainfall,available normalized area-year keys unique,0,0,PASS,Dropping missing numeric rainfall leaves unique climate keys.
+S04b,raw_rainfall,raw rows in missing calendar year 2003,0,0,PASS,No 2003 key survives even before joining; explains the annual gap.
+S05,raw_rainfall,all frozen area-year rainfall values reproduce,2250 exact area-year matches,2250 matched; 0 mismatches,PASS,Compared on unique area-year pairs because the variable is national-year shared.
+S06,raw_pesticides,available area-year keys unique,0,0,PASS,Raw pesticides table is unique on its normalized key.
+S07,raw_pesticides,all frozen area-year pesticide values reproduce,2250 exact area-year matches,2250 matched; 0 mismatches,PASS,No per-crop expansion before comparison.
+S08,raw_temperature,missing avg_temp rows before aggregation,2547,2547,PASS,Missing values count as missing temperature observations and are not imputed.
+S09,raw_temperature,all frozen temperatures equal raw area-year arithmetic mean,2250 exact area-year matches,2250 matched; 0 mismatches,PASS,Recomputed independently on non-missing raw records.
+S10,raw_temperature,raw valid temperature records per used area-year,documented aggregation distribution,mean=1.9711; max=22; multi-record pairs=598,INFO,Confirms why direct merge on raw temp.csv would duplicate crop rows.
+S11,raw_temperature,valid raw temperature groups in 1990-2013,documented full-window audit,3288 groups; 936 multi-record groups,INFO,"Full-window count is larger than the 2,250 pairs used by the final joined table."
+S12,publisher_reference,published rows,28242,28242,PASS,Raw publisher CSV intentionally retained unchanged.
+S13,publisher_reference,unique normalized publisher keys,13130,13130,PASS,"Explains 15,112 repeated-key surplus rows."
+S14,publisher_reference,repeated-key surplus rows,15112,15112,PASS,Caused by multiple temperature records per country-year.
+S15,publisher_reference,non-temperature fields constant within publisher key,at most one distinct yield/rainfall/pesticide per key,at most one distinct yield/rainfall/pesticide per key,PASS,Only avg_temp varies among repeated rows.
+S16,publisher_reference,keys equal publisher aggregate,"13,130 identical keys",identical,PASS,Compares normalized key tuples after sorting; dtype metadata is ignored.
+S17-yield_hg_per_ha,publisher_reference,yield_hg_per_ha matches publisher aggregate,max absolute difference 0,max absolute difference 0,PASS,Publisher temperatures are averaged; other fields are constant within key.
+S17-rainfall_mm_per_year,publisher_reference,rainfall_mm_per_year matches publisher aggregate,max absolute difference 0,max absolute difference 0,PASS,Publisher temperatures are averaged; other fields are constant within key.
+S17-pesticides_tonnes,publisher_reference,pesticides_tonnes matches publisher aggregate,max absolute difference 0,max absolute difference 0,PASS,Publisher temperatures are averaged; other fields are constant within key.
+S17-avg_temp,publisher_reference,avg_temp matches publisher aggregate,max absolute difference 0,max absolute difference 3.55e-15,PASS,Publisher temperatures are averaged; other fields are constant within key.
+D01,descriptive,yearly observation range,reported in EDA,515 in 1990 to 593 in 2012,INFO,Annual sample size is not constant.
+D02,descriptive,countries represented in first and last year,85 in 1990 to 101 in 2013,85 in 1990; 101 in 2013,INFO,Country coverage expands over time.
+D03,descriptive,distinct observed years and missing calendar year,23 recorded years; 2003 absent,23 recorded; absent=[2003],WARNING,Time-series plots must show the gap rather than fabricate a 2003 point.
