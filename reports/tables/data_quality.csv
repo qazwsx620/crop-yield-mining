@@ -1,0 +1,37 @@
+section,metric,value,status,notes
+input,yield_rows,56717,INFO,Raw yield.csv
+input,rainfall_rows,6727,INFO,Raw rainfall.csv
+input,pesticides_rows,4349,INFO,Raw pesticides.csv
+input,temperature_rows,71311,INFO,Raw temp.csv
+input,published_yield_df_rows,28242,WARNING,Contains repeated area-crop-year keys caused by multiple temperature rows
+missing,rainfall_empty_or_na_before_numeric_parse,774,INFO,Cells already parsed by pandas as missing
+missing,rainfall_invalid_dotdot_literals,6,WARNING,Literal '..' values occur for Bahamas in 1990 and 1991
+missing,rainfall_numeric_missing_total,780,WARNING,Empty or non-numeric rainfall values excluded by availability join
+missing,temperature_missing_values,2547,WARNING,Missing avg_temp rows excluded before country-year mean
+missing,yield_invalid_values,0,PASS,All yield values numeric
+missing,pesticides_invalid_values,0,PASS,All pesticide values numeric
+cleaning,rainfall_area_names_with_surrounding_whitespace,1,WARNING,South Korea had a trailing space and was stripped before joins
+join,yield_after_label_normalization,56717,INFO,Yield records available before joins
+join,yield_plus_rainfall,25385,INFO,Inner join on area and year
+join,yield_plus_rainfall_plus_pesticides,18949,INFO,Inner join on area and year
+join,final_rows_after_temperature_merge,13130,PASS,Inner join on area and year after temperature aggregation
+temperature,rows_in_raw_temp_for_1990_2013,8280,INFO,Raw temperature rows in the final analysis year window
+temperature,aggregated_groups_in_1990_2013,3288,INFO,Unique country-year groups with at least one valid temperature
+temperature,multi_record_groups_in_1990_2013,936,WARNING,Same country-year has multiple valid temperature values
+temperature,country_year_pairs_used_in_clean_data,2250,INFO,Unique area-year pairs in cleaned dataset
+temperature,mean_valid_temperature_records_per_used_pair,1.9711,INFO,Arithmetic mean used for avg_temp
+temperature,max_valid_temperature_records_per_used_pair,22,INFO,Maximum raw valid observations contributing to one mean
+output,final_rows,13130,PASS,"Expected 13,130"
+output,country_count,101,PASS,Expected 101
+output,crop_count,10,PASS,Expected 10
+output,year_range,1990-2013,PASS,Expected 1990-2013
+output,duplicate_area_crop_year_keys,0,PASS,Zero duplicates on the analysis key
+output,missing_cells,0,PASS,Complete numeric analysis table
+reference_check,published_yield_df_unique_keys,13130,WARNING,"Publisher file expands 13,130 keys to 28,242 rows"
+reference_check,published_yield_df_duplicate_key_surplus,15112,WARNING,Same area-crop-year repeated due to temperature source rows
+reference_check,clean_matches_publisher_file_after_mean_aggregation,True,PASS,All keys and four numeric values match after whitespace normalization
+outlier,yield_hg_per_ha_iqr_outliers,403,WARNING,group=crop; low=0; high=403; pct=3.07%; retained
+outlier,rainfall_mm_per_year_iqr_outliers,207,WARNING,group=all; low=0; high=207; pct=1.58%; retained
+outlier,pesticides_tonnes_iqr_outliers,1936,WARNING,group=all; low=0; high=1936; pct=14.74%; retained
+outlier,avg_temp_iqr_outliers,0,WARNING,group=all; low=0; high=0; pct=0.0%; retained
+output,clean_csv_sha256,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11,INFO,675304 bytes

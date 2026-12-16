@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**第 1 天任务已完成**。原始数据、资格证据、来源说明、设计日志和待成员 B 确认的研究问题均已建立。
+当前状态：**第 2 天任务已完成**。原始数据、资格证据、清洗数据 v1、数据字典、数据质量表和第二天交接单均已建立。
 
 ## 当前进度
 
@@ -13,6 +13,11 @@
 - [x] 核验 `yield_df.csv` 为 28,242 条、101 个国家、10 种作物
 - [x] 建立项目目录和共享设计日志
 - [ ] 与成员 B 确认三个研究问题、目录命名和下一步交接
+- [x] 从四张原始表重建并冻结清洗数据 v1
+- [x] 将温度按国家—年份取非缺失记录算术平均
+- [x] 识别并处理降雨中的 6 个 `..` 无效值
+- [x] 验证清洗数据为 13,130 条唯一记录、0 缺失、0 重复键
+- [x] 生成数据质量表、描述统计、温度聚合审计和数据字典
 
 ## 项目结构
 
@@ -37,7 +42,7 @@ crop_yield_project/
 └─ README.md
 ```
 
-## 第一日核心文件
+## 核心文件
 
 - 数据来源说明：`docs/data_source.md`
 - 三个待确认研究问题：`docs/research_questions.md`
@@ -47,24 +52,38 @@ crop_yield_project/
 - 资格核验合并图：`evidence/kaggle_qualification_evidence.png`
 - 自动核验结果：`evidence/kaggle_qualification_metadata.json`
 - 原始文件哈希和结构：`evidence/raw_data_manifest.json`
+- 清洗后数据：`data/processed/crop_yield_clean.csv`
+- 清洗脚本：`src/01_clean_data.py`
+- 数据字典：`docs/data_dictionary.md`
+- 数据质量表：`reports/tables/data_quality.csv`
+- 描述统计：`reports/tables/feature_summary.csv`
+- 温度聚合审计：`reports/tables/temperature_aggregation_audit.csv`
+- 清洗数据清单：`evidence/clean_data_manifest.json`
+- 第二日交接单：`docs/day2_handoff.md`
 
-## 复现第一日检查
+## 复现数据准备
 
-项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库，生成合并证据图还需要 Pillow。
+项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy。
 
 ```bash
+python -m pip install -r requirements.txt
 python src/00_capture_kaggle_evidence.py
 python src/00_validate_raw_data.py
 python src/00_build_qualification_evidence.py
+python src/01_clean_data.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
 
 ## 数据口径
 
-`data/raw/` 保持原始状态，不在原文件上修改。后续清洗结果统一写入 `data/processed/crop_yield_clean.csv`。目前确认的关键质量问题是 `yield_df.csv` 有 28,242 行，但只有 13,130 个唯一“国家—作物—年份”键；第二天应基于原始文件确认重复来源并形成可复现的清洗脚本。
+`data/raw/` 保持原始状态，不在原文件上修改。清洗数据 v1 位于 `data/processed/crop_yield_clean.csv`，粒度为一行对应一个“国家—作物—年份”组合。
+
+清洗结果：13,130 条、101 个国家、10 种作物、1990 至 2013 年，缺失单元格为 0，主键重复为 0。SHA-256 为 `3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11`。
+
+发布者的 `yield_df.csv` 有 28,242 行，但只有 13,130 个唯一国家—作物—年份键。差异来自同一国家—年份的多条温度记录；本项目的 v1 按有效温度取平均，再与单产、降雨和农药数据合并，逐值复核后与发布者数据聚合结果一致。
 
 ## 下一日目标
 
-第二天由成员 A 完成清洗脚本、清洗后数据、数据字典和数据质量表。成员 B 使用同一数据口径完成核心探索性分析，不得各自修改原始数据。
+第三天成员 A 冻结低产标签与时间切分，并跑通逻辑回归和随机森林基线。成员 B 使用清洗数据 v1 完成核心探索性分析并补充设计材料，不得各自修改原始或清洗数据。
 

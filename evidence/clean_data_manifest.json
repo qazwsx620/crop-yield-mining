@@ -1,0 +1,71 @@
+{
+  "output_file": "data/processed/crop_yield_clean.csv",
+  "rows": 13130,
+  "columns": [
+    "area",
+    "crop",
+    "year",
+    "yield_hg_per_ha",
+    "rainfall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp"
+  ],
+  "primary_key": [
+    "area",
+    "crop",
+    "year"
+  ],
+  "sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+  "size_bytes": 675304,
+  "join_funnel": {
+    "yield": 56717,
+    "yield_plus_rainfall": 25385,
+    "yield_plus_rainfall_plus_pesticides": 18949,
+    "final": 13130
+  },
+  "validation": {
+    "rows_equal_13130": true,
+    "countries_equal_101": true,
+    "crops_equal_10": true,
+    "year_range_1990_2013": true,
+    "no_duplicate_keys": true,
+    "no_missing_cells": true,
+    "matches_publisher_yield_df_after_mean_aggregation": true
+  },
+  "policies": {
+    "rainfall_invalid_literal": "'..' converted to missing and excluded",
+    "temperature_aggregation": "Arithmetic mean of non-missing avg_temp rows by area and year",
+    "country_labels": "Leading and trailing whitespace stripped",
+    "outliers": "Flagged in data_quality.csv and feature_summary.csv; not removed"
+  },
+  "outliers": {
+    "yield_hg_per_ha": {
+      "group": "crop",
+      "low": 0,
+      "high": 403,
+      "total": 403,
+      "pct": 3.07
+    },
+    "rainfall_mm_per_year": {
+      "group": "all",
+      "low": 0,
+      "high": 207,
+      "total": 207,
+      "pct": 1.58
+    },
+    "pesticides_tonnes": {
+      "group": "all",
+      "low": 0,
+      "high": 1936,
+      "total": 1936,
+      "pct": 14.74
+    },
+    "avg_temp": {
+      "group": "all",
+      "low": 0,
+      "high": 0,
+      "total": 0,
+      "pct": 0.0
+    }
+  }
+}

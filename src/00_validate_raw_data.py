@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 
 
@@ -9,6 +10,18 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 EVIDENCE_DIR = PROJECT_ROOT / "evidence"
 ZIP_PATH = RAW_DIR / "crop-yield-prediction-dataset-v7.zip"
 EXPECTED_ROWS = 28_242
+NUMERIC_COLUMNS = {
+    "yield.csv": ["Value"],
+    "rainfall.csv": ["average_rain_fall_mm_per_year"],
+    "pesticides.csv": ["Value"],
+    "temp.csv": ["avg_temp"],
+    "yield_df.csv": [
+        "hg/ha_yield",
+        "average_rain_fall_mm_per_year",
+        "pesticides_tonnes",
+        "avg_temp",
+    ],
+}
 
 
 def sha256(path):
@@ -25,10 +38,31 @@ def inspect_csv(path):
         rows = list(reader)
     headers = rows[0]
     data_rows = rows[1:]
+    stripped_headers = [header.strip() for header in headers]
     missing_cells = sum(
         1 for row in data_rows for value in row if value.strip() == ""
     )
     duplicate_rows = len(data_rows) - len({tuple(row) for row in data_rows})
+    numeric_missing = {}
+    non_numeric_tokens = {}
+    for column in NUMERIC_COLUMNS.get(path.name, []):
+        index = stripped_headers.index(column)
+        missing_count = 0
+        invalid_tokens = {}
+        for row in data_rows:
+            raw_value = row[index].strip()
+            try:
+                number = float(raw_value)
+                is_valid = math.isfinite(number)
+            except ValueError:
+                is_valid = False
+            if not is_valid:
+                missing_count += 1
+                key = raw_value if raw_value else "<empty>"
+                invalid_tokens[key] = invalid_tokens.get(key, 0) + 1
+        numeric_missing[column] = missing_count
+        if invalid_tokens:
+            non_numeric_tokens[column] = invalid_tokens
     return {
         "file": path.name,
         "size_bytes": path.stat().st_size,
@@ -37,6 +71,8 @@ def inspect_csv(path):
         "column_count": len(headers),
         "columns": headers,
         "missing_cells": missing_cells,
+        "numeric_missing_cells": numeric_missing,
+        "non_numeric_tokens": non_numeric_tokens,
         "exact_duplicate_rows": duplicate_rows,
         "data_rows": data_rows,
     }
