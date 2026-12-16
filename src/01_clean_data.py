@@ -567,6 +567,17 @@ def main():
     quality.to_csv(QUALITY_PATH, index=False, encoding="utf-8")
 
     clean_manifest = {
+        "frozen_version": "v1",
+        "generated_on": "2026-12-16",
+        "script": "src/01_clean_data.py",
+        "source_snapshot": "data/raw/crop-yield-prediction-dataset-v7.zip",
+        "input_files": [
+            "data/raw/yield.csv",
+            "data/raw/rainfall.csv",
+            "data/raw/pesticides.csv",
+            "data/raw/temp.csv",
+            "data/raw/yield_df.csv",
+        ],
         "output_file": "data/processed/crop_yield_clean.csv",
         "rows": len(clean),
         "columns": list(clean.columns),
