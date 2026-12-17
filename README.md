@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 2 天任务均已完成，成员 A 的第 3 天分类基线已完成**。冻结清洗数据 v1、标签、阈值和按年切分已入库；逻辑回归与随机森林已在统一无泄漏流水线下完成评估。成员 B 可基于 `split=train` 开始第三天聚类和规则准备。
+当前状态：**成员 A 与成员 B 的第 3 天任务均已完成**。成员 A 冻结标签、按年切分和分类基线；成员 B 只用训练期记录完成国家画像、K-Means K=2–6 比较与 PCA，选择 K=4 并输出四类画像、事后稳定性和解释。
 
 ## 当前进度
 
@@ -28,6 +28,10 @@
 - [x] 建立只在训练集拟合的分类预处理流水线，排除单产和阈值特征
 - [x] 跑通逻辑回归与随机森林基线，验证 Macro-F1 分别为 0.716、0.849
 - [x] 记录测试集基线、未见国家、类别分布漂移和全部无泄漏检查
+- [x] 成员 B 确认标签与三切分：13,130 行、0 缺失、0 重复，三类为 10,193/1,752/1,185 行
+- [x] 只用训练期 100 个可见国家构造四维画像并拟合标准化、K-Means 与 PCA
+- [x] K=2–6 比较：K=4 轮廓系数最高 0.3387，同时为 Inertia 肘部，国家数 21/12/33/34
+- [x] 输出四类名称、关键特征、PCA 解释与事后稳定性；Sudan 未分配簇
 
 ## 项目结构
 
@@ -90,6 +94,15 @@ crop_yield_project/
 - 分类基线说明：`docs/classification_baseline.md`
 - 第三天交接单：`docs/day3_handoff.md`
 - 建模校验清单：`evidence/modeling_manifest.json`
+- 国家聚类脚本：`src/05_clustering.py`
+- 聚类方法、画像、PCA 与限制：`docs/clustering_notes.md`
+- 逐国聚类分配：`reports/tables/cluster_assignments.csv`
+- 国家群体画像：`reports/tables/cluster_profile.csv`
+- K 比较：`reports/tables/cluster_k_selection.csv`
+- PCA 载荷：`reports/tables/cluster_pca_loadings.csv`
+- 事后稳定性：`reports/tables/cluster_stability.csv`
+- 聚类图表：`reports/figures/cluster_k_selection.png`、`cluster_pca.png`、`cluster_profiles.png`
+- 聚类清单：`evidence/cluster_manifest.json`
 
 ## 复现数据准备
 
@@ -102,6 +115,7 @@ python src/00_validate_raw_data.py
 python src/00_build_qualification_evidence.py
 python src/01_clean_data.py
 python src/04_classification.py
+python src/05_clustering.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
@@ -116,5 +130,5 @@ python src/04_classification.py
 
 ## 下一日目标
 
-第四天成员 A 以验证集为调参依据继续优化分类模型，补充模型解释、消融和诊断图，并保持测试集不参与选择。成员 B 使用冻结的训练期标签与数据开展聚类和关联规则，验证与测试年份只用于稳定性检查。最终预测接口按 `docs/requirements.md` 第 5 节在模型冻结后交付。
+第四天成员 A 以验证集为调参依据继续优化分类模型，补充模型解释、消融和诊断图，并保持测试集不参与选择。成员 B 基于已冻结的国家画像与训练期标签进入关联规则挖掘：只用训练期分位数离散化，挖掘、筛选并解释 10–15 条非冗余规则，再进行 Weka 对照准备；不回头调整已冻结的 K=4 与簇中心。
 

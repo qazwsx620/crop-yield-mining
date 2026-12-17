@@ -1,0 +1,101 @@
+country,train_cluster_id,train_cluster_name,validation_cluster_id,validation_cluster_name,validation_changed_vs_train,test_cluster_id,test_cluster_name,test_changed_vs_train
+Bangladesh,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Brazil,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Cameroon,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Colombia,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Dominican Republic,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Ecuador,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+El Salvador,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Guatemala,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Guyana,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Honduras,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+India,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Indonesia,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Jamaica,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Malaysia,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Mauritius,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Nicaragua,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Papua New Guinea,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Peru,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Sri Lanka,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Suriname,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Thailand,1,高温多雨·中产组,1,高温多雨·中产组,False,1,高温多雨·中产组,False
+Belgium,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Denmark,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Finland,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Germany,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Ireland,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Japan,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Netherlands,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+New Zealand,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Norway,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Sweden,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Switzerland,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+United Kingdom,2,冷凉集约·高单产组,2,冷凉集约·高单产组,False,2,冷凉集约·高单产组,False
+Albania,3,少药偏暖·低产组,4,偏冷高投入·中产组,True,4,偏冷高投入·中产组,True
+Angola,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Armenia,3,少药偏暖·低产组,4,偏冷高投入·中产组,True,4,偏冷高投入·中产组,True
+Azerbaijan,3,少药偏暖·低产组,4,偏冷高投入·中产组,True,4,偏冷高投入·中产组,True
+Bahamas,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Bahrain,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Botswana,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Burkina Faso,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Burundi,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Central African Republic,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Eritrea,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Ghana,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Guinea,3,少药偏暖·低产组,1,高温多雨·中产组,True,1,高温多雨·中产组,True
+Haiti,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Iraq,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Lesotho,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Libya,3,少药偏暖·低产组,4,偏冷高投入·中产组,True,4,偏冷高投入·中产组,True
+Madagascar,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Malawi,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Mali,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Mauritania,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Montenegro,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Mozambique,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Namibia,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Nepal,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Niger,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Qatar,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Rwanda,3,少药偏暖·低产组,3,少药偏暖·低产组,False,4,偏冷高投入·中产组,True
+Saudi Arabia,3,少药偏暖·低产组,4,偏冷高投入·中产组,True,4,偏冷高投入·中产组,True
+Senegal,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Tunisia,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Uganda,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Zambia,3,少药偏暖·低产组,3,少药偏暖·低产组,False,3,少药偏暖·低产组,False
+Algeria,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Argentina,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Australia,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Austria,4,偏冷高投入·中产组,2,冷凉集约·高单产组,True,4,偏冷高投入·中产组,False
+Belarus,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Bulgaria,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Canada,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Chile,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,2,冷凉集约·高单产组,True
+Croatia,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Egypt,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Estonia,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+France,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Greece,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Hungary,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Italy,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Kazakhstan,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Kenya,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Latvia,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Lebanon,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Lithuania,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Mexico,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Morocco,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Pakistan,4,偏冷高投入·中产组,3,少药偏暖·低产组,True,3,少药偏暖·低产组,True
+Poland,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Portugal,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Romania,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Slovenia,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+South Africa,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Spain,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Tajikistan,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Turkey,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Ukraine,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Uruguay,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False
+Zimbabwe,4,偏冷高投入·中产组,4,偏冷高投入·中产组,False,4,偏冷高投入·中产组,False

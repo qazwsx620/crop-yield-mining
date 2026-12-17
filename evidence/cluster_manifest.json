@@ -1,0 +1,208 @@
+{
+  "cluster_version": "cluster_v1",
+  "generated_at": "2026-12-17T20:45:43+08:00",
+  "owner": "成员 B",
+  "algorithm": "K-Means (Lloyd), n_init=50, max_iter=500, tol=1e-6",
+  "random_state": 42,
+  "input_clean_file": "data/processed/crop_yield_clean.csv",
+  "input_clean_sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+  "input_labels_file": "data/processed/modeling_labels_v1.csv",
+  "input_labels_sha256": "c02707a8af767df7a4178b38e3fae7961126f84c6560b4e9ab37289e497b5588",
+  "fit_scope": {
+    "split": "train",
+    "years": [
+      1990,
+      2008
+    ],
+    "distinct_recorded_years": 18,
+    "training_records": 10193,
+    "training_countries": 100,
+    "test_only_unassigned": [
+      "Sudan"
+    ],
+    "validation_or_test_used_for_fit": false
+  },
+  "profile_definition": {
+    "unit": "country, equal weight per observed training year",
+    "yield_mean_hg_per_ha": "mean yield across crops within each country-year, then mean over country-years",
+    "rainfall_mean_mm_per_year": "mean rainfall across observed country-years",
+    "pesticides_mean_log1p": "mean of log1p(pesticides_tonnes) across country-years; expm1 used only for display",
+    "avg_temp_mean": "mean avg_temp across observed country-years; original unit unverified"
+  },
+  "standardization": {
+    "method": "StandardScaler fitted on 100 training country profiles only",
+    "feature_order": [
+      "yield_mean_hg_per_ha",
+      "rainfall_mean_mm_per_year",
+      "pesticides_mean_log1p",
+      "avg_temp_mean"
+    ],
+    "mean": [
+      76920.76110852073,
+      1056.12,
+      7.224527552896797,
+      18.16132407337262
+    ],
+    "scale_population_std": [
+      46633.613325330014,
+      724.7465802609903,
+      2.5666893964754958,
+      7.346646484655748
+    ]
+  },
+  "selection": [
+    {
+      "k": 2,
+      "inertia": 273.5763687933624,
+      "silhouette_score": 0.29264024060826116,
+      "iterations": 5,
+      "cluster_sizes": "57;43",
+      "inertia_drop_from_previous": NaN,
+      "silhouette_rank": 5,
+      "selected": false
+    },
+    {
+      "k": 3,
+      "inertia": 196.14724028817017,
+      "silhouette_score": 0.32147870344591817,
+      "iterations": 4,
+      "cluster_sizes": "22;42;36",
+      "inertia_drop_from_previous": -77.42912850519224,
+      "silhouette_rank": 2,
+      "selected": false
+    },
+    {
+      "k": 4,
+      "inertia": 147.60815965283803,
+      "silhouette_score": 0.33866248281015054,
+      "iterations": 10,
+      "cluster_sizes": "21;12;33;34",
+      "inertia_drop_from_previous": -48.53908063533214,
+      "silhouette_rank": 1,
+      "selected": true
+    },
+    {
+      "k": 5,
+      "inertia": 126.69165012110612,
+      "silhouette_score": 0.3162895125747127,
+      "iterations": 6,
+      "cluster_sizes": "26;20;21;11;22",
+      "inertia_drop_from_previous": -20.916509531731904,
+      "silhouette_rank": 3,
+      "selected": false
+    },
+    {
+      "k": 6,
+      "inertia": 110.12344594061523,
+      "silhouette_score": 0.3049523537954349,
+      "iterations": 7,
+      "cluster_sizes": "21;19;21;11;11;17",
+      "inertia_drop_from_previous": -16.568204180490895,
+      "silhouette_rank": 4,
+      "selected": false
+    }
+  ],
+  "selected_k": 4,
+  "selection_reason": "K=4 has highest mean silhouette (0.3387); inertia elbow also occurs at K=4.",
+  "pca": {
+    "fit_scope": "same 100 training profiles and standardized matrix used for clustering; display only",
+    "explained_variance_ratio": [
+      0.4234397480248808,
+      0.30349296526293923,
+      0.159251719669869,
+      0.11381556704231093
+    ],
+    "first_two_cumulative": 0.72693271328782,
+    "loadings_feature_order": [
+      "yield_mean_hg_per_ha",
+      "rainfall_mean_mm_per_year",
+      "pesticides_mean_log1p",
+      "avg_temp_mean"
+    ],
+    "components": [
+      [
+        -0.5814459999826823,
+        0.15041238582950978,
+        -0.5197235834419226,
+        0.6076051843981417
+      ],
+      [
+        0.19080923161768604,
+        0.8232973753992793,
+        0.41653188319124174,
+        0.3350738113838265
+      ],
+      [
+        0.7358276184732523,
+        0.11612131424137995,
+        -0.6574983906751817,
+        0.11300186958799631
+      ],
+      [
+        0.28994844735847153,
+        -0.5348582861175359,
+        0.35225623253391947,
+        0.7111765310292748
+      ]
+    ]
+  },
+  "outputs": {
+    "assignments": "reports/tables/cluster_assignments.csv",
+    "profile": "reports/tables/cluster_profile.csv",
+    "k_selection": "reports/tables/cluster_k_selection.csv",
+    "stability": "reports/tables/cluster_stability.csv",
+    "pca_loadings": "reports/tables/cluster_pca_loadings.csv",
+    "figures": [
+      "cluster_k_selection.png",
+      "cluster_pca.png",
+      "cluster_profiles.png"
+    ]
+  },
+  "stability_posthoc_only": {
+    "validation": {
+      "countries_assigned": 100,
+      "unsupported_countries": [],
+      "agreement_with_training_cluster": 0.92,
+      "adjusted_rand_index_vs_training": 0.7707678263515569,
+      "changed_country_count": 8,
+      "cluster_counts": {
+        "1": 22,
+        "2": 13,
+        "3": 28,
+        "4": 37
+      }
+    },
+    "test": {
+      "countries_assigned": 100,
+      "unsupported_countries": [
+        "Sudan"
+      ],
+      "agreement_with_training_cluster": 0.91,
+      "adjusted_rand_index_vs_training": 0.7449760340031955,
+      "changed_country_count": 9,
+      "cluster_counts": {
+        "1": 22,
+        "2": 13,
+        "3": 27,
+        "4": 38
+      }
+    }
+  },
+  "validation": {
+    "labels_13130_rows_0_missing_0_duplicates": true,
+    "labels_reproduce_from_frozen_thresholds": true,
+    "only_train_used_for_scaler_kmeans_k_selection_pca": true,
+    "assignments_unique_countries_100": true,
+    "cluster_sizes": {
+      "1": 21,
+      "2": 12,
+      "3": 33,
+      "4": 34
+    },
+    "profile_counts_sum_to_100": true,
+    "selected_k_is_max_silhouette": true,
+    "pca_first_two_exceed_70_percent": true,
+    "sudan_not_assigned": true
+  },
+  "deterministic_assignments_sha256": "e17164c081933b68f80f11640c2a731c75bec229f62bab4ea7197bcb8af72574"
+}

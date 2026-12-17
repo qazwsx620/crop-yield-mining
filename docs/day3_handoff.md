@@ -39,7 +39,9 @@
 
 ## 成员 B 请确认
 
-- [ ] 读取 `modeling_labels_v1.csv`，确认 13,130 行和三个切分人数。
-- [ ] 确认第三天聚类和规则拟合只使用 `split=train`。
-- [ ] 如使用 `low_yield_risk` 作为规则目标，直接按 `area + crop + year` 连接，不重新计算阈值。
-- [ ] 如需调整标签、切分或规则中的目标定义，先在 `docs/design_log.md` 记录原因和影响。
+- [x] 读取 `modeling_labels_v1.csv`，确认 13,130 行和三个切分人数。
+- [x] 确认第三天聚类和规则拟合只使用 `split=train`。
+- [x] 如使用 `low_yield_risk` 作为规则目标，直接按 `area + crop + year` 连接，不重新计算阈值。
+- [x] 如需调整标签、切分或规则中的目标定义，先在 `docs/design_log.md` 记录原因和影响。
+
+成员 B 已于 2026-12-17 完成回执：标签表 13,130 行、0 缺失、0 重复键；训练/验证/测试分别为 10,193/1,752/1,185 行，标签由冻结阈值全部复现。国家画像、标准化、K=2–6 比较、最终 K-Means 与 PCA 只拟合 `split=train`，共 100 个训练期可见国家；`low_yield_risk` 仅在簇形成后作解释，没有进入聚类特征或重算阈值。验证、测试年份只做事后稳定性投影，Sudan 未分配簇。详细结果见 `docs/clustering_notes.md`、`reports/tables/cluster_assignments.csv` 和 `evidence/cluster_manifest.json`。
