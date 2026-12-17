@@ -1,0 +1,98 @@
+{
+  "config_version": "modeling_v1",
+  "seed": 42,
+  "clean_data_path": "data/processed/crop_yield_clean.csv",
+  "labels_path": "data/processed/modeling_labels_v1.csv",
+  "thresholds_path": "reports/tables/low_yield_thresholds_v1.csv",
+  "id_columns": [
+    "country",
+    "crop",
+    "year"
+  ],
+  "features": [
+    "country",
+    "crop",
+    "year",
+    "rainfall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp"
+  ],
+  "excluded_columns": [
+    "yield_hg_per_ha",
+    "threshold_hg_per_ha"
+  ],
+  "target": "low_yield_risk",
+  "label": {
+    "method": "per-crop training-set quantile",
+    "quantile": 0.25,
+    "operator": "<="
+  },
+  "split": {
+    "train": {
+      "max_year": 2008
+    },
+    "validation": {
+      "min_year": 2009,
+      "max_year": 2011
+    },
+    "test": {
+      "min_year": 2012,
+      "max_year": 2013
+    },
+    "missing_calendar_years_are_not_imputed": [
+      2003
+    ]
+  },
+  "preprocessing": {
+    "categorical": {
+      "columns": [
+        "country",
+        "crop"
+      ],
+      "method": "OneHotEncoder(handle_unknown='ignore')"
+    },
+    "log_numeric": {
+      "columns": [
+        "pesticides_tonnes"
+      ],
+      "method": "median imputer -> log1p -> StandardScaler"
+    },
+    "standard_numeric": {
+      "columns": [
+        "year",
+        "rainfall_mm_per_year",
+        "avg_temp"
+      ],
+      "method": "median imputer -> StandardScaler"
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "class": "LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 3000,
+        "solver": "lbfgs",
+        "random_state": 42
+      }
+    },
+    "random_forest": {
+      "class": "RandomForestClassifier",
+      "params": {
+        "class_weight": "balanced_subsample",
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      }
+    }
+  },
+  "decision_threshold": 0.5,
+  "model_selection": {
+    "primary_metric": "validation_macro_f1",
+    "tie_breaker": "validation_roc_auc",
+    "test_used_for_selection": false
+  }
+}

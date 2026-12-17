@@ -1,0 +1,11 @@
+crop,train_rows,train_positive_rows,q25_yield_hg_per_ha,quantile,label_operator,threshold_rule,script_version,source_data_sha256
+Cassava,736,184,57888.75,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Maize,1572,393,13373.5,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Plantains and others,360,90,58263.25,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Potatoes,1619,405,109335.0,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+"Rice, paddy",1170,293,22135.5,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Sorghum,1112,280,7143.0,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Soybeans,958,256,10000.0,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Sweet potatoes,906,227,51462.25,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Wheat,1408,352,14991.0,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11
+Yams,352,88,62270.75,0.25,<=,yield_hg_per_ha <= training-set per-crop q25,modeling_v1,3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11

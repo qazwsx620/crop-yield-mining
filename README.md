@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 2 天任务均已完成**。成员 A 提供冻结清洗数据 v1 和质量文件；成员 B 已独立复核并通过五张核心 EDA 图、三条主要发现和两条数据限制完成分析交接。第一天和第二天交付均已入库。
+当前状态：**成员 A 与成员 B 的第 2 天任务均已完成，成员 A 的第 3 天分类基线已完成**。冻结清洗数据 v1、标签、阈值和按年切分已入库；逻辑回归与随机森林已在统一无泄漏流水线下完成评估。成员 B 可基于 `split=train` 开始第三天聚类和规则准备。
 
 ## 当前进度
 
@@ -23,6 +23,11 @@
 - [x] 在共享读取层统一把物理列 `area` 映射为逻辑字段 `country`
 - [x] 成员 B 完成五张核心 EDA 图、六张支撑表、三条主要发现和两条数据限制
 - [x] 发现并记录 2003 年因原始降雨表无记录而完全缺失，图表不插值
+- [x] 只用训练期为 10 种作物冻结第 25 百分位低产阈值
+- [x] 冻结训练集 10,193 行、验证集 1,752 行、测试集 1,185 行
+- [x] 建立只在训练集拟合的分类预处理流水线，排除单产和阈值特征
+- [x] 跑通逻辑回归与随机森林基线，验证 Macro-F1 分别为 0.716、0.849
+- [x] 记录测试集基线、未见国家、类别分布漂移和全部无泄漏检查
 
 ## 项目结构
 
@@ -75,10 +80,20 @@ crop_yield_project/
 - 五张核心 EDA 图：`reports/figures/eda_crop_distribution.png`、`eda_year_trend.png`、`eda_country_differences.png`、`eda_climate_relationships.png`、`eda_quality_summary.png`
 - 复核证据：`reports/tables/eda_review_checks.csv`、`evidence/eda_review_summary.json`
 - EDA 运行摘要：`evidence/eda_run_summary.json`
+- 分类配置：`configs/project_config.json`
+- 冻结标签与切分：`data/processed/modeling_labels_v1.csv`
+- 分作物低产阈值：`reports/tables/low_yield_thresholds_v1.csv`
+- 分类脚本：`src/04_classification.py`
+- 分类基线指标：`reports/tables/classification_metrics.csv`
+- 分类切分汇总：`reports/tables/classification_split_summary.csv`
+- 分类验证/测试预测：`reports/tables/classification_predictions_v1.csv`
+- 分类基线说明：`docs/classification_baseline.md`
+- 第三天交接单：`docs/day3_handoff.md`
+- 建模校验清单：`evidence/modeling_manifest.json`
 
 ## 复现数据准备
 
-项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy。
+项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy；分类基线需要 scikit-learn 和 SciPy。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -86,6 +101,7 @@ python src/00_capture_kaggle_evidence.py
 python src/00_validate_raw_data.py
 python src/00_build_qualification_evidence.py
 python src/01_clean_data.py
+python src/04_classification.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
@@ -100,5 +116,5 @@ python src/01_clean_data.py
 
 ## 下一日目标
 
-第三天成员 A 在训练集内按作物确定低产阈值，冻结标签与按年切分，跑通逻辑回归和随机森林基线，并按 `docs/requirements.md` 第 5 节落实预测接口。成员 B 使用已复核的冻结数据 v1 和 EDA 结论，在训练期内准备国家画像聚类与关联规则，不各自修改原始或清洗数据。
+第四天成员 A 以验证集为调参依据继续优化分类模型，补充模型解释、消融和诊断图，并保持测试集不参与选择。成员 B 使用冻结的训练期标签与数据开展聚类和关联规则，验证与测试年份只用于稳定性检查。最终预测接口按 `docs/requirements.md` 第 5 节在模型冻结后交付。
 

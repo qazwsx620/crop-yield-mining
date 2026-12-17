@@ -1,0 +1,152 @@
+{
+  "frozen_version": "modeling_v1",
+  "generated_on": "2026-12-17",
+  "script": "src/04_classification.py",
+  "seed": 42,
+  "source_data": "data/processed/crop_yield_clean.csv",
+  "source_data_sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+  "derived_files": {
+    "config": "configs/project_config.json",
+    "labels": "data/processed/modeling_labels_v1.csv",
+    "labels_sha256": "c02707a8af767df7a4178b38e3fae7961126f84c6560b4e9ab37289e497b5588",
+    "thresholds": "reports/tables/low_yield_thresholds_v1.csv",
+    "thresholds_sha256": "22f703a10c19b63e6ce6646ca4ec1f8ea7ca018874526f56899b27b0e6fc6272",
+    "metrics": "reports/tables/classification_metrics.csv",
+    "predictions": "reports/tables/classification_predictions_v1.csv",
+    "split_summary": "reports/tables/classification_split_summary.csv"
+  },
+  "label": {
+    "name": "low_yield_risk",
+    "quantile": 0.25,
+    "operator": "<=",
+    "estimated_from": "training records only",
+    "thresholds": {
+      "Cassava": 57888.75,
+      "Maize": 13373.5,
+      "Plantains and others": 58263.25,
+      "Potatoes": 109335.0,
+      "Rice, paddy": 22135.5,
+      "Sorghum": 7143.0,
+      "Soybeans": 10000.0,
+      "Sweet potatoes": 51462.25,
+      "Wheat": 14991.0,
+      "Yams": 62270.75
+    }
+  },
+  "split": {
+    "train": "year <= 2008",
+    "validation": "2009 <= year <= 2011",
+    "test": "2012 <= year <= 2013",
+    "recorded_years": 23,
+    "missing_calendar_years": [
+      2003
+    ]
+  },
+  "class_balance": {
+    "train": {
+      "rows": 10193,
+      "positives": 2568,
+      "positive_rate": 0.25193760423820266
+    },
+    "validation": {
+      "rows": 1752,
+      "positives": 314,
+      "positive_rate": 0.17922374429223745
+    },
+    "test": {
+      "rows": 1185,
+      "positives": 217,
+      "positive_rate": 0.1831223628691983
+    }
+  },
+  "features": [
+    "country",
+    "crop",
+    "year",
+    "rainfall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp"
+  ],
+  "excluded_from_model_features": [
+    "yield_hg_per_ha",
+    "threshold_hg_per_ha"
+  ],
+  "preprocessing": {
+    "categorical_columns": [
+      "country",
+      "crop"
+    ],
+    "log_numeric_columns": [
+      "pesticides_tonnes"
+    ],
+    "standard_numeric_columns": [
+      "year",
+      "rainfall_mm_per_year",
+      "avg_temp"
+    ],
+    "fit_scope": "training split only inside sklearn Pipeline",
+    "unseen_training_categories": {
+      "validation": {
+        "country": [],
+        "crop": [],
+        "rows_affected": 0,
+        "handling": "ignored by OneHotEncoder(handle_unknown='ignore')"
+      },
+      "test": {
+        "country": [
+          "Sudan"
+        ],
+        "crop": [],
+        "rows_affected": 14,
+        "handling": "ignored by OneHotEncoder(handle_unknown='ignore')"
+      }
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "class": "LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 3000,
+        "solver": "lbfgs",
+        "random_state": 42
+      }
+    },
+    "random_forest": {
+      "class": "RandomForestClassifier",
+      "params": {
+        "class_weight": "balanced_subsample",
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      }
+    }
+  },
+  "decision_threshold": 0.5,
+  "preferred_baseline": {
+    "model": "random_forest",
+    "selection_metric": "validation_macro_f1",
+    "selection_metric_value": 0.8490167029774873,
+    "test_used_for_selection": false
+  },
+  "leakage_and_integrity_checks": {
+    "feature_list_excludes_yield": true,
+    "train_max_year_le_2008": true,
+    "validation_only_2009_2011": true,
+    "test_only_2012_2013": true,
+    "split_key_sets_disjoint": true,
+    "every_row_assigned_exactly_once": true,
+    "all_splits_have_both_classes": true,
+    "no_missing_feature_values": true,
+    "no_missing_target_values": true,
+    "missing_calendar_years_not_imputed": true
+  },
+  "notes": [
+    "All learned preprocessing is fitted only on the training split.",
+    "Test metrics are initial baseline evidence, not a final tuned model.",
+    "The absent calendar year 2003 is not imputed."
+  ]
+}

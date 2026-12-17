@@ -8,6 +8,7 @@
 - `kaggle_qualification_metadata.json`：奖牌、更新时间、版本、许可等字段摘录。
 - `raw_data_manifest.json`：原始压缩包和 CSV 的哈希、行列、缺失和重复检查。
 - `clean_data_manifest.json`：清洗数据 v1 的输出哈希、连接漏斗、规则和验证结果。
+- `modeling_manifest.json`：第三天标签、时间切分、模型参数、基线选择和无泄漏检查。
 
 重新生成元数据和原始文件清单：
 
