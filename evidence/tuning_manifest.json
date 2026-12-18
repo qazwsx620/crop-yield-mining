@@ -1,0 +1,192 @@
+{
+  "frozen_version": "tuning_v1",
+  "generated_on": "2026-12-18",
+  "script": "src/06_tuning_classification.py",
+  "seed": 42,
+  "inputs": {
+    "clean_data": "data/processed/crop_yield_clean.csv",
+    "clean_data_sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+    "labels": "data/processed/modeling_labels_v1.csv",
+    "labels_sha256": "c02707a8af767df7a4178b38e3fae7961126f84c6560b4e9ab37289e497b5588"
+  },
+  "selection": {
+    "candidate_count": 41,
+    "model_comparison": "reports/tables/model_comparison.csv",
+    "selected_config_id": "et_leaf2_sqrt_balanced",
+    "model_family": "extra_trees",
+    "model_params": {
+      "class_weight": "balanced",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "frozen_decision_threshold": 0.68,
+    "validation_metrics": {
+      "n_samples": 1752,
+      "actual_positives": 314,
+      "actual_positive_rate": 0.17922374429223745,
+      "predicted_positives": 332,
+      "predicted_positive_rate": 0.18949771689497716,
+      "accuracy": 0.9452054794520548,
+      "balanced_accuracy": 0.9180788958479134,
+      "precision_low_yield": 0.8283132530120482,
+      "recall_low_yield": 0.8757961783439491,
+      "f1_low_yield": 0.8513931888544891,
+      "macro_f1": 0.908901632915698,
+      "roc_auc": 0.9703243623929202,
+      "average_precision": 0.8568263914942701,
+      "brier_score": 0.0618239756977993,
+      "tn": 1381,
+      "fp": 57,
+      "fn": 39,
+      "tp": 275
+    },
+    "selection_scope": "train fit -> validation selection only"
+  },
+  "final_model": {
+    "refit_rows": 11945,
+    "refit_splits": [
+      "train",
+      "validation"
+    ],
+    "model_path": "models/main_model_v1.joblib",
+    "model_sha256": "92a23b54c57bac28e4f0c4b0d92217f717d6f48dfdddfb6a4ce08c6aba39953f",
+    "model_size_bytes": 30997376,
+    "model_metadata": "models/model_metadata_v1.json",
+    "feature_schema": "models/feature_schema_v1.json",
+    "test_metrics": {
+      "n_samples": 1185,
+      "actual_positives": 217,
+      "actual_positive_rate": 0.1831223628691983,
+      "predicted_positives": 203,
+      "predicted_positive_rate": 0.17130801687763714,
+      "accuracy": 0.9527426160337553,
+      "balanced_accuracy": 0.908507731271661,
+      "precision_low_yield": 0.896551724137931,
+      "recall_low_yield": 0.8387096774193549,
+      "f1_low_yield": 0.8666666666666667,
+      "macro_f1": 0.918974358974359,
+      "roc_auc": 0.9660590509197546,
+      "average_precision": 0.9009930353343585,
+      "brier_score": 0.05475852718287966,
+      "tn": 947,
+      "fp": 21,
+      "fn": 35,
+      "tp": 182
+    },
+    "test_metrics_supported_countries_only": {
+      "n_samples": 1171,
+      "actual_positives": 213,
+      "actual_positive_rate": 0.18189581554227155,
+      "predicted_positives": 203,
+      "predicted_positive_rate": 0.17335610589239966,
+      "accuracy": 0.955593509820666,
+      "balanced_accuracy": 0.9162697129191293,
+      "precision_low_yield": 0.896551724137931,
+      "recall_low_yield": 0.8544600938967136,
+      "f1_low_yield": 0.875,
+      "macro_f1": 0.9240005192107996,
+      "roc_auc": 0.9696085349956385,
+      "average_precision": 0.9088185751313833,
+      "brier_score": 0.05255144629517204,
+      "tn": 937,
+      "fp": 21,
+      "fn": 31,
+      "tp": 182
+    },
+    "unseen_test_countries": [
+      "Sudan"
+    ],
+    "unseen_test_rows": 14
+  },
+  "explainability": {
+    "method": "permutation importance",
+    "split": "validation",
+    "scoring": "roc_auc",
+    "n_repeats": 10,
+    "permutation_table": "reports/tables/feature_importance_validation.csv",
+    "impurity_table_column_available": true
+  },
+  "ablation": {
+    "table": "reports/tables/feature_ablation_validation.csv",
+    "frozen_threshold": 0.68,
+    "fit_scope": "training only; evaluated on validation",
+    "full_macro_f1": 0.908901632915698,
+    "full_roc_auc": 0.9703243623929202
+  },
+  "country_group_robustness": {
+    "method": "5-fold GroupKFold by country on training rows",
+    "pooled_oof": {
+      "n_samples": 10193,
+      "actual_positives": 2568,
+      "actual_positive_rate": 0.25193760423820266,
+      "predicted_positives": 225,
+      "predicted_positive_rate": 0.022073972333954674,
+      "accuracy": 0.7495339939173943,
+      "balanced_accuracy": 0.516479240079669,
+      "precision_low_yield": 0.5333333333333333,
+      "recall_low_yield": 0.04672897196261682,
+      "f1_low_yield": 0.08592910848549946,
+      "macro_f1": 0.4704072871478825,
+      "roc_auc": 0.7700251774679536,
+      "average_precision": 0.4809945272620975,
+      "brier_score": 0.15962551044446835,
+      "tn": 7520,
+      "fp": 105,
+      "fn": 2448,
+      "tp": 120
+    },
+    "fold_mean": {
+      "macro_f1": 0.4686475893287578,
+      "roc_auc": 0.7716374902571034,
+      "average_precision": 0.5029899523565906,
+      "recall_low_yield": 0.045462122729240835
+    },
+    "fold_min": {
+      "macro_f1": 0.4552778839670431,
+      "roc_auc": 0.7153855817596894,
+      "average_precision": 0.41733079906882664,
+      "recall_low_yield": 0.020316027088036117
+    },
+    "fold_max": {
+      "macro_f1": 0.4824679018365025,
+      "roc_auc": 0.8318989841986456,
+      "average_precision": 0.5726511727227672,
+      "recall_low_yield": 0.07368421052631578
+    }
+  },
+  "files": {
+    "config": "configs/tuned_model_config_v1.json",
+    "model": "models/main_model_v1.joblib",
+    "model_metadata": "models/model_metadata_v1.json",
+    "feature_schema": "models/feature_schema_v1.json",
+    "model_comparison": "reports/tables/model_comparison.csv",
+    "final_metrics": "reports/tables/final_model_metrics.csv",
+    "feature_importance": "reports/tables/feature_importance_validation.csv",
+    "ablation": "reports/tables/feature_ablation_validation.csv",
+    "group_fold_metrics": "reports/tables/country_group_fold_metrics.csv",
+    "group_summary": "reports/tables/country_group_robustness.csv",
+    "figures": [
+      "model_threshold_tuning.png",
+      "model_validation_comparison.png",
+      "model_roc_curves.png",
+      "model_confusion_matrix.png",
+      "model_feature_importance.png",
+      "model_ablation.png",
+      "model_country_robustness.png"
+    ]
+  },
+  "integrity_checks": {
+    "selection_uses_training_fit_and_validation_only": true,
+    "test_not_used_for_selection": true,
+    "feature_list_excludes_yield": true,
+    "final_model_fit_split_is_train_plus_validation": true,
+    "test_rows_never_enter_final_fit": true,
+    "frozen_threshold_within_validation_grid": true,
+    "candidate_count": 41,
+    "all_candidates_have_two_validation_classes": true
+  }
+}

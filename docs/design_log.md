@@ -285,3 +285,75 @@
 - 成员 A 生成冻结模型与接口前，继续把测试集仅用于最终报告式评估，不用于选择参数。
 - 成员 B 在聚类冻结基础上，继续只用训练期确定离散阈值、事务与关联规则，并准备后续 Weka 对照；不因验证/测试表现回头调整 K=4 或簇中心。
 
+## 2026-12-18 第 4 天
+
+### 已完成
+
+| 成员 | 完成内容 | 输出 |
+|---|---|---|
+| 成员 A | 拉取并检查成员 B 第三天聚类提交，保留其 `src/05_clustering.py` 和聚类资产 | 在 `6a32a26` 基础上继续第四天任务 |
+| 成员 A | 只用训练集拟合、验证集比较 41 个分类配置 | `src/06_tuning_classification.py`、`reports/tables/model_comparison.csv` |
+| 成员 A | 在验证集搜索决策阈值并按 Macro-F1 冻结主模型 | `configs/tuned_model_config_v1.json`、`docs/model_card.md` |
+| 成员 A | 冻结后用训练+验证集重训，再评估留出测试集一次 | `reports/tables/final_model_metrics.csv`、`reports/tables/final_model_test_predictions.csv` |
+| 成员 A | 保存可直接加载的预处理+分类器流水线、模型元数据和输入模式 | `models/main_model_v1.joblib`、`model_metadata_v1.json`、`feature_schema_v1.json` |
+| 成员 A | 完成验证集置换重要性、树不纯度重要性和 9 组特征消融 | `feature_importance_validation.csv`、`feature_ablation_validation.csv` |
+| 成员 A | 完成训练期按国家 5 折 GroupKFold 稳健性检查 | `country_group_fold_metrics.csv`、`country_group_robustness.csv` |
+| 成员 A | 生成阈值、候选比较、ROC、混淆矩阵、重要性、消融和分组稳健性七张图 | `reports/figures/model_*.png` |
+| 成员 A | 编写模型卡、第四天交接单和调优清单 | `docs/model_card.md`、`docs/day4_handoff.md`、`evidence/tuning_manifest.json` |
+
+### 模型选择与结果
+
+候选配置：1 个逻辑回归、24 个随机森林、8 个 ExtraTrees、8 个 HistGradientBoosting，共 41 个。按验证集 Macro-F1 选择：
+
+- 主模型：`ExtraTreesClassifier`
+- 配置编号：`et_leaf2_sqrt_balanced`
+- 参数：500 棵树、`min_samples_leaf=2`、`max_features=sqrt`、`class_weight=balanced`、`random_state=42`
+- 冻结阈值：0.68
+
+| 阶段 | Macro-F1 | ROC-AUC | 低产召回率 | 低产精确率 |
+|---|---:|---:|---:|---:|
+| 训练集拟合、验证集选择 | 0.909 | 0.970 | 0.876 | 0.828 |
+| 训练+验证重训、测试集最终评估 | 0.919 | 0.966 | 0.839 | 0.897 |
+
+测试集最终混淆矩阵：TN=947、FP=21、FN=35、TP=182。仅统计训练期支持的 100 个国家时，测试 Macro-F1=0.924、ROC-AUC=0.970；测试期新出现的 `Sudan` 共 14 条，不在系统支持范围。
+
+### 解释与稳健性
+
+1. 验证集置换 ROC-AUC 重要性依次为：`country` 0.177、`crop` 0.161、`pesticides_tonnes` 0.041、`avg_temp` 0.014、`rainfall_mm_per_year` 0.005、`year` 0.000。
+2. 移除 `crop` 使验证 Macro-F1 下降 0.188；移除 `country+crop` 下降 0.203；移除 `country` 下降 0.034；移除 `year` 下降 0.024。
+3. 单独移除降雨、农药或平均气温对验证性能影响很小；同时移除三项气候/投入变量后 Macro-F1 反而略升 0.004。结论是模型主要由国家和作物结构驱动，不能夸大气候或投入变量的增量预测作用，更不能写成因果。
+4. 训练期按国家 5 折分组 OOF：ROC-AUC=0.770、Average Precision=0.481、Macro-F1=0.470、低产召回率=0.047。固定阈值 0.68 对完全未见国家明显过高，说明主模型不能直接外推到新国家。
+
+### 真实问题与处理
+
+| 问题 | 观察 | 处理 | 结果 |
+|---|---|---|---|
+| 成员 B 已占用 `05` 脚本编号 | `src/05_clustering.py` 已在最新 `main` | 不改名 B 的文件，A 的调优脚本使用 `src/06_tuning_classification.py` | 编号与职责无冲突 |
+| 环境没有 XGBoost、LightGBM 和 SHAP | `importlib` 检查均为未安装，SCIKIT 已有 ExtraTrees 与 HistGradientBoosting | 不新增重型依赖；比较树集成和梯度提升，解释使用置换重要性加树不纯度重要性 | 仍完成多模型对比和可解释性 |
+| 首次绘图缺少冻结阈值参数 | 混淆矩阵函数读取 `decision_threshold`，但最终指标字典未携带该键，脚本在绘图阶段停止 | 将冻结阈值显式传入绘图函数并复跑完整流程 | 最终清单、模型、图和指标全部生成 |
+| 候选比较图标签最初错位 | 条形图反转顺序后 AUC 文本仍按反向数组配对，导致最高 Macro-F1 柱旁显示错误 AUC | 改为按实际柱顺序与反转后的 AUC 逐个配对，并从现有 CSV 重绘 | 图中标签与 `model_comparison.csv` 一致 |
+| 验证集最优阈值不能迁移到未见国家 | 分组 OOF 中 AUC 仍有 0.770，但固定阈值 0.68 使召回率只有 0.047 | 保留真实结果，不针对分组验证偷调阈值；在模型卡和接口要求中限制只支持训练期国家 | 避免把已支持国家后续年份效果误当成新国家泛化 |
+| ExtraTrees 两类权重设置完全并列 | `balanced` 与 `balanced_subsample` 的验证指标和 ROC 完全一致 | 按候选顺序确定选择更直接的 `balanced`，并记录并列事实 | 选择规则可复现，不伪造微小差异 |
+
+### 当日决策
+
+1. 主模型冻结为 `main_model_v1`：ExtraTrees、500 棵树、最小叶节点 2、`max_features=sqrt`、`balanced`、随机种子 42、决策阈值 0.68。
+2. 模型与阈值只由训练拟合、验证评分决定；测试集仅在冻结并完成训练+验证重训后评估一次。
+3. 最终可加载模型为完整 Pipeline，包含训练+验证拟合的预处理和分类器；B 不重写编码或标准化逻辑。
+4. 系统只允许 100 个训练期支持国家、10 种作物和 1990—2011 年支持范围；`Sudan` 和其他未知国家必须拒绝或提示不支持。
+5. 气候与投入变量的增量预测贡献有限，报告必须把解释限定为模型依赖和观察性关联，不写成因果。
+6. 模型概率未校准，界面显示风险分数时需注明；决策阈值固定为 0.68，不在应用内自行调整。
+
+### 待成员 B 完成
+
+- 第五天按 `docs/day4_handoff.md` 验证模型加载、输入映射和结果一致性。
+- 完成只使用训练期的关联规则及 Weka 对照。
+- 完成单页应用，并对未知国家、超支持年份、非法输入和外推输入执行测试。
+- 在系统界面显示模型版本、阈值、未校准提示和非因果声明。
+
+### 第 5 天准备
+
+- 成员 A 导出与 Python 同口径的 Weka ARFF，运行随机森林/J48 对照并解释差异。
+- 成员 A 整理预测接口、支持范围和三个预测示例，支持 B 的系统联调。
+- 成员 A 编写模型接口文档、系统一致性测试和 Weka 对比表。
+

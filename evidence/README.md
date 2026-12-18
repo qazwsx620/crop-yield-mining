@@ -9,6 +9,7 @@
 - `raw_data_manifest.json`：原始压缩包和 CSV 的哈希、行列、缺失和重复检查。
 - `clean_data_manifest.json`：清洗数据 v1 的输出哈希、连接漏斗、规则和验证结果。
 - `modeling_manifest.json`：第三天标签、时间切分、模型参数、基线选择和无泄漏检查。
+- `tuning_manifest.json`：第四天候选搜索、阈值冻结、最终模型、重要性与分组稳健性清单。
 
 重新生成元数据和原始文件清单：
 

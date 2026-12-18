@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 3 天任务均已完成**。成员 A 冻结标签、按年切分和分类基线；成员 B 只用训练期记录完成国家画像、K-Means K=2–6 比较与 PCA，选择 K=4 并输出四类画像、事后稳定性和解释。
+当前状态：**成员 A 与成员 B 的第 3 天任务均已完成，成员 A 的第 4 天模型调优已完成**。分类主模型已冻结并保存，包含验证集调参、阈值选择、测试集一次性评估、特征重要性、消融和按国家分组稳健性检查。成员 B 可基于冻结模型与接口文件开展关联规则和第五天系统集成。
 
 ## 当前进度
 
@@ -32,6 +32,11 @@
 - [x] 只用训练期 100 个可见国家构造四维画像并拟合标准化、K-Means 与 PCA
 - [x] K=2–6 比较：K=4 轮廓系数最高 0.3387，同时为 Inertia 肘部，国家数 21/12/33/34
 - [x] 输出四类名称、关键特征、PCA 解释与事后稳定性；Sudan 未分配簇
+- [x] 用验证集比较 41 个分类候选配置，选择 ExtraTrees 并冻结阈值 0.68
+- [x] 训练+验证重训后完成测试集一次性评估：Macro-F1 0.919、ROC-AUC 0.966
+- [x] 完成置换重要性、树不纯度重要性、特征组消融和阈值曲线
+- [x] 完成训练期按国家 5 折分组稳健性检查，识别模型不能外推到未知国家
+- [x] 保存主模型、元数据、特征模式、模型比较表、模型卡和第四天交接单
 
 ## 项目结构
 
@@ -103,10 +108,25 @@ crop_yield_project/
 - 事后稳定性：`reports/tables/cluster_stability.csv`
 - 聚类图表：`reports/figures/cluster_k_selection.png`、`cluster_pca.png`、`cluster_profiles.png`
 - 聚类清单：`evidence/cluster_manifest.json`
+- 调优配置：`configs/tuned_model_config_v1.json`
+- 主模型：`models/main_model_v1.joblib`
+- 模型元数据：`models/model_metadata_v1.json`
+- 模型输入模式：`models/feature_schema_v1.json`
+- 调优脚本：`src/06_tuning_classification.py`
+- 41 个候选比较：`reports/tables/model_comparison.csv`
+- 最终模型指标：`reports/tables/final_model_metrics.csv`
+- 验证集阈值曲线：`reports/tables/threshold_curve_main_candidate.csv`
+- 置换重要性：`reports/tables/feature_importance_validation.csv`
+- 特征消融：`reports/tables/feature_ablation_validation.csv`
+- 按国家分组稳健性：`reports/tables/country_group_robustness.csv`
+- 模型图：`reports/figures/model_threshold_tuning.png`、`model_validation_comparison.png`、`model_roc_curves.png`、`model_confusion_matrix.png`、`model_feature_importance.png`、`model_ablation.png`、`model_country_robustness.png`
+- 模型卡：`docs/model_card.md`
+- 第四天交接单：`docs/day4_handoff.md`
+- 调优校验清单：`evidence/tuning_manifest.json`
 
 ## 复现数据准备
 
-项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy；分类基线需要 scikit-learn 和 SciPy。
+项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy；分类与调优需要 scikit-learn、SciPy、joblib 和 matplotlib。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -116,6 +136,7 @@ python src/00_build_qualification_evidence.py
 python src/01_clean_data.py
 python src/04_classification.py
 python src/05_clustering.py
+python src/06_tuning_classification.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
@@ -130,5 +151,5 @@ python src/05_clustering.py
 
 ## 下一日目标
 
-第四天成员 A 以验证集为调参依据继续优化分类模型，补充模型解释、消融和诊断图，并保持测试集不参与选择。成员 B 基于已冻结的国家画像与训练期标签进入关联规则挖掘：只用训练期分位数离散化，挖掘、筛选并解释 10–15 条非冗余规则，再进行 Weka 对照准备；不回头调整已冻结的 K=4 与簇中心。
+第五天成员 A 导出 Weka ARFF、完成随机森林/J48 对照、整理冻结模型接口与预测示例并支持系统联调。成员 B 完成训练期关联规则、Weka 复核和单页应用原型。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 1990—2011 年输入开放，未知国家必须提示不支持。
 

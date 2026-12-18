@@ -1,0 +1,50 @@
+{
+  "model_version": "main_model_v1",
+  "config_version": "tuned_classification_v1",
+  "generated_on": "2026-12-18",
+  "seed": 42,
+  "selected_config_id": "et_leaf2_sqrt_balanced",
+  "model_family": "extra_trees",
+  "model_params": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "n_estimators": 500,
+    "n_jobs": 1,
+    "random_state": 42
+  },
+  "decision_threshold": 0.68,
+  "selection_protocol": {
+    "fit_scope_for_selection": "training split only",
+    "selection_split": "validation",
+    "primary_metric": "macro_f1",
+    "threshold_search": {
+      "min": 0.1,
+      "max": 0.8,
+      "step": 0.01,
+      "tie_break": [
+        "recall_low_yield",
+        "balanced_accuracy",
+        "lower_threshold"
+      ]
+    },
+    "final_refit_scope": "train + validation",
+    "test_used_for_selection": false
+  },
+  "features": [
+    "country",
+    "crop",
+    "year",
+    "rainfall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp"
+  ],
+  "excluded_features": [
+    "yield_hg_per_ha",
+    "threshold_hg_per_ha"
+  ],
+  "model_path": "models/main_model_v1.joblib",
+  "model_metadata_path": "models/model_metadata_v1.json",
+  "feature_schema_path": "models/feature_schema_v1.json"
+}
