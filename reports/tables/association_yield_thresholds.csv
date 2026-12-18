@@ -1,0 +1,11 @@
+crop,train_records,low_quantile,low_threshold_hg_per_ha,high_quantile,high_threshold_hg_per_ha,train_count_low,train_count_middle,train_count_high,low_rule,high_rule,scope
+Cassava,736,0.25,57888.75,0.75,125548.0,184,368,184,yield <= frozen training P25,yield >= training P75,train only
+Maize,1572,0.25,13373.5,0.75,46355.5,393,786,393,yield <= frozen training P25,yield >= training P75,train only
+Plantains and others,360,0.25,58263.25,0.75,125000.0,90,178,92,yield <= frozen training P25,yield >= training P75,train only
+Potatoes,1619,0.25,109335.0,0.75,222582.5,405,809,405,yield <= frozen training P25,yield >= training P75,train only
+"Rice, paddy",1170,0.25,22135.5,0.75,46446.5,293,584,293,yield <= frozen training P25,yield >= training P75,train only
+Sorghum,1112,0.25,7143.0,0.75,22285.75,280,554,278,yield <= frozen training P25,yield >= training P75,train only
+Soybeans,958,0.25,10000.0,0.75,21997.5,256,462,240,yield <= frozen training P25,yield >= training P75,train only
+Sweet potatoes,906,0.25,51462.25,0.75,136433.5,227,452,227,yield <= frozen training P25,yield >= training P75,train only
+Wheat,1408,0.25,14991.0,0.75,40758.75,352,704,352,yield <= frozen training P25,yield >= training P75,train only
+Yams,352,0.25,62270.75,0.75,132750.75,88,176,88,yield <= frozen training P25,yield >= training P75,train only

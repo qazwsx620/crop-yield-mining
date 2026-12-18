@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 3 天任务均已完成，成员 A 的第 4 天模型调优已完成**。分类主模型已冻结并保存，包含验证集调参、阈值选择、测试集一次性评估、特征重要性、消融和按国家分组稳健性检查。成员 B 可基于冻结模型与接口文件开展关联规则和第五天系统集成。
+当前状态：**成员 A 与成员 B 的第 4 天任务均已完成**。成员 A 冻结主模型与解释/稳健性结果；成员 B 只用训练期记录完成分位离散化、Apriori、去冗余和 15 条可解释关联规则。下一步进入第五天：模型加载联调与单页系统原型。
 
 ## 当前进度
 
@@ -37,6 +37,10 @@
 - [x] 完成置换重要性、树不纯度重要性、特征组消融和阈值曲线
 - [x] 完成训练期按国家 5 折分组稳健性检查，识别模型不能外推到未知国家
 - [x] 保存主模型、元数据、特征模式、模型比较表、模型卡和第四天交接单
+- [x] 成员 B 只用训练期 10,193 条记录离散降雨、农药、平均气温与低产/高产结果
+- [x] Apriori 最小支持度 0.03 得到 92 个频繁项集；41 条候选经正提升、去冗余和排序保留 15 条
+- [x] 最终规则低产 7 条、高产 8 条，逐条记录支持度、置信度、提升度、杠杆率和确信度
+- [x] 完成规则图、阈值表、候选审计、关联规则说明与校验清单，不把关联写成因果
 
 ## 项目结构
 
@@ -123,6 +127,15 @@ crop_yield_project/
 - 模型卡：`docs/model_card.md`
 - 第四天交接单：`docs/day4_handoff.md`
 - 调优校验清单：`evidence/tuning_manifest.json`
+- 关联规则脚本：`src/07_association_rules.py`
+- 关联规则说明：`docs/association_rules_notes.md`
+- 最终 15 条规则：`reports/tables/association_rules.csv`
+- 候选规则与冗余审计：`reports/tables/association_candidates.csv`
+- 频繁项集：`reports/tables/association_frequent_itemsets.csv`
+- 环境变量离散阈值：`reports/tables/association_thresholds.csv`
+- 作物低产/高产阈值：`reports/tables/association_yield_thresholds.csv`
+- 规则图：`reports/figures/rules_lift.png`、`rules_support_confidence.png`
+- 关联规则校验清单：`evidence/association_manifest.json`
 
 ## 复现数据准备
 
@@ -137,6 +150,7 @@ python src/01_clean_data.py
 python src/04_classification.py
 python src/05_clustering.py
 python src/06_tuning_classification.py
+python src/07_association_rules.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
@@ -151,5 +165,5 @@ python src/06_tuning_classification.py
 
 ## 下一日目标
 
-第五天成员 A 导出 Weka ARFF、完成随机森林/J48 对照、整理冻结模型接口与预测示例并支持系统联调。成员 B 完成训练期关联规则、Weka 复核和单页应用原型。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 1990—2011 年输入开放，未知国家必须提示不支持。
+第五天成员 A 继续提供冻结模型接口、预测示例和 Weka 对照材料，支持系统联调。成员 B 以 `main_model_v1`、国家聚类类别和 `association_v1` 规则构建单页 Streamlit 原型，实际测试正常、极端、非法输入并保存截图；Weka 关联规则复核按八天计划在原型之后完成。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 1990—2011 年输入开放，未知国家必须提示不支持。
 

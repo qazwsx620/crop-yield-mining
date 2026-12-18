@@ -1,0 +1,4 @@
+variable,item_prefix,field_name,unit,lower_quantile,upper_quantile,lower_threshold,upper_threshold,low_rule,mid_rule,high_rule,train_records,train_count_low,train_count_mid,train_count_high,scope,log1p_lower_threshold,log1p_upper_threshold
+rainfall_mm_per_year,R,降雨,mm/year,0.3333333333333333,0.6666666666666666,657.0,1440.0,x <= 657.0,657.0 < x <= 1440.0,x > 1440.0,10193,3515,3348,3330,train only,,
+pesticides_tonnes,P,农药,tonnes,0.3333333333333333,0.6666666666666666,601.94,7105.633333333278,x <= 601.94,601.94 < x <= 7105.633333333278,x > 7105.633333333278,10193,3402,3393,3398,train only,6.401817689288922,8.868783899169143
+avg_temp,T,气温,原始单位待核，不标摄氏度,0.3333333333333333,0.6666666666666666,17.34,24.721111111111117,x <= 17.34,17.34 < x <= 24.721111111111117,x > 24.721111111111117,10193,3400,3396,3397,train only,,

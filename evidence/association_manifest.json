@@ -1,0 +1,337 @@
+{
+  "rules_version": "association_v1",
+  "generated_at": "2026-12-18T20:19:34+08:00",
+  "owner": "成员 B",
+  "algorithm": "Apriori (pure Python level-wise candidate generation)",
+  "input_clean_file": "data/processed/crop_yield_clean.csv",
+  "input_clean_sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+  "input_labels_file": "data/processed/modeling_labels_v1.csv",
+  "input_labels_sha256": "c02707a8af767df7a4178b38e3fae7961126f84c6560b4e9ab37289e497b5588",
+  "scope": {
+    "train_records": 10193,
+    "train_countries": 100,
+    "train_crops": 10,
+    "train_years": [
+      1990,
+      2008
+    ],
+    "train_distinct_recorded_years": 18,
+    "held_out_records_discarded_before_thresholds": 2937
+  },
+  "validation_test_used": false,
+  "training_carveout": "Rows with split != train discarded immediately after frozen-key validation; no held-out metric is computed.",
+  "environment_discretization": [
+    {
+      "variable": "rainfall_mm_per_year",
+      "item_prefix": "R",
+      "field_name": "降雨",
+      "unit": "mm/year",
+      "lower_quantile": 0.3333333333333333,
+      "upper_quantile": 0.6666666666666666,
+      "lower_threshold": 657.0,
+      "upper_threshold": 1440.0,
+      "low_rule": "x <= 657.0",
+      "mid_rule": "657.0 < x <= 1440.0",
+      "high_rule": "x > 1440.0",
+      "train_records": 10193,
+      "train_count_low": 3515,
+      "train_count_mid": 3348,
+      "train_count_high": 3330,
+      "scope": "train only",
+      "log1p_lower_threshold": NaN,
+      "log1p_upper_threshold": NaN
+    },
+    {
+      "variable": "pesticides_tonnes",
+      "item_prefix": "P",
+      "field_name": "农药",
+      "unit": "tonnes",
+      "lower_quantile": 0.3333333333333333,
+      "upper_quantile": 0.6666666666666666,
+      "lower_threshold": 601.94,
+      "upper_threshold": 7105.633333333278,
+      "low_rule": "x <= 601.94",
+      "mid_rule": "601.94 < x <= 7105.633333333278",
+      "high_rule": "x > 7105.633333333278",
+      "train_records": 10193,
+      "train_count_low": 3402,
+      "train_count_mid": 3393,
+      "train_count_high": 3398,
+      "scope": "train only",
+      "log1p_lower_threshold": 6.401817689288922,
+      "log1p_upper_threshold": 8.868783899169143
+    },
+    {
+      "variable": "avg_temp",
+      "item_prefix": "T",
+      "field_name": "气温",
+      "unit": "原始单位待核，不标摄氏度",
+      "lower_quantile": 0.3333333333333333,
+      "upper_quantile": 0.6666666666666666,
+      "lower_threshold": 17.34,
+      "upper_threshold": 24.721111111111117,
+      "low_rule": "x <= 17.34",
+      "mid_rule": "17.34 < x <= 24.721111111111117",
+      "high_rule": "x > 24.721111111111117",
+      "train_records": 10193,
+      "train_count_low": 3400,
+      "train_count_mid": 3396,
+      "train_count_high": 3397,
+      "scope": "train only",
+      "log1p_lower_threshold": NaN,
+      "log1p_upper_threshold": NaN
+    }
+  ],
+  "yield_discretization": {
+    "low": "frozen low_yield_risk: yield <= per-crop training P25",
+    "high": "yield >= per-crop training P75; low and high are disjoint",
+    "thresholds_by_crop": [
+      {
+        "crop": "Cassava",
+        "train_records": 736,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 57888.75,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 125548.0,
+        "train_count_low": 184,
+        "train_count_middle": 368,
+        "train_count_high": 184,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Maize",
+        "train_records": 1572,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 13373.5,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 46355.5,
+        "train_count_low": 393,
+        "train_count_middle": 786,
+        "train_count_high": 393,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Plantains and others",
+        "train_records": 360,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 58263.25,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 125000.0,
+        "train_count_low": 90,
+        "train_count_middle": 178,
+        "train_count_high": 92,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Potatoes",
+        "train_records": 1619,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 109335.0,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 222582.5,
+        "train_count_low": 405,
+        "train_count_middle": 809,
+        "train_count_high": 405,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Rice, paddy",
+        "train_records": 1170,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 22135.5,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 46446.5,
+        "train_count_low": 293,
+        "train_count_middle": 584,
+        "train_count_high": 293,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Sorghum",
+        "train_records": 1112,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 7143.0,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 22285.75,
+        "train_count_low": 280,
+        "train_count_middle": 554,
+        "train_count_high": 278,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Soybeans",
+        "train_records": 958,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 10000.0,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 21997.5,
+        "train_count_low": 256,
+        "train_count_middle": 462,
+        "train_count_high": 240,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Sweet potatoes",
+        "train_records": 906,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 51462.25,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 136433.5,
+        "train_count_low": 227,
+        "train_count_middle": 452,
+        "train_count_high": 227,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Wheat",
+        "train_records": 1408,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 14991.0,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 40758.75,
+        "train_count_low": 352,
+        "train_count_middle": 704,
+        "train_count_high": 352,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      },
+      {
+        "crop": "Yams",
+        "train_records": 352,
+        "low_quantile": 0.25,
+        "low_threshold_hg_per_ha": 62270.75,
+        "high_quantile": 0.75,
+        "high_threshold_hg_per_ha": 132750.75,
+        "train_count_low": 88,
+        "train_count_middle": 176,
+        "train_count_high": 88,
+        "low_rule": "yield <= frozen training P25",
+        "high_rule": "yield >= training P75",
+        "scope": "train only"
+      }
+    ]
+  },
+  "transactions": {
+    "records": 10193,
+    "items": [
+      "P_HIGH",
+      "P_LOW",
+      "P_MID",
+      "R_HIGH",
+      "R_LOW",
+      "R_MID",
+      "T_HIGH",
+      "T_LOW",
+      "T_MID",
+      "Y_HIGH",
+      "Y_LOW"
+    ],
+    "item_counts": {
+      "P_HIGH": 3398,
+      "P_LOW": 3402,
+      "P_MID": 3393,
+      "R_HIGH": 3330,
+      "R_LOW": 3515,
+      "R_MID": 3348,
+      "T_HIGH": 3397,
+      "T_LOW": 3400,
+      "T_MID": 3396,
+      "Y_HIGH": 2552,
+      "Y_LOW": 2568
+    },
+    "items_per_transaction": "exactly three environmental items; optionally one yield item (Y_LOW xor Y_HIGH)"
+  },
+  "apriori": {
+    "min_support": 0.03,
+    "min_support_count": 306,
+    "frequent_itemset_count": 92,
+    "max_itemset_length": 4
+  },
+  "rule_generation": {
+    "consequents_only": [
+      "Y_LOW",
+      "Y_HIGH"
+    ],
+    "metrics": [
+      "support",
+      "confidence",
+      "lift",
+      "leverage",
+      "conviction"
+    ],
+    "lift_filter": "strictly greater than 1"
+  },
+  "redundancy_rule": {
+    "definition": "A positive-lift rule A -> Y is a redundant superset when another positive-lift rule B -> Y has B a proper subset of A, confidence(B) >= confidence(A), and lift(B) >= lift(A).",
+    "why": "The more general rule covers at least as many records and is no weaker by confidence or lift.",
+    "selection": "Among remaining nonredundant positive-lift rules, sort by lift descending, confidence descending, support descending; retain first 15."
+  },
+  "selection": {
+    "total_yield_consequent_rules": 41,
+    "positive_lift_rules": 32,
+    "redundant_superset_rules": 11,
+    "nonredundant_positive_rules": 21,
+    "selected_rules": 15,
+    "selected_low_yield": 7,
+    "selected_high_yield": 8
+  },
+  "selected_metrics": {
+    "support_range": [
+      0.033552437947611105,
+      0.1596193466104189
+    ],
+    "confidence_range": [
+      0.36484098939929327,
+      0.7767527675276753
+    ],
+    "lift_range": [
+      1.4481402667239083,
+      3.102445517010029
+    ],
+    "outcome_counts": {
+      "高产": 8,
+      "低产": 7
+    }
+  },
+  "outputs": {
+    "rules": "reports/tables/association_rules.csv",
+    "candidates_audit": "reports/tables/association_candidates.csv",
+    "frequent_itemsets": "reports/tables/association_frequent_itemsets.csv",
+    "environment_thresholds": "reports/tables/association_thresholds.csv",
+    "yield_thresholds": "reports/tables/association_yield_thresholds.csv",
+    "figures": [
+      "rules_lift.png",
+      "rules_support_confidence.png"
+    ]
+  },
+  "validation": {
+    "frozen_labels_13130_reproduce": true,
+    "only_train_10193_used_for_thresholds_transactions_mining": true,
+    "each_transaction_has_three_environment_items": true,
+    "low_outcome_count_matches_frozen_positive_count_2568": true,
+    "high_outcome_count_2552": true,
+    "frequent_itemsets_92_at_min_support_0_03": true,
+    "selected_between_10_and_15": true,
+    "selected_are_nonredundant_positive_lift": true,
+    "selected_cover_low_and_high": true,
+    "no_validation_or_test_rows_in_transactions": true
+  },
+  "deterministic_rules_sha256": "e3237ee8094a3a5808dd88e31d17676f47fad0f26693b1af70286bc8f49b2398"
+}
