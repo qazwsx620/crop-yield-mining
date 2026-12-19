@@ -1,0 +1,1763 @@
+@relation crop_yield_classification_v1
+
+@attribute country {'Albania','Algeria','Angola','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Belarus','Belgium','Botswana','Brazil','Bulgaria','Burkina Faso','Burundi','Cameroon','Canada','Central African Republic','Chile','Colombia','Croatia','Denmark','Dominican Republic','Ecuador','Egypt','El Salvador','Eritrea','Estonia','Finland','France','Germany','Ghana','Greece','Guatemala','Guinea','Guyana','Haiti','Honduras','Hungary','India','Indonesia','Iraq','Ireland','Italy','Jamaica','Japan','Kazakhstan','Kenya','Latvia','Lebanon','Lesotho','Libya','Lithuania','Madagascar','Malawi','Malaysia','Mali','Mauritania','Mauritius','Mexico','Montenegro','Morocco','Mozambique','Namibia','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Norway','Pakistan','Papua New Guinea','Peru','Poland','Portugal','Qatar','Romania','Rwanda','Saudi Arabia','Senegal','Slovenia','South Africa','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Tajikistan','Thailand','Tunisia','Turkey','Uganda','Ukraine','United Kingdom','Uruguay','Zambia','Zimbabwe'}
+@attribute crop {'Cassava','Maize','Plantains and others','Potatoes','Rice, paddy','Sorghum','Soybeans','Sweet potatoes','Wheat','Yams'}
+@attribute year numeric
+@attribute rainfall_mm_per_year numeric
+@attribute pesticides_tonnes numeric
+@attribute avg_temp numeric
+@attribute low_yield_risk {0,1}
+
+@data
+'Albania','Maize',2009,1485,1132.5,16.73,0
+'Albania','Maize',2010,1485,1311.17,16.52,0
+'Albania','Maize',2011,1485,1302.63,16.45,0
+'Albania','Potatoes',2009,1485,1132.5,16.73,0
+'Albania','Potatoes',2010,1485,1311.17,16.52,0
+'Albania','Potatoes',2011,1485,1302.63,16.45,0
+'Albania','Soybeans',2009,1485,1132.5,16.73,0
+'Albania','Soybeans',2010,1485,1311.17,16.52,0
+'Albania','Soybeans',2011,1485,1302.63,16.45,0
+'Albania','Wheat',2009,1485,1132.5,16.73,0
+'Albania','Wheat',2010,1485,1311.17,16.52,0
+'Albania','Wheat',2011,1485,1302.63,16.45,0
+'Algeria','Maize',2009,89,3867.99,17.78,0
+'Algeria','Maize',2010,89,1295.88,17.59,0
+'Algeria','Maize',2011,89,13861.76,17.79,0
+'Algeria','Potatoes',2009,89,3867.99,17.78,0
+'Algeria','Potatoes',2010,89,1295.88,17.59,0
+'Algeria','Potatoes',2011,89,13861.76,17.79,0
+'Algeria','Rice, paddy',2009,89,3867.99,17.78,1
+'Algeria','Rice, paddy',2010,89,1295.88,17.59,1
+'Algeria','Rice, paddy',2011,89,13861.76,17.79,1
+'Algeria','Sorghum',2009,89,3867.99,17.78,0
+'Algeria','Sorghum',2010,89,1295.88,17.59,0
+'Algeria','Sorghum',2011,89,13861.76,17.79,0
+'Algeria','Wheat',2009,89,3867.99,17.78,0
+'Algeria','Wheat',2010,89,1295.88,17.59,1
+'Algeria','Wheat',2011,89,13861.76,17.79,0
+'Angola','Cassava',2009,1010,40,24.33,0
+'Angola','Cassava',2010,1010,40,24.44,0
+'Angola','Cassava',2011,1010,40,24.15,0
+'Angola','Maize',2009,1010,40,24.33,1
+'Angola','Maize',2010,1010,40,24.44,1
+'Angola','Maize',2011,1010,40,24.15,1
+'Angola','Potatoes',2009,1010,40,24.33,1
+'Angola','Potatoes',2010,1010,40,24.44,1
+'Angola','Potatoes',2011,1010,40,24.15,1
+'Angola','Rice, paddy',2009,1010,40,24.33,1
+'Angola','Rice, paddy',2010,1010,40,24.44,1
+'Angola','Rice, paddy',2011,1010,40,24.15,1
+'Angola','Sorghum',2009,1010,40,24.33,1
+'Angola','Sorghum',2010,1010,40,24.44,1
+'Angola','Sorghum',2011,1010,40,24.15,1
+'Angola','Soybeans',2009,1010,40,24.33,1
+'Angola','Soybeans',2010,1010,40,24.44,1
+'Angola','Soybeans',2011,1010,40,24.15,1
+'Angola','Sweet potatoes',2009,1010,40,24.33,0
+'Angola','Sweet potatoes',2010,1010,40,24.44,0
+'Angola','Sweet potatoes',2011,1010,40,24.15,0
+'Angola','Wheat',2009,1010,40,24.33,1
+'Angola','Wheat',2010,1010,40,24.44,1
+'Angola','Wheat',2011,1010,40,24.15,1
+'Argentina','Cassava',2009,591,61586.56,18.125,0
+'Argentina','Cassava',2010,591,105915.04,17.585,0
+'Argentina','Cassava',2011,591,100424.62,17.755,0
+'Argentina','Maize',2009,591,61586.56,18.125,0
+'Argentina','Maize',2010,591,105915.04,17.585,0
+'Argentina','Maize',2011,591,100424.62,17.755,0
+'Argentina','Potatoes',2009,591,61586.56,18.125,0
+'Argentina','Potatoes',2010,591,105915.04,17.585,0
+'Argentina','Potatoes',2011,591,100424.62,17.755,0
+'Argentina','Rice, paddy',2009,591,61586.56,18.125,0
+'Argentina','Rice, paddy',2010,591,105915.04,17.585,0
+'Argentina','Rice, paddy',2011,591,100424.62,17.755,0
+'Argentina','Sorghum',2009,591,61586.56,18.125,0
+'Argentina','Sorghum',2010,591,105915.04,17.585,0
+'Argentina','Sorghum',2011,591,100424.62,17.755,0
+'Argentina','Soybeans',2009,591,61586.56,18.125,0
+'Argentina','Soybeans',2010,591,105915.04,17.585,0
+'Argentina','Soybeans',2011,591,100424.62,17.755,0
+'Argentina','Sweet potatoes',2009,591,61586.56,18.125,0
+'Argentina','Sweet potatoes',2010,591,105915.04,17.585,0
+'Argentina','Sweet potatoes',2011,591,100424.62,17.755,0
+'Argentina','Wheat',2009,591,61586.56,18.125,0
+'Argentina','Wheat',2010,591,105915.04,17.585,0
+'Argentina','Wheat',2011,591,100424.62,17.755,0
+'Armenia','Maize',2009,562,198.36,9.67,0
+'Armenia','Maize',2010,562,278.72,11.31,0
+'Armenia','Maize',2011,562,278.72,8.93,0
+'Armenia','Potatoes',2009,562,198.36,9.67,0
+'Armenia','Potatoes',2010,562,278.72,11.31,0
+'Armenia','Potatoes',2011,562,278.72,8.93,0
+'Armenia','Wheat',2009,562,198.36,9.67,0
+'Armenia','Wheat',2010,562,278.72,11.31,0
+'Armenia','Wheat',2011,562,278.72,8.93,0
+'Australia','Maize',2009,534,38065.68,17.125,0
+'Australia','Maize',2010,534,42169.39,16.79,0
+'Australia','Maize',2011,534,47632.99,16.805,0
+'Australia','Potatoes',2009,534,38065.68,17.125,0
+'Australia','Potatoes',2010,534,42169.39,16.79,0
+'Australia','Potatoes',2011,534,47632.99,16.805,0
+'Australia','Rice, paddy',2009,534,38065.68,17.125,0
+'Australia','Rice, paddy',2010,534,42169.39,16.79,0
+'Australia','Rice, paddy',2011,534,47632.99,16.805,0
+'Australia','Sorghum',2009,534,38065.68,17.125,0
+'Australia','Sorghum',2010,534,42169.39,16.79,0
+'Australia','Sorghum',2011,534,47632.99,16.805,0
+'Australia','Soybeans',2009,534,38065.68,17.125,0
+'Australia','Soybeans',2010,534,42169.39,16.79,0
+'Australia','Soybeans',2011,534,47632.99,16.805,0
+'Australia','Sweet potatoes',2009,534,38065.68,17.125,0
+'Australia','Sweet potatoes',2010,534,42169.39,16.79,0
+'Australia','Sweet potatoes',2011,534,47632.99,16.805,0
+'Australia','Wheat',2009,534,38065.68,17.125,0
+'Australia','Wheat',2010,534,42169.39,16.79,0
+'Australia','Wheat',2011,534,47632.99,16.805,0
+'Austria','Maize',2009,1110,3531.8,9.48,0
+'Austria','Maize',2010,1110,3692.4,8.36,0
+'Austria','Maize',2011,1110,3441.5,9.42,0
+'Austria','Potatoes',2009,1110,3531.8,9.48,0
+'Austria','Potatoes',2010,1110,3692.4,8.36,0
+'Austria','Potatoes',2011,1110,3441.5,9.42,0
+'Austria','Sorghum',2010,1110,3692.4,8.36,0
+'Austria','Sorghum',2011,1110,3441.5,9.42,0
+'Austria','Soybeans',2009,1110,3531.8,9.48,0
+'Austria','Soybeans',2010,1110,3692.4,8.36,0
+'Austria','Soybeans',2011,1110,3441.5,9.42,0
+'Austria','Wheat',2009,1110,3531.8,9.48,0
+'Austria','Wheat',2010,1110,3692.4,8.36,0
+'Austria','Wheat',2011,1110,3441.5,9.42,0
+'Azerbaijan','Maize',2009,447,316.18,12.6,0
+'Azerbaijan','Maize',2010,447,333.85,13.85,0
+'Azerbaijan','Maize',2011,447,461.84,11.79,0
+'Azerbaijan','Potatoes',2009,447,316.18,12.6,0
+'Azerbaijan','Potatoes',2010,447,333.85,13.85,0
+'Azerbaijan','Potatoes',2011,447,461.84,11.79,0
+'Azerbaijan','Rice, paddy',2009,447,316.18,12.6,0
+'Azerbaijan','Rice, paddy',2010,447,333.85,13.85,0
+'Azerbaijan','Rice, paddy',2011,447,461.84,11.79,1
+'Azerbaijan','Soybeans',2009,447,316.18,12.6,1
+'Azerbaijan','Soybeans',2010,447,333.85,13.85,1
+'Azerbaijan','Soybeans',2011,447,461.84,11.79,1
+'Azerbaijan','Wheat',2009,447,316.18,12.6,0
+'Azerbaijan','Wheat',2010,447,333.85,13.85,0
+'Azerbaijan','Wheat',2011,447,461.84,11.79,0
+'Bahamas','Cassava',2009,1292,268.2,25.46,0
+'Bahamas','Cassava',2010,1292,268.2,24.77,0
+'Bahamas','Cassava',2011,1292,268.2,25.76,0
+'Bahamas','Maize',2009,1292,268.2,25.46,0
+'Bahamas','Maize',2010,1292,268.2,24.77,0
+'Bahamas','Maize',2011,1292,268.2,25.76,0
+'Bahamas','Plantains and others',2010,1292,268.2,24.77,0
+'Bahamas','Plantains and others',2011,1292,268.2,25.76,0
+'Bahamas','Sweet potatoes',2009,1292,268.2,25.46,1
+'Bahamas','Sweet potatoes',2010,1292,268.2,24.77,1
+'Bahamas','Sweet potatoes',2011,1292,268.2,25.76,1
+'Bahrain','Potatoes',2009,83,12.59,27.24,0
+'Bahrain','Potatoes',2010,83,9.84,28,0
+'Bahrain','Potatoes',2011,83,9.14,27.01,0
+'Bangladesh','Maize',2009,2666,13790.09,26.54,0
+'Bangladesh','Maize',2010,2666,13283.72,26.65,0
+'Bangladesh','Maize',2011,2666,14798.28,25.8,0
+'Bangladesh','Potatoes',2009,2666,13790.09,26.54,0
+'Bangladesh','Potatoes',2010,2666,13283.72,26.65,0
+'Bangladesh','Potatoes',2011,2666,14798.28,25.8,0
+'Bangladesh','Rice, paddy',2009,2666,13790.09,26.54,0
+'Bangladesh','Rice, paddy',2010,2666,13283.72,26.65,0
+'Bangladesh','Rice, paddy',2011,2666,14798.28,25.8,0
+'Bangladesh','Sorghum',2009,2666,13790.09,26.54,0
+'Bangladesh','Sorghum',2010,2666,13283.72,26.65,0
+'Bangladesh','Sorghum',2011,2666,14798.28,25.8,0
+'Bangladesh','Soybeans',2009,2666,13790.09,26.54,0
+'Bangladesh','Soybeans',2010,2666,13283.72,26.65,0
+'Bangladesh','Soybeans',2011,2666,14798.28,25.8,0
+'Bangladesh','Sweet potatoes',2009,2666,13790.09,26.54,0
+'Bangladesh','Sweet potatoes',2010,2666,13283.72,26.65,0
+'Bangladesh','Sweet potatoes',2011,2666,14798.28,25.8,0
+'Bangladesh','Wheat',2009,2666,13790.09,26.54,0
+'Bangladesh','Wheat',2010,2666,13283.72,26.65,0
+'Bangladesh','Wheat',2011,2666,14798.28,25.8,0
+'Belarus','Maize',2009,618,8306.31,6.75,0
+'Belarus','Maize',2010,618,8306.31,6.71,0
+'Belarus','Maize',2011,618,8306.31,7.29,0
+'Belarus','Potatoes',2009,618,8306.31,6.75,0
+'Belarus','Potatoes',2010,618,8306.31,6.71,0
+'Belarus','Potatoes',2011,618,8306.31,7.29,0
+'Belarus','Wheat',2009,618,8306.31,6.75,0
+'Belarus','Wheat',2010,618,8306.31,6.71,0
+'Belarus','Wheat',2011,618,8306.31,7.29,0
+'Belgium','Maize',2009,847,5496.04,11,0
+'Belgium','Maize',2010,847,4644.53,9.74,0
+'Belgium','Maize',2011,847,5740.44,11.69,0
+'Belgium','Potatoes',2009,847,5496.04,11,0
+'Belgium','Potatoes',2010,847,4644.53,9.74,0
+'Belgium','Potatoes',2011,847,5740.44,11.69,0
+'Belgium','Wheat',2009,847,5496.04,11,0
+'Belgium','Wheat',2010,847,4644.53,9.74,0
+'Belgium','Wheat',2011,847,5740.44,11.69,0
+'Botswana','Maize',2009,416,17,19.25,1
+'Botswana','Maize',2010,416,17,19.98,1
+'Botswana','Maize',2011,416,17,19.19,1
+'Botswana','Sorghum',2009,416,17,19.25,1
+'Botswana','Sorghum',2010,416,17,19.98,1
+'Botswana','Sorghum',2011,416,17,19.19,1
+'Brazil','Cassava',2009,1761,335742,22.8609090909091,0
+'Brazil','Cassava',2010,1761,342580,22.8818181818182,0
+'Brazil','Cassava',2011,1761,345026,22.4890909090909,0
+'Brazil','Maize',2009,1761,335742,22.8609090909091,0
+'Brazil','Maize',2010,1761,342580,22.8818181818182,0
+'Brazil','Maize',2011,1761,345026,22.4890909090909,0
+'Brazil','Potatoes',2009,1761,335742,22.8609090909091,0
+'Brazil','Potatoes',2010,1761,342580,22.8818181818182,0
+'Brazil','Potatoes',2011,1761,345026,22.4890909090909,0
+'Brazil','Rice, paddy',2009,1761,335742,22.8609090909091,0
+'Brazil','Rice, paddy',2010,1761,342580,22.8818181818182,0
+'Brazil','Rice, paddy',2011,1761,345026,22.4890909090909,0
+'Brazil','Sorghum',2009,1761,335742,22.8609090909091,0
+'Brazil','Sorghum',2010,1761,342580,22.8818181818182,0
+'Brazil','Sorghum',2011,1761,345026,22.4890909090909,0
+'Brazil','Soybeans',2009,1761,335742,22.8609090909091,0
+'Brazil','Soybeans',2010,1761,342580,22.8818181818182,0
+'Brazil','Soybeans',2011,1761,345026,22.4890909090909,0
+'Brazil','Sweet potatoes',2009,1761,335742,22.8609090909091,0
+'Brazil','Sweet potatoes',2010,1761,342580,22.8818181818182,0
+'Brazil','Sweet potatoes',2011,1761,345026,22.4890909090909,0
+'Brazil','Wheat',2009,1761,335742,22.8609090909091,0
+'Brazil','Wheat',2010,1761,342580,22.8818181818182,0
+'Brazil','Wheat',2011,1761,345026,22.4890909090909,0
+'Brazil','Yams',2009,1761,335742,22.8609090909091,0
+'Brazil','Yams',2010,1761,342580,22.8818181818182,0
+'Brazil','Yams',2011,1761,345026,22.4890909090909,0
+'Bulgaria','Maize',2009,608,1717.25,9.74,0
+'Bulgaria','Maize',2010,608,1588.5,9.65,0
+'Bulgaria','Maize',2011,608,1459.75,9.17,0
+'Bulgaria','Potatoes',2009,608,1717.25,9.74,0
+'Bulgaria','Potatoes',2010,608,1588.5,9.65,0
+'Bulgaria','Potatoes',2011,608,1459.75,9.17,0
+'Bulgaria','Rice, paddy',2009,608,1717.25,9.74,0
+'Bulgaria','Rice, paddy',2010,608,1588.5,9.65,0
+'Bulgaria','Rice, paddy',2011,608,1459.75,9.17,0
+'Bulgaria','Sorghum',2009,608,1717.25,9.74,0
+'Bulgaria','Sorghum',2010,608,1588.5,9.65,0
+'Bulgaria','Sorghum',2011,608,1459.75,9.17,0
+'Bulgaria','Soybeans',2009,608,1717.25,9.74,1
+'Bulgaria','Soybeans',2010,608,1588.5,9.65,0
+'Bulgaria','Soybeans',2011,608,1459.75,9.17,0
+'Bulgaria','Wheat',2009,608,1717.25,9.74,0
+'Bulgaria','Wheat',2010,608,1588.5,9.65,0
+'Bulgaria','Wheat',2011,608,1459.75,9.17,0
+'Burkina Faso','Cassava',2009,748,132.3,29.05,1
+'Burkina Faso','Cassava',2010,748,442.89,29.17,1
+'Burkina Faso','Cassava',2011,748,843,29.03,1
+'Burkina Faso','Maize',2009,748,132.3,29.05,0
+'Burkina Faso','Maize',2010,748,442.89,29.17,0
+'Burkina Faso','Maize',2011,748,843,29.03,0
+'Burkina Faso','Potatoes',2009,748,132.3,29.05,1
+'Burkina Faso','Potatoes',2010,748,442.89,29.17,1
+'Burkina Faso','Potatoes',2011,748,843,29.03,1
+'Burkina Faso','Rice, paddy',2009,748,132.3,29.05,0
+'Burkina Faso','Rice, paddy',2010,748,442.89,29.17,1
+'Burkina Faso','Rice, paddy',2011,748,843,29.03,1
+'Burkina Faso','Sorghum',2009,748,132.3,29.05,0
+'Burkina Faso','Sorghum',2010,748,442.89,29.17,0
+'Burkina Faso','Sorghum',2011,748,843,29.03,0
+'Burkina Faso','Soybeans',2009,748,132.3,29.05,0
+'Burkina Faso','Soybeans',2010,748,442.89,29.17,0
+'Burkina Faso','Soybeans',2011,748,843,29.03,1
+'Burkina Faso','Sweet potatoes',2009,748,132.3,29.05,0
+'Burkina Faso','Sweet potatoes',2010,748,442.89,29.17,0
+'Burkina Faso','Sweet potatoes',2011,748,843,29.03,0
+'Burkina Faso','Yams',2009,748,132.3,29.05,0
+'Burkina Faso','Yams',2010,748,442.89,29.17,0
+'Burkina Faso','Yams',2011,748,843,29.03,0
+'Burundi','Cassava',2009,1274,177.75,21.42,1
+'Burundi','Cassava',2010,1274,264.53,21.75,1
+'Burundi','Cassava',2011,1274,75.64,21.23,1
+'Burundi','Maize',2009,1274,177.75,21.42,1
+'Burundi','Maize',2010,1274,264.53,21.75,1
+'Burundi','Maize',2011,1274,75.64,21.23,1
+'Burundi','Potatoes',2009,1274,177.75,21.42,1
+'Burundi','Potatoes',2010,1274,264.53,21.75,1
+'Burundi','Potatoes',2011,1274,75.64,21.23,1
+'Burundi','Rice, paddy',2009,1274,177.75,21.42,0
+'Burundi','Rice, paddy',2010,1274,264.53,21.75,0
+'Burundi','Rice, paddy',2011,1274,75.64,21.23,0
+'Burundi','Sorghum',2009,1274,177.75,21.42,0
+'Burundi','Sorghum',2010,1274,264.53,21.75,0
+'Burundi','Sorghum',2011,1274,75.64,21.23,0
+'Burundi','Soybeans',2009,1274,177.75,21.42,1
+'Burundi','Soybeans',2010,1274,264.53,21.75,1
+'Burundi','Soybeans',2011,1274,75.64,21.23,1
+'Burundi','Sweet potatoes',2009,1274,177.75,21.42,0
+'Burundi','Sweet potatoes',2010,1274,264.53,21.75,0
+'Burundi','Sweet potatoes',2011,1274,75.64,21.23,0
+'Burundi','Wheat',2009,1274,177.75,21.42,1
+'Burundi','Wheat',2010,1274,264.53,21.75,1
+'Burundi','Wheat',2011,1274,75.64,21.23,1
+'Burundi','Yams',2009,1274,177.75,21.42,1
+'Burundi','Yams',2010,1274,264.53,21.75,0
+'Burundi','Yams',2011,1274,75.64,21.23,0
+'Cameroon','Cassava',2009,1604,813.77,25.54,0
+'Cameroon','Cassava',2010,1604,1160.63,25.7,0
+'Cameroon','Cassava',2011,1604,1372.47,25.25,0
+'Cameroon','Maize',2009,1604,813.77,25.54,0
+'Cameroon','Maize',2010,1604,1160.63,25.7,0
+'Cameroon','Maize',2011,1604,1372.47,25.25,0
+'Cameroon','Plantains and others',2009,1604,813.77,25.54,0
+'Cameroon','Plantains and others',2010,1604,1160.63,25.7,0
+'Cameroon','Plantains and others',2011,1604,1372.47,25.25,0
+'Cameroon','Potatoes',2009,1604,813.77,25.54,1
+'Cameroon','Potatoes',2010,1604,1160.63,25.7,1
+'Cameroon','Potatoes',2011,1604,1372.47,25.25,1
+'Cameroon','Rice, paddy',2009,1604,813.77,25.54,0
+'Cameroon','Rice, paddy',2010,1604,1160.63,25.7,1
+'Cameroon','Rice, paddy',2011,1604,1372.47,25.25,1
+'Cameroon','Sorghum',2009,1604,813.77,25.54,0
+'Cameroon','Sorghum',2010,1604,1160.63,25.7,0
+'Cameroon','Sorghum',2011,1604,1372.47,25.25,0
+'Cameroon','Soybeans',2009,1604,813.77,25.54,1
+'Cameroon','Soybeans',2010,1604,1160.63,25.7,1
+'Cameroon','Soybeans',2011,1604,1372.47,25.25,1
+'Cameroon','Sweet potatoes',2009,1604,813.77,25.54,0
+'Cameroon','Sweet potatoes',2010,1604,1160.63,25.7,0
+'Cameroon','Sweet potatoes',2011,1604,1372.47,25.25,1
+'Cameroon','Wheat',2009,1604,813.77,25.54,1
+'Cameroon','Wheat',2010,1604,1160.63,25.7,1
+'Cameroon','Wheat',2011,1604,1372.47,25.25,1
+'Cameroon','Yams',2009,1604,813.77,25.54,0
+'Cameroon','Yams',2010,1604,1160.63,25.7,0
+'Cameroon','Yams',2011,1604,1372.47,25.25,0
+'Canada','Maize',2009,537,54529.4,6.59333333333333,0
+'Canada','Maize',2010,537,61050,8.00833333333333,0
+'Canada','Maize',2011,537,62107.2,7.47166666666667,0
+'Canada','Potatoes',2009,537,54529.4,6.59333333333333,0
+'Canada','Potatoes',2010,537,61050,8.00833333333333,0
+'Canada','Potatoes',2011,537,62107.2,7.47166666666667,0
+'Canada','Soybeans',2009,537,54529.4,6.59333333333333,0
+'Canada','Soybeans',2010,537,61050,8.00833333333333,0
+'Canada','Soybeans',2011,537,62107.2,7.47166666666667,0
+'Canada','Wheat',2009,537,54529.4,6.59333333333333,0
+'Canada','Wheat',2010,537,61050,8.00833333333333,0
+'Canada','Wheat',2011,537,62107.2,7.47166666666667,0
+'Central African Republic','Cassava',2009,1342,22.87,26.17,1
+'Central African Republic','Cassava',2010,1342,22.87,26.06,1
+'Central African Republic','Cassava',2011,1342,22.87,25.23,1
+'Central African Republic','Maize',2009,1342,22.87,26.17,1
+'Central African Republic','Maize',2010,1342,22.87,26.06,0
+'Central African Republic','Maize',2011,1342,22.87,25.23,0
+'Central African Republic','Plantains and others',2009,1342,22.87,26.17,1
+'Central African Republic','Plantains and others',2010,1342,22.87,26.06,1
+'Central African Republic','Plantains and others',2011,1342,22.87,25.23,1
+'Central African Republic','Potatoes',2009,1342,22.87,26.17,1
+'Central African Republic','Potatoes',2010,1342,22.87,26.06,1
+'Central African Republic','Potatoes',2011,1342,22.87,25.23,1
+'Central African Republic','Rice, paddy',2009,1342,22.87,26.17,1
+'Central African Republic','Rice, paddy',2010,1342,22.87,26.06,0
+'Central African Republic','Rice, paddy',2011,1342,22.87,25.23,1
+'Central African Republic','Sorghum',2009,1342,22.87,26.17,0
+'Central African Republic','Sorghum',2010,1342,22.87,26.06,0
+'Central African Republic','Sorghum',2011,1342,22.87,25.23,0
+'Central African Republic','Yams',2009,1342,22.87,26.17,0
+'Central African Republic','Yams',2010,1342,22.87,26.06,0
+'Central African Republic','Yams',2011,1342,22.87,25.23,0
+'Chile','Maize',2009,1522,9830.72,9.87,0
+'Chile','Maize',2010,1522,9830.72,9.41,0
+'Chile','Maize',2011,1522,9830.72,9.76,0
+'Chile','Potatoes',2009,1522,9830.72,9.87,0
+'Chile','Potatoes',2010,1522,9830.72,9.41,0
+'Chile','Potatoes',2011,1522,9830.72,9.76,0
+'Chile','Rice, paddy',2009,1522,9830.72,9.87,0
+'Chile','Rice, paddy',2010,1522,9830.72,9.41,0
+'Chile','Rice, paddy',2011,1522,9830.72,9.76,0
+'Chile','Sweet potatoes',2009,1522,9830.72,9.87,0
+'Chile','Sweet potatoes',2010,1522,9830.72,9.41,0
+'Chile','Sweet potatoes',2011,1522,9830.72,9.76,0
+'Chile','Wheat',2009,1522,9830.72,9.87,0
+'Chile','Wheat',2010,1522,9830.72,9.41,0
+'Chile','Wheat',2011,1522,9830.72,9.76,0
+'Colombia','Cassava',2009,3240,51435.13,25.275,0
+'Colombia','Cassava',2010,3240,48618.46,25.11,0
+'Colombia','Cassava',2011,3240,53797,24.755,0
+'Colombia','Maize',2009,3240,51435.13,25.275,0
+'Colombia','Maize',2010,3240,48618.46,25.11,0
+'Colombia','Maize',2011,3240,53797,24.755,0
+'Colombia','Plantains and others',2009,3240,51435.13,25.275,0
+'Colombia','Plantains and others',2010,3240,48618.46,25.11,0
+'Colombia','Plantains and others',2011,3240,53797,24.755,0
+'Colombia','Potatoes',2009,3240,51435.13,25.275,0
+'Colombia','Potatoes',2010,3240,48618.46,25.11,0
+'Colombia','Potatoes',2011,3240,53797,24.755,0
+'Colombia','Rice, paddy',2009,3240,51435.13,25.275,0
+'Colombia','Rice, paddy',2010,3240,48618.46,25.11,0
+'Colombia','Rice, paddy',2011,3240,53797,24.755,0
+'Colombia','Sorghum',2009,3240,51435.13,25.275,0
+'Colombia','Sorghum',2010,3240,48618.46,25.11,0
+'Colombia','Sorghum',2011,3240,53797,24.755,0
+'Colombia','Soybeans',2009,3240,51435.13,25.275,0
+'Colombia','Soybeans',2010,3240,48618.46,25.11,0
+'Colombia','Soybeans',2011,3240,53797,24.755,0
+'Colombia','Wheat',2009,3240,51435.13,25.275,0
+'Colombia','Wheat',2010,3240,48618.46,25.11,0
+'Colombia','Wheat',2011,3240,53797,24.755,0
+'Colombia','Yams',2009,3240,51435.13,25.275,0
+'Colombia','Yams',2010,3240,48618.46,25.11,0
+'Colombia','Yams',2011,3240,53797,24.755,0
+'Croatia','Maize',2009,1113,2070,11.06,0
+'Croatia','Maize',2010,1113,1540,10,0
+'Croatia','Maize',2011,1113,1638.74,11.02,0
+'Croatia','Potatoes',2009,1113,2070,11.06,0
+'Croatia','Potatoes',2010,1113,1540,10,0
+'Croatia','Potatoes',2011,1113,1638.74,11.02,0
+'Croatia','Sorghum',2009,1113,2070,11.06,0
+'Croatia','Sorghum',2010,1113,1540,10,0
+'Croatia','Sorghum',2011,1113,1638.74,11.02,0
+'Croatia','Soybeans',2009,1113,2070,11.06,0
+'Croatia','Soybeans',2010,1113,1540,10,0
+'Croatia','Soybeans',2011,1113,1638.74,11.02,0
+'Croatia','Wheat',2009,1113,2070,11.06,0
+'Croatia','Wheat',2010,1113,1540,10,0
+'Croatia','Wheat',2011,1113,1638.74,11.02,0
+'Denmark','Maize',2010,703,3894,7.54,0
+'Denmark','Maize',2011,703,4249.48,9.31,0
+'Denmark','Potatoes',2009,703,2836,9.22,0
+'Denmark','Potatoes',2010,703,3894,7.54,0
+'Denmark','Potatoes',2011,703,4249.48,9.31,0
+'Denmark','Wheat',2009,703,2836,9.22,0
+'Denmark','Wheat',2010,703,3894,7.54,0
+'Denmark','Wheat',2011,703,4249.48,9.31,0
+'Dominican Republic','Cassava',2009,1410,5975.25,26.895,0
+'Dominican Republic','Cassava',2010,1410,6316.61,26.97,0
+'Dominican Republic','Cassava',2011,1410,6316.61,26.725,0
+'Dominican Republic','Maize',2009,1410,5975.25,26.895,0
+'Dominican Republic','Maize',2010,1410,6316.61,26.97,0
+'Dominican Republic','Maize',2011,1410,6316.61,26.725,0
+'Dominican Republic','Plantains and others',2009,1410,5975.25,26.895,0
+'Dominican Republic','Plantains and others',2010,1410,6316.61,26.97,0
+'Dominican Republic','Plantains and others',2011,1410,6316.61,26.725,0
+'Dominican Republic','Potatoes',2009,1410,5975.25,26.895,0
+'Dominican Republic','Potatoes',2010,1410,6316.61,26.97,0
+'Dominican Republic','Potatoes',2011,1410,6316.61,26.725,0
+'Dominican Republic','Rice, paddy',2009,1410,5975.25,26.895,0
+'Dominican Republic','Rice, paddy',2010,1410,6316.61,26.97,0
+'Dominican Republic','Rice, paddy',2011,1410,6316.61,26.725,0
+'Dominican Republic','Sorghum',2009,1410,5975.25,26.895,0
+'Dominican Republic','Sorghum',2010,1410,6316.61,26.97,0
+'Dominican Republic','Sorghum',2011,1410,6316.61,26.725,0
+'Dominican Republic','Sweet potatoes',2009,1410,5975.25,26.895,0
+'Dominican Republic','Sweet potatoes',2010,1410,6316.61,26.97,0
+'Dominican Republic','Sweet potatoes',2011,1410,6316.61,26.725,0
+'Dominican Republic','Yams',2009,1410,5975.25,26.895,0
+'Dominican Republic','Yams',2010,1410,6316.61,26.97,0
+'Dominican Republic','Yams',2011,1410,6316.61,26.725,0
+'Ecuador','Cassava',2009,2274,9666.87,20.73,1
+'Ecuador','Cassava',2010,2274,31637.12,20.69,1
+'Ecuador','Cassava',2011,2274,17529.44,20.4366666666667,1
+'Ecuador','Maize',2009,2274,9666.87,20.73,0
+'Ecuador','Maize',2010,2274,31637.12,20.69,0
+'Ecuador','Maize',2011,2274,17529.44,20.4366666666667,0
+'Ecuador','Plantains and others',2009,2274,9666.87,20.73,1
+'Ecuador','Plantains and others',2010,2274,31637.12,20.69,1
+'Ecuador','Plantains and others',2011,2274,17529.44,20.4366666666667,1
+'Ecuador','Potatoes',2009,2274,9666.87,20.73,1
+'Ecuador','Potatoes',2010,2274,31637.12,20.69,1
+'Ecuador','Potatoes',2011,2274,17529.44,20.4366666666667,1
+'Ecuador','Rice, paddy',2009,2274,9666.87,20.73,0
+'Ecuador','Rice, paddy',2010,2274,31637.12,20.69,0
+'Ecuador','Rice, paddy',2011,2274,17529.44,20.4366666666667,0
+'Ecuador','Sorghum',2009,2274,9666.87,20.73,0
+'Ecuador','Sorghum',2010,2274,31637.12,20.69,0
+'Ecuador','Sorghum',2011,2274,17529.44,20.4366666666667,0
+'Ecuador','Soybeans',2009,2274,9666.87,20.73,0
+'Ecuador','Soybeans',2010,2274,31637.12,20.69,0
+'Ecuador','Soybeans',2011,2274,17529.44,20.4366666666667,0
+'Ecuador','Sweet potatoes',2009,2274,9666.87,20.73,1
+'Ecuador','Sweet potatoes',2010,2274,31637.12,20.69,1
+'Ecuador','Sweet potatoes',2011,2274,17529.44,20.4366666666667,1
+'Ecuador','Wheat',2009,2274,9666.87,20.73,1
+'Ecuador','Wheat',2010,2274,31637.12,20.69,1
+'Ecuador','Wheat',2011,2274,17529.44,20.4366666666667,1
+'Egypt','Maize',2009,51,9013,22.15,0
+'Egypt','Maize',2010,51,11590,23.09,0
+'Egypt','Maize',2011,51,12945,21.585,0
+'Egypt','Potatoes',2009,51,9013,22.15,0
+'Egypt','Potatoes',2010,51,11590,23.09,0
+'Egypt','Potatoes',2011,51,12945,21.585,0
+'Egypt','Rice, paddy',2009,51,9013,22.15,0
+'Egypt','Rice, paddy',2010,51,11590,23.09,0
+'Egypt','Rice, paddy',2011,51,12945,21.585,0
+'Egypt','Sorghum',2009,51,9013,22.15,0
+'Egypt','Sorghum',2010,51,11590,23.09,0
+'Egypt','Sorghum',2011,51,12945,21.585,0
+'Egypt','Soybeans',2009,51,9013,22.15,0
+'Egypt','Soybeans',2010,51,11590,23.09,0
+'Egypt','Soybeans',2011,51,12945,21.585,0
+'Egypt','Sweet potatoes',2009,51,9013,22.15,0
+'Egypt','Sweet potatoes',2010,51,11590,23.09,0
+'Egypt','Sweet potatoes',2011,51,12945,21.585,0
+'Egypt','Wheat',2009,51,9013,22.15,0
+'Egypt','Wheat',2010,51,11590,23.09,0
+'Egypt','Wheat',2011,51,12945,21.585,0
+'El Salvador','Cassava',2009,1784,3333.88,26.21,0
+'El Salvador','Cassava',2010,1784,3598.59,25.96,0
+'El Salvador','Cassava',2011,1784,3231.13,25.95,0
+'El Salvador','Maize',2009,1784,3333.88,26.21,0
+'El Salvador','Maize',2010,1784,3598.59,25.96,0
+'El Salvador','Maize',2011,1784,3231.13,25.95,0
+'El Salvador','Plantains and others',2009,1784,3333.88,26.21,0
+'El Salvador','Plantains and others',2010,1784,3598.59,25.96,0
+'El Salvador','Plantains and others',2011,1784,3231.13,25.95,0
+'El Salvador','Potatoes',2009,1784,3333.88,26.21,0
+'El Salvador','Potatoes',2010,1784,3598.59,25.96,0
+'El Salvador','Potatoes',2011,1784,3231.13,25.95,0
+'El Salvador','Rice, paddy',2009,1784,3333.88,26.21,0
+'El Salvador','Rice, paddy',2010,1784,3598.59,25.96,0
+'El Salvador','Rice, paddy',2011,1784,3231.13,25.95,0
+'El Salvador','Sorghum',2009,1784,3333.88,26.21,0
+'El Salvador','Sorghum',2010,1784,3598.59,25.96,0
+'El Salvador','Sorghum',2011,1784,3231.13,25.95,0
+'El Salvador','Soybeans',2009,1784,3333.88,26.21,0
+'El Salvador','Soybeans',2010,1784,3598.59,25.96,0
+'El Salvador','Soybeans',2011,1784,3231.13,25.95,0
+'El Salvador','Sweet potatoes',2009,1784,3333.88,26.21,0
+'El Salvador','Sweet potatoes',2010,1784,3598.59,25.96,0
+'El Salvador','Sweet potatoes',2011,1784,3231.13,25.95,0
+'Eritrea','Maize',2009,383,27.63,25.3,1
+'Eritrea','Maize',2010,383,27.63,25.22,1
+'Eritrea','Maize',2011,383,27.63,24.78,1
+'Eritrea','Potatoes',2009,383,27.63,25.3,1
+'Eritrea','Potatoes',2010,383,27.63,25.22,1
+'Eritrea','Potatoes',2011,383,27.63,24.78,1
+'Eritrea','Sorghum',2009,383,27.63,25.3,1
+'Eritrea','Sorghum',2010,383,27.63,25.22,1
+'Eritrea','Sorghum',2011,383,27.63,24.78,1
+'Eritrea','Wheat',2009,383,27.63,25.3,1
+'Eritrea','Wheat',2010,383,27.63,25.22,1
+'Eritrea','Wheat',2011,383,27.63,24.78,1
+'Estonia','Potatoes',2009,626,402,6.14,0
+'Estonia','Potatoes',2010,626,514,5.06,0
+'Estonia','Potatoes',2011,626,460,6.98,0
+'Estonia','Wheat',2009,626,402,6.14,0
+'Estonia','Wheat',2010,626,514,5.06,0
+'Estonia','Wheat',2011,626,460,6.98,0
+'Finland','Potatoes',2009,536,1693.8,5.49,0
+'Finland','Potatoes',2010,536,1746.71,4.36,0
+'Finland','Potatoes',2011,536,1707.54,6.38,0
+'Finland','Wheat',2009,536,1693.8,5.49,0
+'Finland','Wheat',2010,536,1746.71,4.36,0
+'Finland','Wheat',2011,536,1707.54,6.38,0
+'France','Maize',2009,867,63676,11.46,0
+'France','Maize',2010,867,61903,10.41,0
+'France','Maize',2011,867,61039,12.33,0
+'France','Potatoes',2009,867,63676,11.46,0
+'France','Potatoes',2010,867,61903,10.41,0
+'France','Potatoes',2011,867,61039,12.33,0
+'France','Rice, paddy',2009,867,63676,11.46,0
+'France','Rice, paddy',2010,867,61903,10.41,0
+'France','Rice, paddy',2011,867,61039,12.33,0
+'France','Sorghum',2009,867,63676,11.46,0
+'France','Sorghum',2010,867,61903,10.41,0
+'France','Sorghum',2011,867,61039,12.33,0
+'France','Soybeans',2009,867,63676,11.46,0
+'France','Soybeans',2010,867,61903,10.41,0
+'France','Soybeans',2011,867,61039,12.33,0
+'France','Wheat',2009,867,63676,11.46,0
+'France','Wheat',2010,867,61903,10.41,0
+'France','Wheat',2011,867,61039,12.33,0
+'Germany','Maize',2009,700,39289.43,8.52,0
+'Germany','Maize',2010,700,40832.42,7.14333333333333,0
+'Germany','Maize',2011,700,43754.35,8.95,0
+'Germany','Potatoes',2009,700,39289.43,8.52,0
+'Germany','Potatoes',2010,700,40832.42,7.14333333333333,0
+'Germany','Potatoes',2011,700,43754.35,8.95,0
+'Germany','Soybeans',2009,700,39289.43,8.52,1
+'Germany','Soybeans',2010,700,40832.42,7.14333333333333,0
+'Germany','Soybeans',2011,700,43754.35,8.95,0
+'Germany','Wheat',2009,700,39289.43,8.52,0
+'Germany','Wheat',2010,700,40832.42,7.14333333333333,0
+'Germany','Wheat',2011,700,43754.35,8.95,0
+'Ghana','Cassava',2009,1187,378.97,27.14,0
+'Ghana','Cassava',2010,1187,378.97,27.57,0
+'Ghana','Cassava',2011,1187,378.97,27.11,0
+'Ghana','Maize',2009,1187,378.97,27.14,0
+'Ghana','Maize',2010,1187,378.97,27.57,0
+'Ghana','Maize',2011,1187,378.97,27.11,0
+'Ghana','Plantains and others',2009,1187,378.97,27.14,0
+'Ghana','Plantains and others',2010,1187,378.97,27.57,0
+'Ghana','Plantains and others',2011,1187,378.97,27.11,0
+'Ghana','Rice, paddy',2009,1187,378.97,27.14,0
+'Ghana','Rice, paddy',2010,1187,378.97,27.57,0
+'Ghana','Rice, paddy',2011,1187,378.97,27.11,0
+'Ghana','Sorghum',2009,1187,378.97,27.14,0
+'Ghana','Sorghum',2010,1187,378.97,27.57,0
+'Ghana','Sorghum',2011,1187,378.97,27.11,0
+'Ghana','Sweet potatoes',2009,1187,378.97,27.14,1
+'Ghana','Sweet potatoes',2010,1187,378.97,27.57,1
+'Ghana','Sweet potatoes',2011,1187,378.97,27.11,1
+'Ghana','Yams',2009,1187,378.97,27.14,0
+'Ghana','Yams',2010,1187,378.97,27.57,0
+'Ghana','Yams',2011,1187,378.97,27.11,0
+'Greece','Maize',2009,652,3404.4,18.52,0
+'Greece','Maize',2010,652,5607.7,19.3,0
+'Greece','Maize',2011,652,8189.8,17.67,0
+'Greece','Potatoes',2009,652,3404.4,18.52,0
+'Greece','Potatoes',2010,652,5607.7,19.3,0
+'Greece','Potatoes',2011,652,8189.8,17.67,0
+'Greece','Rice, paddy',2009,652,3404.4,18.52,0
+'Greece','Rice, paddy',2010,652,5607.7,19.3,0
+'Greece','Rice, paddy',2011,652,8189.8,17.67,0
+'Greece','Sorghum',2009,652,3404.4,18.52,0
+'Greece','Sorghum',2010,652,5607.7,19.3,0
+'Greece','Sorghum',2011,652,8189.8,17.67,0
+'Greece','Soybeans',2009,652,3404.4,18.52,0
+'Greece','Soybeans',2010,652,5607.7,19.3,0
+'Greece','Soybeans',2011,652,8189.8,17.67,0
+'Greece','Sweet potatoes',2009,652,3404.4,18.52,0
+'Greece','Sweet potatoes',2010,652,5607.7,19.3,0
+'Greece','Sweet potatoes',2011,652,8189.8,17.67,0
+'Greece','Wheat',2009,652,3404.4,18.52,0
+'Greece','Wheat',2010,652,5607.7,19.3,0
+'Greece','Wheat',2011,652,8189.8,17.67,0
+'Guatemala','Cassava',2009,1996,13276.7,19.99,1
+'Guatemala','Cassava',2010,1996,14898.25,19.85,1
+'Guatemala','Cassava',2011,1996,16540.71,19.85,1
+'Guatemala','Maize',2009,1996,13276.7,19.99,0
+'Guatemala','Maize',2010,1996,14898.25,19.85,0
+'Guatemala','Maize',2011,1996,16540.71,19.85,0
+'Guatemala','Plantains and others',2009,1996,13276.7,19.99,0
+'Guatemala','Plantains and others',2010,1996,14898.25,19.85,0
+'Guatemala','Plantains and others',2011,1996,16540.71,19.85,0
+'Guatemala','Potatoes',2009,1996,13276.7,19.99,0
+'Guatemala','Potatoes',2010,1996,14898.25,19.85,0
+'Guatemala','Potatoes',2011,1996,16540.71,19.85,0
+'Guatemala','Rice, paddy',2009,1996,13276.7,19.99,0
+'Guatemala','Rice, paddy',2010,1996,14898.25,19.85,0
+'Guatemala','Rice, paddy',2011,1996,16540.71,19.85,0
+'Guatemala','Sorghum',2009,1996,13276.7,19.99,0
+'Guatemala','Sorghum',2010,1996,14898.25,19.85,0
+'Guatemala','Sorghum',2011,1996,16540.71,19.85,0
+'Guatemala','Soybeans',2009,1996,13276.7,19.99,0
+'Guatemala','Soybeans',2010,1996,14898.25,19.85,0
+'Guatemala','Soybeans',2011,1996,16540.71,19.85,0
+'Guatemala','Sweet potatoes',2009,1996,13276.7,19.99,0
+'Guatemala','Sweet potatoes',2010,1996,14898.25,19.85,0
+'Guatemala','Sweet potatoes',2011,1996,16540.71,19.85,0
+'Guatemala','Wheat',2009,1996,13276.7,19.99,0
+'Guatemala','Wheat',2010,1996,14898.25,19.85,0
+'Guatemala','Wheat',2011,1996,16540.71,19.85,0
+'Guinea','Cassava',2009,1651,449.26,27.37,0
+'Guinea','Cassava',2010,1651,556.24,27.8,0
+'Guinea','Cassava',2011,1651,663.23,27.51,0
+'Guinea','Maize',2009,1651,449.26,27.37,0
+'Guinea','Maize',2010,1651,556.24,27.8,0
+'Guinea','Maize',2011,1651,663.23,27.51,0
+'Guinea','Plantains and others',2009,1651,449.26,27.37,1
+'Guinea','Plantains and others',2010,1651,556.24,27.8,1
+'Guinea','Plantains and others',2011,1651,663.23,27.51,1
+'Guinea','Potatoes',2009,1651,449.26,27.37,1
+'Guinea','Potatoes',2010,1651,556.24,27.8,1
+'Guinea','Potatoes',2011,1651,663.23,27.51,1
+'Guinea','Rice, paddy',2009,1651,449.26,27.37,1
+'Guinea','Rice, paddy',2010,1651,556.24,27.8,1
+'Guinea','Rice, paddy',2011,1651,663.23,27.51,1
+'Guinea','Sorghum',2009,1651,449.26,27.37,0
+'Guinea','Sorghum',2010,1651,556.24,27.8,0
+'Guinea','Sorghum',2011,1651,663.23,27.51,0
+'Guinea','Sweet potatoes',2009,1651,449.26,27.37,1
+'Guinea','Sweet potatoes',2010,1651,556.24,27.8,1
+'Guinea','Sweet potatoes',2011,1651,663.23,27.51,1
+'Guinea','Yams',2009,1651,449.26,27.37,0
+'Guinea','Yams',2010,1651,556.24,27.8,0
+'Guinea','Yams',2011,1651,663.23,27.51,0
+'Guyana','Cassava',2009,2387,264.47,27.67,0
+'Guyana','Cassava',2010,2387,211.83,27.87,0
+'Guyana','Cassava',2011,2387,400.76,27.43,0
+'Guyana','Maize',2009,2387,264.47,27.67,0
+'Guyana','Maize',2010,2387,211.83,27.87,0
+'Guyana','Maize',2011,2387,400.76,27.43,0
+'Guyana','Plantains and others',2009,2387,264.47,27.67,1
+'Guyana','Plantains and others',2010,2387,211.83,27.87,1
+'Guyana','Plantains and others',2011,2387,400.76,27.43,1
+'Guyana','Rice, paddy',2009,2387,264.47,27.67,0
+'Guyana','Rice, paddy',2010,2387,211.83,27.87,0
+'Guyana','Rice, paddy',2011,2387,400.76,27.43,0
+'Guyana','Sweet potatoes',2009,2387,264.47,27.67,0
+'Guyana','Sweet potatoes',2010,2387,211.83,27.87,0
+'Guyana','Sweet potatoes',2011,2387,400.76,27.43,0
+'Guyana','Yams',2009,2387,264.47,27.67,0
+'Guyana','Yams',2010,2387,211.83,27.87,0
+'Guyana','Yams',2011,2387,400.76,27.43,1
+'Haiti','Cassava',2009,1440,27.85,27.35,1
+'Haiti','Cassava',2010,1440,27.85,27.19,1
+'Haiti','Cassava',2011,1440,27.85,27.1,1
+'Haiti','Maize',2009,1440,27.85,27.35,1
+'Haiti','Maize',2010,1440,27.85,27.19,1
+'Haiti','Maize',2011,1440,27.85,27.1,1
+'Haiti','Plantains and others',2009,1440,27.85,27.35,0
+'Haiti','Plantains and others',2010,1440,27.85,27.19,0
+'Haiti','Plantains and others',2011,1440,27.85,27.1,0
+'Haiti','Potatoes',2009,1440,27.85,27.35,0
+'Haiti','Potatoes',2010,1440,27.85,27.19,0
+'Haiti','Potatoes',2011,1440,27.85,27.1,0
+'Haiti','Rice, paddy',2009,1440,27.85,27.35,0
+'Haiti','Rice, paddy',2010,1440,27.85,27.19,0
+'Haiti','Rice, paddy',2011,1440,27.85,27.1,0
+'Haiti','Sorghum',2009,1440,27.85,27.35,0
+'Haiti','Sorghum',2010,1440,27.85,27.19,0
+'Haiti','Sorghum',2011,1440,27.85,27.1,0
+'Haiti','Sweet potatoes',2009,1440,27.85,27.35,1
+'Haiti','Sweet potatoes',2010,1440,27.85,27.19,1
+'Haiti','Sweet potatoes',2011,1440,27.85,27.1,1
+'Haiti','Yams',2009,1440,27.85,27.35,0
+'Haiti','Yams',2010,1440,27.85,27.19,0
+'Haiti','Yams',2011,1440,27.85,27.1,0
+'Honduras','Cassava',2009,1976,4344.36,24.77,0
+'Honduras','Cassava',2010,1976,5736.63,24.49,0
+'Honduras','Cassava',2011,1976,6324.41,24.63,0
+'Honduras','Maize',2009,1976,4344.36,24.77,0
+'Honduras','Maize',2010,1976,5736.63,24.49,0
+'Honduras','Maize',2011,1976,6324.41,24.63,0
+'Honduras','Plantains and others',2009,1976,4344.36,24.77,0
+'Honduras','Plantains and others',2010,1976,5736.63,24.49,0
+'Honduras','Plantains and others',2011,1976,6324.41,24.63,0
+'Honduras','Potatoes',2009,1976,4344.36,24.77,0
+'Honduras','Potatoes',2010,1976,5736.63,24.49,0
+'Honduras','Potatoes',2011,1976,6324.41,24.63,0
+'Honduras','Rice, paddy',2009,1976,4344.36,24.77,0
+'Honduras','Rice, paddy',2010,1976,5736.63,24.49,0
+'Honduras','Rice, paddy',2011,1976,6324.41,24.63,0
+'Honduras','Sorghum',2009,1976,4344.36,24.77,0
+'Honduras','Sorghum',2010,1976,5736.63,24.49,0
+'Honduras','Sorghum',2011,1976,6324.41,24.63,0
+'Honduras','Soybeans',2009,1976,4344.36,24.77,0
+'Honduras','Soybeans',2010,1976,5736.63,24.49,0
+'Honduras','Soybeans',2011,1976,6324.41,24.63,0
+'Honduras','Sweet potatoes',2009,1976,4344.36,24.77,0
+'Honduras','Sweet potatoes',2010,1976,5736.63,24.49,0
+'Honduras','Sweet potatoes',2011,1976,6324.41,24.63,0
+'Honduras','Wheat',2009,1976,4344.36,24.77,1
+'Honduras','Wheat',2010,1976,5736.63,24.49,1
+'Honduras','Wheat',2011,1976,6324.41,24.63,1
+'Hungary','Maize',2009,589,11144,11.48,0
+'Hungary','Maize',2010,589,10299.5,10.35,0
+'Hungary','Maize',2011,589,8473.26,10.92,0
+'Hungary','Potatoes',2009,589,11144,11.48,0
+'Hungary','Potatoes',2010,589,10299.5,10.35,0
+'Hungary','Potatoes',2011,589,8473.26,10.92,0
+'Hungary','Rice, paddy',2009,589,11144,11.48,0
+'Hungary','Rice, paddy',2010,589,10299.5,10.35,0
+'Hungary','Rice, paddy',2011,589,8473.26,10.92,0
+'Hungary','Sorghum',2009,589,11144,11.48,0
+'Hungary','Sorghum',2010,589,10299.5,10.35,0
+'Hungary','Sorghum',2011,589,8473.26,10.92,0
+'Hungary','Soybeans',2009,589,11144,11.48,0
+'Hungary','Soybeans',2010,589,10299.5,10.35,0
+'Hungary','Soybeans',2011,589,8473.26,10.92,0
+'Hungary','Wheat',2009,589,11144,11.48,0
+'Hungary','Wheat',2010,589,10299.5,10.35,0
+'Hungary','Wheat',2011,589,8473.26,10.92,0
+'India','Cassava',2009,1083,28707.01,26.6127272727273,0
+'India','Cassava',2010,1083,40093.69,26.5790909090909,0
+'India','Cassava',2011,1083,55540,25.7990909090909,0
+'India','Maize',2009,1083,28707.01,26.6127272727273,0
+'India','Maize',2010,1083,40093.69,26.5790909090909,0
+'India','Maize',2011,1083,55540,25.7990909090909,0
+'India','Potatoes',2009,1083,28707.01,26.6127272727273,0
+'India','Potatoes',2010,1083,40093.69,26.5790909090909,0
+'India','Potatoes',2011,1083,55540,25.7990909090909,0
+'India','Rice, paddy',2009,1083,28707.01,26.6127272727273,0
+'India','Rice, paddy',2010,1083,40093.69,26.5790909090909,0
+'India','Rice, paddy',2011,1083,55540,25.7990909090909,0
+'India','Sorghum',2009,1083,28707.01,26.6127272727273,0
+'India','Sorghum',2010,1083,40093.69,26.5790909090909,0
+'India','Sorghum',2011,1083,55540,25.7990909090909,0
+'India','Soybeans',2009,1083,28707.01,26.6127272727273,0
+'India','Soybeans',2010,1083,40093.69,26.5790909090909,0
+'India','Soybeans',2011,1083,55540,25.7990909090909,0
+'India','Sweet potatoes',2009,1083,28707.01,26.6127272727273,0
+'India','Sweet potatoes',2010,1083,40093.69,26.5790909090909,0
+'India','Sweet potatoes',2011,1083,55540,25.7990909090909,0
+'India','Wheat',2009,1083,28707.01,26.6127272727273,0
+'India','Wheat',2010,1083,40093.69,26.5790909090909,0
+'India','Wheat',2011,1083,55540,25.7990909090909,0
+'Indonesia','Cassava',2009,2702,1597,27.075,0
+'Indonesia','Cassava',2010,2702,1597,27.0766666666667,0
+'Indonesia','Cassava',2011,2702,1597,26.8366666666667,0
+'Indonesia','Maize',2009,2702,1597,27.075,0
+'Indonesia','Maize',2010,2702,1597,27.0766666666667,0
+'Indonesia','Maize',2011,2702,1597,26.8366666666667,0
+'Indonesia','Potatoes',2009,2702,1597,27.075,0
+'Indonesia','Potatoes',2010,2702,1597,27.0766666666667,0
+'Indonesia','Potatoes',2011,2702,1597,26.8366666666667,0
+'Indonesia','Rice, paddy',2009,2702,1597,27.075,0
+'Indonesia','Rice, paddy',2010,2702,1597,27.0766666666667,0
+'Indonesia','Rice, paddy',2011,2702,1597,26.8366666666667,0
+'Indonesia','Soybeans',2009,2702,1597,27.075,0
+'Indonesia','Soybeans',2010,2702,1597,27.0766666666667,0
+'Indonesia','Soybeans',2011,2702,1597,26.8366666666667,0
+'Indonesia','Sweet potatoes',2009,2702,1597,27.075,0
+'Indonesia','Sweet potatoes',2010,2702,1597,27.0766666666667,0
+'Indonesia','Sweet potatoes',2011,2702,1597,26.8366666666667,0
+'Iraq','Maize',2009,216,1429.27,22.065,0
+'Iraq','Maize',2010,216,1612.61,23.73,0
+'Iraq','Maize',2011,216,1795.94,21.61,0
+'Iraq','Potatoes',2009,216,1429.27,22.065,0
+'Iraq','Potatoes',2010,216,1612.61,23.73,0
+'Iraq','Potatoes',2011,216,1795.94,21.61,0
+'Iraq','Rice, paddy',2009,216,1429.27,22.065,0
+'Iraq','Rice, paddy',2010,216,1612.61,23.73,0
+'Iraq','Rice, paddy',2011,216,1795.94,21.61,0
+'Iraq','Sorghum',2009,216,1429.27,22.065,0
+'Iraq','Sorghum',2010,216,1612.61,23.73,0
+'Iraq','Sorghum',2011,216,1795.94,21.61,0
+'Iraq','Soybeans',2009,216,1429.27,22.065,1
+'Iraq','Soybeans',2010,216,1612.61,23.73,1
+'Iraq','Soybeans',2011,216,1795.94,21.61,1
+'Iraq','Wheat',2009,216,1429.27,22.065,0
+'Iraq','Wheat',2010,216,1612.61,23.73,0
+'Iraq','Wheat',2011,216,1795.94,21.61,0
+'Ireland','Potatoes',2009,1118,2268.1,9.47,0
+'Ireland','Potatoes',2010,1118,2529.2,8.38,0
+'Ireland','Potatoes',2011,1118,3664.3,9.76,0
+'Ireland','Wheat',2009,1118,2268.1,9.47,0
+'Ireland','Wheat',2010,1118,2529.2,8.38,0
+'Ireland','Wheat',2011,1118,3664.3,9.76,0
+'Italy','Maize',2009,832,74172,10.695,0
+'Italy','Maize',2010,832,71613,9.84,0
+'Italy','Maize',2011,832,70690,11.07,0
+'Italy','Potatoes',2009,832,74172,10.695,0
+'Italy','Potatoes',2010,832,71613,9.84,0
+'Italy','Potatoes',2011,832,70690,11.07,0
+'Italy','Rice, paddy',2009,832,74172,10.695,0
+'Italy','Rice, paddy',2010,832,71613,9.84,0
+'Italy','Rice, paddy',2011,832,70690,11.07,0
+'Italy','Sorghum',2009,832,74172,10.695,0
+'Italy','Sorghum',2010,832,71613,9.84,0
+'Italy','Sorghum',2011,832,70690,11.07,0
+'Italy','Soybeans',2009,832,74172,10.695,0
+'Italy','Soybeans',2010,832,71613,9.84,0
+'Italy','Soybeans',2011,832,70690,11.07,0
+'Italy','Sweet potatoes',2009,832,74172,10.695,0
+'Italy','Sweet potatoes',2010,832,71613,9.84,0
+'Italy','Sweet potatoes',2011,832,70690,11.07,0
+'Italy','Wheat',2009,832,74172,10.695,0
+'Italy','Wheat',2010,832,71613,9.84,0
+'Italy','Wheat',2011,832,70690,11.07,0
+'Jamaica','Cassava',2009,2051,909.71,27.42,0
+'Jamaica','Cassava',2010,2051,909.71,27.09,0
+'Jamaica','Cassava',2011,2051,909.71,27.17,0
+'Jamaica','Maize',2009,2051,909.71,27.42,1
+'Jamaica','Maize',2010,2051,909.71,27.09,1
+'Jamaica','Maize',2011,2051,909.71,27.17,1
+'Jamaica','Plantains and others',2009,2051,909.71,27.42,0
+'Jamaica','Plantains and others',2010,2051,909.71,27.09,0
+'Jamaica','Plantains and others',2011,2051,909.71,27.17,0
+'Jamaica','Potatoes',2009,2051,909.71,27.42,0
+'Jamaica','Potatoes',2010,2051,909.71,27.09,0
+'Jamaica','Potatoes',2011,2051,909.71,27.17,0
+'Jamaica','Rice, paddy',2009,2051,909.71,27.42,0
+'Jamaica','Rice, paddy',2010,2051,909.71,27.09,0
+'Jamaica','Rice, paddy',2011,2051,909.71,27.17,0
+'Jamaica','Sweet potatoes',2009,2051,909.71,27.42,0
+'Jamaica','Sweet potatoes',2010,2051,909.71,27.09,0
+'Jamaica','Sweet potatoes',2011,2051,909.71,27.17,0
+'Jamaica','Yams',2009,2051,909.71,27.42,0
+'Jamaica','Yams',2010,2051,909.71,27.09,0
+'Jamaica','Yams',2011,2051,909.71,27.17,0
+'Japan','Maize',2009,1668,60970.8,15.055,0
+'Japan','Maize',2010,1668,55576,15.24,0
+'Japan','Maize',2011,1668,51796.3,14.7966666666667,0
+'Japan','Potatoes',2009,1668,60970.8,15.055,0
+'Japan','Potatoes',2010,1668,55576,15.24,0
+'Japan','Potatoes',2011,1668,51796.3,14.7966666666667,0
+'Japan','Rice, paddy',2009,1668,60970.8,15.055,0
+'Japan','Rice, paddy',2010,1668,55576,15.24,0
+'Japan','Rice, paddy',2011,1668,51796.3,14.7966666666667,0
+'Japan','Soybeans',2009,1668,60970.8,15.055,0
+'Japan','Soybeans',2010,1668,55576,15.24,0
+'Japan','Soybeans',2011,1668,51796.3,14.7966666666667,0
+'Japan','Sweet potatoes',2009,1668,60970.8,15.055,0
+'Japan','Sweet potatoes',2010,1668,55576,15.24,0
+'Japan','Sweet potatoes',2011,1668,51796.3,14.7966666666667,0
+'Japan','Wheat',2009,1668,60970.8,15.055,0
+'Japan','Wheat',2010,1668,55576,15.24,0
+'Japan','Wheat',2011,1668,51796.3,14.7966666666667,0
+'Japan','Yams',2009,1668,60970.8,15.055,0
+'Japan','Yams',2010,1668,55576,15.24,0
+'Japan','Yams',2011,1668,51796.3,14.7966666666667,0
+'Kazakhstan','Maize',2009,250,8716.14,4.9,0
+'Kazakhstan','Maize',2010,250,6283.85,4.955,0
+'Kazakhstan','Maize',2011,250,10656.6,4.605,0
+'Kazakhstan','Potatoes',2009,250,8716.14,4.9,0
+'Kazakhstan','Potatoes',2010,250,6283.85,4.955,0
+'Kazakhstan','Potatoes',2011,250,10656.6,4.605,0
+'Kazakhstan','Rice, paddy',2009,250,8716.14,4.9,0
+'Kazakhstan','Rice, paddy',2010,250,6283.85,4.955,0
+'Kazakhstan','Rice, paddy',2011,250,10656.6,4.605,0
+'Kazakhstan','Sorghum',2009,250,8716.14,4.9,1
+'Kazakhstan','Sorghum',2010,250,6283.85,4.955,1
+'Kazakhstan','Sorghum',2011,250,10656.6,4.605,0
+'Kazakhstan','Soybeans',2009,250,8716.14,4.9,0
+'Kazakhstan','Soybeans',2010,250,6283.85,4.955,0
+'Kazakhstan','Soybeans',2011,250,10656.6,4.605,0
+'Kazakhstan','Wheat',2009,250,8716.14,4.9,1
+'Kazakhstan','Wheat',2010,250,6283.85,4.955,1
+'Kazakhstan','Wheat',2011,250,10656.6,4.605,0
+'Kenya','Cassava',2009,630,1578,17.3,0
+'Kenya','Cassava',2010,630,1578,16.82,1
+'Kenya','Cassava',2011,630,1578,16.9,0
+'Kenya','Maize',2009,630,1578,17.3,1
+'Kenya','Maize',2010,630,1578,16.82,0
+'Kenya','Maize',2011,630,1578,16.9,0
+'Kenya','Plantains and others',2009,630,1578,17.3,0
+'Kenya','Plantains and others',2010,630,1578,16.82,0
+'Kenya','Plantains and others',2011,630,1578,16.9,0
+'Kenya','Potatoes',2009,630,1578,17.3,0
+'Kenya','Potatoes',2010,630,1578,16.82,0
+'Kenya','Potatoes',2011,630,1578,16.9,0
+'Kenya','Rice, paddy',2009,630,1578,17.3,1
+'Kenya','Rice, paddy',2010,630,1578,16.82,0
+'Kenya','Rice, paddy',2011,630,1578,16.9,0
+'Kenya','Sorghum',2009,630,1578,17.3,1
+'Kenya','Sorghum',2010,630,1578,16.82,0
+'Kenya','Sorghum',2011,630,1578,16.9,1
+'Kenya','Soybeans',2009,630,1578,17.3,1
+'Kenya','Soybeans',2010,630,1578,16.82,1
+'Kenya','Soybeans',2011,630,1578,16.9,0
+'Kenya','Sweet potatoes',2009,630,1578,17.3,0
+'Kenya','Sweet potatoes',2010,630,1578,16.82,0
+'Kenya','Sweet potatoes',2011,630,1578,16.9,0
+'Kenya','Wheat',2009,630,1578,17.3,0
+'Kenya','Wheat',2010,630,1578,16.82,0
+'Kenya','Wheat',2011,630,1578,16.9,0
+'Kenya','Yams',2009,630,1578,17.3,1
+'Kenya','Yams',2010,630,1578,16.82,0
+'Kenya','Yams',2011,630,1578,16.9,0
+'Latvia','Potatoes',2009,641,881.2,6.51,0
+'Latvia','Potatoes',2010,641,1027.5,5.67,0
+'Latvia','Potatoes',2011,641,1070.5,7.25,0
+'Latvia','Wheat',2009,641,881.2,6.51,0
+'Latvia','Wheat',2010,641,1027.5,5.67,0
+'Latvia','Wheat',2011,641,1070.5,7.25,0
+'Lebanon','Maize',2009,661,1816,20.19,0
+'Lebanon','Maize',2010,661,1816,21.26,0
+'Lebanon','Maize',2011,661,1816,19.67,0
+'Lebanon','Potatoes',2009,661,1816,20.19,0
+'Lebanon','Potatoes',2010,661,1816,21.26,0
+'Lebanon','Potatoes',2011,661,1816,19.67,0
+'Lebanon','Sorghum',2009,661,1816,20.19,0
+'Lebanon','Sorghum',2010,661,1816,21.26,0
+'Lebanon','Sorghum',2011,661,1816,19.67,0
+'Lebanon','Wheat',2009,661,1816,20.19,0
+'Lebanon','Wheat',2010,661,1816,21.26,0
+'Lebanon','Wheat',2011,661,1816,19.67,0
+'Lesotho','Maize',2009,788,77.7,14.62,1
+'Lesotho','Maize',2010,788,80.07,15.23,1
+'Lesotho','Maize',2011,788,175.27,14.32,1
+'Lesotho','Potatoes',2009,788,77.7,14.62,0
+'Lesotho','Potatoes',2010,788,80.07,15.23,0
+'Lesotho','Potatoes',2011,788,175.27,14.32,0
+'Lesotho','Sorghum',2009,788,77.7,14.62,1
+'Lesotho','Sorghum',2010,788,80.07,15.23,0
+'Lesotho','Sorghum',2011,788,175.27,14.32,1
+'Lesotho','Wheat',2009,788,77.7,14.62,1
+'Lesotho','Wheat',2010,788,80.07,15.23,1
+'Lesotho','Wheat',2011,788,175.27,14.32,1
+'Libya','Maize',2009,56,6046,20.235,0
+'Libya','Maize',2010,56,3548,20.84,0
+'Libya','Maize',2011,56,3548,19.865,0
+'Libya','Potatoes',2009,56,6046,20.235,0
+'Libya','Potatoes',2010,56,3548,20.84,0
+'Libya','Potatoes',2011,56,3548,19.865,0
+'Libya','Wheat',2009,56,6046,20.235,1
+'Libya','Wheat',2010,56,3548,20.84,1
+'Libya','Wheat',2011,56,3548,19.865,1
+'Lithuania','Maize',2009,656,2748.8,6.7,0
+'Lithuania','Maize',2010,656,1803.77,6.14,0
+'Lithuania','Maize',2011,656,2062.34,7.32,0
+'Lithuania','Potatoes',2009,656,2748.8,6.7,0
+'Lithuania','Potatoes',2010,656,1803.77,6.14,0
+'Lithuania','Potatoes',2011,656,2062.34,7.32,0
+'Lithuania','Wheat',2009,656,2748.8,6.7,0
+'Lithuania','Wheat',2010,656,1803.77,6.14,0
+'Lithuania','Wheat',2011,656,2062.34,7.32,0
+'Madagascar','Cassava',2009,1513,143.9,20.13,0
+'Madagascar','Cassava',2010,1513,241.89,20.31,0
+'Madagascar','Cassava',2011,1513,310.36,20.33,0
+'Madagascar','Maize',2009,1513,143.9,20.13,0
+'Madagascar','Maize',2010,1513,241.89,20.31,0
+'Madagascar','Maize',2011,1513,310.36,20.33,0
+'Madagascar','Potatoes',2009,1513,143.9,20.13,1
+'Madagascar','Potatoes',2010,1513,241.89,20.31,1
+'Madagascar','Potatoes',2011,1513,310.36,20.33,1
+'Madagascar','Rice, paddy',2009,1513,143.9,20.13,0
+'Madagascar','Rice, paddy',2010,1513,241.89,20.31,0
+'Madagascar','Rice, paddy',2011,1513,310.36,20.33,0
+'Madagascar','Sorghum',2009,1513,143.9,20.13,1
+'Madagascar','Sorghum',2010,1513,241.89,20.31,1
+'Madagascar','Sorghum',2011,1513,310.36,20.33,1
+'Madagascar','Soybeans',2009,1513,143.9,20.13,1
+'Madagascar','Soybeans',2010,1513,241.89,20.31,1
+'Madagascar','Soybeans',2011,1513,310.36,20.33,1
+'Madagascar','Sweet potatoes',2009,1513,143.9,20.13,0
+'Madagascar','Sweet potatoes',2010,1513,241.89,20.31,0
+'Madagascar','Sweet potatoes',2011,1513,310.36,20.33,0
+'Madagascar','Wheat',2009,1513,143.9,20.13,0
+'Madagascar','Wheat',2010,1513,241.89,20.31,0
+'Madagascar','Wheat',2011,1513,310.36,20.33,0
+'Malawi','Cassava',2009,1181,736.25,20.68,0
+'Malawi','Cassava',2010,1181,584.12,21.34,0
+'Malawi','Cassava',2011,1181,553.57,20.92,0
+'Malawi','Maize',2009,1181,736.25,20.68,0
+'Malawi','Maize',2010,1181,584.12,21.34,0
+'Malawi','Maize',2011,1181,553.57,20.92,0
+'Malawi','Plantains and others',2009,1181,736.25,20.68,0
+'Malawi','Plantains and others',2010,1181,584.12,21.34,0
+'Malawi','Plantains and others',2011,1181,553.57,20.92,0
+'Malawi','Potatoes',2009,1181,736.25,20.68,0
+'Malawi','Potatoes',2010,1181,584.12,21.34,0
+'Malawi','Potatoes',2011,1181,553.57,20.92,0
+'Malawi','Rice, paddy',2009,1181,736.25,20.68,1
+'Malawi','Rice, paddy',2010,1181,584.12,21.34,1
+'Malawi','Rice, paddy',2011,1181,553.57,20.92,1
+'Malawi','Sorghum',2009,1181,736.25,20.68,0
+'Malawi','Sorghum',2010,1181,584.12,21.34,1
+'Malawi','Sorghum',2011,1181,553.57,20.92,0
+'Malawi','Soybeans',2009,1181,736.25,20.68,1
+'Malawi','Soybeans',2010,1181,584.12,21.34,1
+'Malawi','Soybeans',2011,1181,553.57,20.92,1
+'Malawi','Wheat',2009,1181,736.25,20.68,0
+'Malawi','Wheat',2010,1181,584.12,21.34,0
+'Malawi','Wheat',2011,1181,553.57,20.92,0
+'Malaysia','Cassava',2009,2875,52464.19,27.47,0
+'Malaysia','Cassava',2010,2875,60194.83,27.69,0
+'Malaysia','Cassava',2011,2875,41562.16,27.27,0
+'Malaysia','Maize',2009,2875,52464.19,27.47,0
+'Malaysia','Maize',2010,2875,60194.83,27.69,0
+'Malaysia','Maize',2011,2875,41562.16,27.27,0
+'Malaysia','Rice, paddy',2009,2875,52464.19,27.47,0
+'Malaysia','Rice, paddy',2010,2875,60194.83,27.69,0
+'Malaysia','Rice, paddy',2011,2875,41562.16,27.27,0
+'Malaysia','Sweet potatoes',2009,2875,52464.19,27.47,0
+'Malaysia','Sweet potatoes',2010,2875,60194.83,27.69,0
+'Malaysia','Sweet potatoes',2011,2875,41562.16,27.27,0
+'Mali','Cassava',2009,282,4.12,27.89,0
+'Mali','Cassava',2010,282,3.84,28.18,0
+'Mali','Cassava',2011,282,3.25,27.79,0
+'Mali','Maize',2009,282,4.12,27.89,0
+'Mali','Maize',2010,282,3.84,28.18,0
+'Mali','Maize',2011,282,3.25,27.79,0
+'Mali','Potatoes',2009,282,4.12,27.89,0
+'Mali','Potatoes',2010,282,3.84,28.18,0
+'Mali','Potatoes',2011,282,3.25,27.79,0
+'Mali','Rice, paddy',2009,282,4.12,27.89,0
+'Mali','Rice, paddy',2010,282,3.84,28.18,1
+'Mali','Rice, paddy',2011,282,3.25,27.79,0
+'Mali','Sorghum',2009,282,4.12,27.89,0
+'Mali','Sorghum',2010,282,3.84,28.18,0
+'Mali','Sorghum',2011,282,3.25,27.79,1
+'Mali','Soybeans',2009,282,4.12,27.89,1
+'Mali','Soybeans',2010,282,3.84,28.18,1
+'Mali','Soybeans',2011,282,3.25,27.79,1
+'Mali','Sweet potatoes',2009,282,4.12,27.89,0
+'Mali','Sweet potatoes',2010,282,3.84,28.18,0
+'Mali','Sweet potatoes',2011,282,3.25,27.79,0
+'Mali','Wheat',2009,282,4.12,27.89,0
+'Mali','Wheat',2010,282,3.84,28.18,0
+'Mali','Wheat',2011,282,3.25,27.79,0
+'Mali','Yams',2009,282,4.12,27.89,0
+'Mali','Yams',2010,282,3.84,28.18,0
+'Mali','Yams',2011,282,3.25,27.79,0
+'Mauritania','Maize',2009,92,4.29,27.57,1
+'Mauritania','Maize',2010,92,67.59,28.7,1
+'Mauritania','Maize',2011,92,13.35,27.87,1
+'Mauritania','Potatoes',2009,92,4.29,27.57,1
+'Mauritania','Potatoes',2010,92,67.59,28.7,1
+'Mauritania','Potatoes',2011,92,13.35,27.87,1
+'Mauritania','Rice, paddy',2009,92,4.29,27.57,0
+'Mauritania','Rice, paddy',2010,92,67.59,28.7,0
+'Mauritania','Rice, paddy',2011,92,13.35,27.87,0
+'Mauritania','Sorghum',2009,92,4.29,27.57,1
+'Mauritania','Sorghum',2010,92,67.59,28.7,1
+'Mauritania','Sorghum',2011,92,13.35,27.87,1
+'Mauritania','Sweet potatoes',2009,92,4.29,27.57,1
+'Mauritania','Sweet potatoes',2010,92,67.59,28.7,1
+'Mauritania','Sweet potatoes',2011,92,13.35,27.87,1
+'Mauritania','Wheat',2009,92,4.29,27.57,0
+'Mauritania','Wheat',2010,92,67.59,28.7,0
+'Mauritania','Wheat',2011,92,13.35,27.87,0
+'Mauritania','Yams',2009,92,4.29,27.57,0
+'Mauritania','Yams',2010,92,67.59,28.7,0
+'Mauritania','Yams',2011,92,13.35,27.87,0
+'Mauritius','Cassava',2009,2041,749.41,24.58,0
+'Mauritius','Cassava',2010,2041,731.46,24.67,0
+'Mauritius','Cassava',2011,2041,685.98,24.52,0
+'Mauritius','Maize',2009,2041,749.41,24.58,0
+'Mauritius','Maize',2010,2041,731.46,24.67,0
+'Mauritius','Maize',2011,2041,685.98,24.52,0
+'Mauritius','Potatoes',2009,2041,749.41,24.58,0
+'Mauritius','Potatoes',2010,2041,731.46,24.67,0
+'Mauritius','Potatoes',2011,2041,685.98,24.52,0
+'Mauritius','Rice, paddy',2009,2041,749.41,24.58,0
+'Mauritius','Rice, paddy',2010,2041,731.46,24.67,0
+'Mauritius','Rice, paddy',2011,2041,685.98,24.52,0
+'Mauritius','Sweet potatoes',2009,2041,749.41,24.58,0
+'Mauritius','Sweet potatoes',2010,2041,731.46,24.67,0
+'Mauritius','Sweet potatoes',2011,2041,685.98,24.52,0
+'Mexico','Cassava',2009,758,61690.08,20.785,0
+'Mexico','Cassava',2010,758,63402.29,19.98625,0
+'Mexico','Cassava',2011,758,65961.1,20.5225,0
+'Mexico','Maize',2009,758,61690.08,20.785,0
+'Mexico','Maize',2010,758,63402.29,19.98625,0
+'Mexico','Maize',2011,758,65961.1,20.5225,0
+'Mexico','Potatoes',2009,758,61690.08,20.785,0
+'Mexico','Potatoes',2010,758,63402.29,19.98625,0
+'Mexico','Potatoes',2011,758,65961.1,20.5225,0
+'Mexico','Rice, paddy',2009,758,61690.08,20.785,0
+'Mexico','Rice, paddy',2010,758,63402.29,19.98625,0
+'Mexico','Rice, paddy',2011,758,65961.1,20.5225,0
+'Mexico','Sorghum',2009,758,61690.08,20.785,0
+'Mexico','Sorghum',2010,758,63402.29,19.98625,0
+'Mexico','Sorghum',2011,758,65961.1,20.5225,0
+'Mexico','Soybeans',2009,758,61690.08,20.785,0
+'Mexico','Soybeans',2010,758,63402.29,19.98625,0
+'Mexico','Soybeans',2011,758,65961.1,20.5225,0
+'Mexico','Sweet potatoes',2009,758,61690.08,20.785,0
+'Mexico','Sweet potatoes',2010,758,63402.29,19.98625,0
+'Mexico','Sweet potatoes',2011,758,65961.1,20.5225,0
+'Mexico','Wheat',2009,758,61690.08,20.785,0
+'Mexico','Wheat',2010,758,63402.29,19.98625,0
+'Mexico','Wheat',2011,758,65961.1,20.5225,0
+'Montenegro','Maize',2009,241,0.55,11.46,0
+'Montenegro','Maize',2010,241,66,11.25,0
+'Montenegro','Maize',2011,241,75,11.25,0
+'Montenegro','Potatoes',2009,241,0.55,11.46,0
+'Montenegro','Potatoes',2010,241,66,11.25,0
+'Montenegro','Potatoes',2011,241,75,11.25,0
+'Montenegro','Wheat',2009,241,0.55,11.46,0
+'Montenegro','Wheat',2010,241,66,11.25,0
+'Montenegro','Wheat',2011,241,75,11.25,0
+'Morocco','Maize',2009,346,13697,18.645,1
+'Morocco','Maize',2010,346,13697,18.85,1
+'Morocco','Maize',2011,346,13697,18.56,1
+'Morocco','Potatoes',2009,346,13697,18.645,0
+'Morocco','Potatoes',2010,346,13697,18.85,0
+'Morocco','Potatoes',2011,346,13697,18.56,0
+'Morocco','Rice, paddy',2009,346,13697,18.645,0
+'Morocco','Rice, paddy',2010,346,13697,18.85,0
+'Morocco','Rice, paddy',2011,346,13697,18.56,0
+'Morocco','Sorghum',2009,346,13697,18.645,0
+'Morocco','Sorghum',2010,346,13697,18.85,1
+'Morocco','Sorghum',2011,346,13697,18.56,0
+'Morocco','Soybeans',2009,346,13697,18.645,1
+'Morocco','Soybeans',2010,346,13697,18.85,1
+'Morocco','Soybeans',2011,346,13697,18.56,1
+'Morocco','Sweet potatoes',2009,346,13697,18.645,0
+'Morocco','Sweet potatoes',2010,346,13697,18.85,0
+'Morocco','Sweet potatoes',2011,346,13697,18.56,0
+'Morocco','Wheat',2009,346,13697,18.645,0
+'Morocco','Wheat',2010,346,13697,18.85,0
+'Morocco','Wheat',2011,346,13697,18.56,0
+'Mozambique','Cassava',2009,1032,914.92,21.7,1
+'Mozambique','Cassava',2010,1032,1187.1,22.1,0
+'Mozambique','Cassava',2011,1032,766.93,21.69,0
+'Mozambique','Maize',2009,1032,914.92,21.7,1
+'Mozambique','Maize',2010,1032,1187.1,22.1,1
+'Mozambique','Maize',2011,1032,766.93,21.69,1
+'Mozambique','Potatoes',2009,1032,914.92,21.7,0
+'Mozambique','Potatoes',2010,1032,1187.1,22.1,0
+'Mozambique','Potatoes',2011,1032,766.93,21.69,0
+'Mozambique','Rice, paddy',2009,1032,914.92,21.7,1
+'Mozambique','Rice, paddy',2010,1032,1187.1,22.1,1
+'Mozambique','Rice, paddy',2011,1032,766.93,21.69,1
+'Mozambique','Sorghum',2009,1032,914.92,21.7,1
+'Mozambique','Sorghum',2010,1032,1187.1,22.1,1
+'Mozambique','Sorghum',2011,1032,766.93,21.69,1
+'Mozambique','Sweet potatoes',2009,1032,914.92,21.7,0
+'Mozambique','Sweet potatoes',2010,1032,1187.1,22.1,0
+'Mozambique','Sweet potatoes',2011,1032,766.93,21.69,0
+'Mozambique','Wheat',2009,1032,914.92,21.7,1
+'Mozambique','Wheat',2010,1032,1187.1,22.1,1
+'Mozambique','Wheat',2011,1032,766.93,21.69,0
+'Namibia','Maize',2009,285,56,20.02,0
+'Namibia','Maize',2010,285,56,20.62,0
+'Namibia','Maize',2011,285,56,19.26,0
+'Namibia','Potatoes',2009,285,56,20.02,0
+'Namibia','Potatoes',2010,285,56,20.62,0
+'Namibia','Potatoes',2011,285,56,19.26,0
+'Namibia','Sorghum',2009,285,56,20.02,1
+'Namibia','Sorghum',2010,285,56,20.62,1
+'Namibia','Sorghum',2011,285,56,19.26,1
+'Namibia','Wheat',2009,285,56,20.02,0
+'Namibia','Wheat',2010,285,56,20.62,0
+'Namibia','Wheat',2011,285,56,19.26,0
+'Nepal','Maize',2009,1500,209.52,15.91,0
+'Nepal','Maize',2010,1500,332.01,15.96,0
+'Nepal','Maize',2011,1500,342.92,15.12,0
+'Nepal','Potatoes',2009,1500,209.52,15.91,0
+'Nepal','Potatoes',2010,1500,332.01,15.96,0
+'Nepal','Potatoes',2011,1500,342.92,15.12,0
+'Nepal','Rice, paddy',2009,1500,209.52,15.91,0
+'Nepal','Rice, paddy',2010,1500,332.01,15.96,0
+'Nepal','Rice, paddy',2011,1500,342.92,15.12,0
+'Nepal','Soybeans',2009,1500,209.52,15.91,1
+'Nepal','Soybeans',2010,1500,332.01,15.96,1
+'Nepal','Soybeans',2011,1500,342.92,15.12,1
+'Nepal','Wheat',2009,1500,209.52,15.91,0
+'Nepal','Wheat',2010,1500,332.01,15.96,0
+'Nepal','Wheat',2011,1500,342.92,15.12,0
+'Netherlands','Maize',2009,778,9857.2,10.33,0
+'Netherlands','Maize',2010,778,9586.03,8.84,0
+'Netherlands','Maize',2011,778,10953.91,10.73,0
+'Netherlands','Potatoes',2009,778,9857.2,10.33,0
+'Netherlands','Potatoes',2010,778,9586.03,8.84,0
+'Netherlands','Potatoes',2011,778,10953.91,10.73,0
+'Netherlands','Wheat',2009,778,9857.2,10.33,0
+'Netherlands','Wheat',2010,778,9586.03,8.84,0
+'Netherlands','Wheat',2011,778,10953.91,10.73,0
+'New Zealand','Maize',2009,1732,5086,12.84,0
+'New Zealand','Maize',2010,1732,5086,13.54,0
+'New Zealand','Maize',2011,1732,5086,13.46,0
+'New Zealand','Potatoes',2009,1732,5086,12.84,0
+'New Zealand','Potatoes',2010,1732,5086,13.54,0
+'New Zealand','Potatoes',2011,1732,5086,13.46,0
+'New Zealand','Sweet potatoes',2009,1732,5086,12.84,0
+'New Zealand','Sweet potatoes',2010,1732,5086,13.54,0
+'New Zealand','Sweet potatoes',2011,1732,5086,13.46,0
+'New Zealand','Wheat',2009,1732,5086,12.84,0
+'New Zealand','Wheat',2010,1732,5086,13.54,0
+'New Zealand','Wheat',2011,1732,5086,13.46,0
+'Nicaragua','Cassava',2009,2280,9387.95,27.23,0
+'Nicaragua','Cassava',2010,2280,12242.19,27.01,0
+'Nicaragua','Cassava',2011,2280,4932.05,26.94,0
+'Nicaragua','Maize',2009,2280,9387.95,27.23,0
+'Nicaragua','Maize',2010,2280,12242.19,27.01,0
+'Nicaragua','Maize',2011,2280,4932.05,26.94,0
+'Nicaragua','Plantains and others',2009,2280,9387.95,27.23,0
+'Nicaragua','Plantains and others',2010,2280,12242.19,27.01,0
+'Nicaragua','Plantains and others',2011,2280,4932.05,26.94,0
+'Nicaragua','Potatoes',2009,2280,9387.95,27.23,0
+'Nicaragua','Potatoes',2010,2280,12242.19,27.01,0
+'Nicaragua','Potatoes',2011,2280,4932.05,26.94,0
+'Nicaragua','Rice, paddy',2009,2280,9387.95,27.23,0
+'Nicaragua','Rice, paddy',2010,2280,12242.19,27.01,0
+'Nicaragua','Rice, paddy',2011,2280,4932.05,26.94,0
+'Nicaragua','Sorghum',2009,2280,9387.95,27.23,0
+'Nicaragua','Sorghum',2010,2280,12242.19,27.01,0
+'Nicaragua','Sorghum',2011,2280,4932.05,26.94,0
+'Nicaragua','Soybeans',2009,2280,9387.95,27.23,0
+'Nicaragua','Soybeans',2010,2280,12242.19,27.01,0
+'Nicaragua','Soybeans',2011,2280,4932.05,26.94,0
+'Nicaragua','Yams',2009,2280,9387.95,27.23,0
+'Nicaragua','Yams',2010,2280,12242.19,27.01,0
+'Nicaragua','Yams',2011,2280,4932.05,26.94,0
+'Niger','Cassava',2009,151,7.32,30.32,0
+'Niger','Cassava',2010,151,11.49,30.32,0
+'Niger','Cassava',2011,151,10.59,30.1,0
+'Niger','Maize',2009,151,7.32,30.32,1
+'Niger','Maize',2010,151,11.49,30.32,1
+'Niger','Maize',2011,151,10.59,30.1,1
+'Niger','Potatoes',2009,151,7.32,30.32,0
+'Niger','Potatoes',2010,151,11.49,30.32,0
+'Niger','Potatoes',2011,151,10.59,30.1,0
+'Niger','Rice, paddy',2009,151,7.32,30.32,0
+'Niger','Rice, paddy',2010,151,11.49,30.32,0
+'Niger','Rice, paddy',2011,151,10.59,30.1,0
+'Niger','Sorghum',2009,151,7.32,30.32,1
+'Niger','Sorghum',2010,151,11.49,30.32,1
+'Niger','Sorghum',2011,151,10.59,30.1,1
+'Niger','Sweet potatoes',2009,151,7.32,30.32,0
+'Niger','Sweet potatoes',2010,151,11.49,30.32,0
+'Niger','Sweet potatoes',2011,151,10.59,30.1,0
+'Niger','Wheat',2009,151,7.32,30.32,0
+'Niger','Wheat',2010,151,11.49,30.32,0
+'Niger','Wheat',2011,151,10.59,30.1,0
+'Norway','Potatoes',2009,1414,534.56,3.31,0
+'Norway','Potatoes',2010,1414,698.98,1.3,0
+'Norway','Potatoes',2011,1414,823.96,4.14,0
+'Norway','Wheat',2009,1414,534.56,3.31,0
+'Norway','Wheat',2010,1414,698.98,1.3,0
+'Norway','Wheat',2011,1414,823.96,4.14,0
+'Pakistan','Maize',2009,494,3957.61,24.7633333333333,0
+'Pakistan','Maize',2010,494,2968.44,24.8855555555556,0
+'Pakistan','Maize',2011,494,1979.27,24.48,0
+'Pakistan','Potatoes',2009,494,3957.61,24.7633333333333,0
+'Pakistan','Potatoes',2010,494,2968.44,24.8855555555556,0
+'Pakistan','Potatoes',2011,494,1979.27,24.48,0
+'Pakistan','Rice, paddy',2009,494,3957.61,24.7633333333333,0
+'Pakistan','Rice, paddy',2010,494,2968.44,24.8855555555556,0
+'Pakistan','Rice, paddy',2011,494,1979.27,24.48,0
+'Pakistan','Sorghum',2009,494,3957.61,24.7633333333333,1
+'Pakistan','Sorghum',2010,494,2968.44,24.8855555555556,1
+'Pakistan','Sorghum',2011,494,1979.27,24.48,1
+'Pakistan','Soybeans',2009,494,3957.61,24.7633333333333,1
+'Pakistan','Soybeans',2010,494,2968.44,24.8855555555556,1
+'Pakistan','Soybeans',2011,494,1979.27,24.48,1
+'Pakistan','Sweet potatoes',2009,494,3957.61,24.7633333333333,0
+'Pakistan','Sweet potatoes',2010,494,2968.44,24.8855555555556,0
+'Pakistan','Sweet potatoes',2011,494,1979.27,24.48,0
+'Pakistan','Wheat',2009,494,3957.61,24.7633333333333,0
+'Pakistan','Wheat',2010,494,2968.44,24.8855555555556,0
+'Pakistan','Wheat',2011,494,1979.27,24.48,0
+'Papua New Guinea','Cassava',2009,3142,105,25.08,0
+'Papua New Guinea','Cassava',2010,3142,105,25.74,0
+'Papua New Guinea','Cassava',2011,3142,105,25.17,0
+'Papua New Guinea','Maize',2009,3142,105,25.08,0
+'Papua New Guinea','Maize',2010,3142,105,25.74,0
+'Papua New Guinea','Maize',2011,3142,105,25.17,0
+'Papua New Guinea','Potatoes',2009,3142,105,25.08,1
+'Papua New Guinea','Potatoes',2010,3142,105,25.74,1
+'Papua New Guinea','Potatoes',2011,3142,105,25.17,1
+'Papua New Guinea','Rice, paddy',2009,3142,105,25.08,1
+'Papua New Guinea','Rice, paddy',2010,3142,105,25.74,1
+'Papua New Guinea','Rice, paddy',2011,3142,105,25.17,1
+'Papua New Guinea','Sorghum',2009,3142,105,25.08,0
+'Papua New Guinea','Sorghum',2010,3142,105,25.74,0
+'Papua New Guinea','Sorghum',2011,3142,105,25.17,0
+'Papua New Guinea','Sweet potatoes',2009,3142,105,25.08,1
+'Papua New Guinea','Sweet potatoes',2010,3142,105,25.74,1
+'Papua New Guinea','Sweet potatoes',2011,3142,105,25.17,1
+'Papua New Guinea','Yams',2009,3142,105,25.08,0
+'Papua New Guinea','Yams',2010,3142,105,25.74,0
+'Papua New Guinea','Yams',2011,3142,105,25.17,0
+'Peru','Cassava',2009,1738,11531.33,17.4,0
+'Peru','Cassava',2010,1738,15590.54,16.97,0
+'Peru','Cassava',2011,1738,15436.91,17.03,0
+'Peru','Maize',2009,1738,11531.33,17.4,0
+'Peru','Maize',2010,1738,15590.54,16.97,0
+'Peru','Maize',2011,1738,15436.91,17.03,0
+'Peru','Plantains and others',2009,1738,11531.33,17.4,0
+'Peru','Plantains and others',2010,1738,15590.54,16.97,0
+'Peru','Plantains and others',2011,1738,15436.91,17.03,0
+'Peru','Potatoes',2009,1738,11531.33,17.4,0
+'Peru','Potatoes',2010,1738,15590.54,16.97,0
+'Peru','Potatoes',2011,1738,15436.91,17.03,0
+'Peru','Rice, paddy',2009,1738,11531.33,17.4,0
+'Peru','Rice, paddy',2010,1738,15590.54,16.97,0
+'Peru','Rice, paddy',2011,1738,15436.91,17.03,0
+'Peru','Sorghum',2009,1738,11531.33,17.4,0
+'Peru','Sorghum',2010,1738,15590.54,16.97,0
+'Peru','Sorghum',2011,1738,15436.91,17.03,0
+'Peru','Soybeans',2009,1738,11531.33,17.4,0
+'Peru','Soybeans',2010,1738,15590.54,16.97,0
+'Peru','Soybeans',2011,1738,15436.91,17.03,0
+'Peru','Sweet potatoes',2009,1738,11531.33,17.4,0
+'Peru','Sweet potatoes',2010,1738,15590.54,16.97,0
+'Peru','Sweet potatoes',2011,1738,15436.91,17.03,0
+'Peru','Wheat',2009,1738,11531.33,17.4,1
+'Peru','Wheat',2010,1738,15590.54,16.97,1
+'Peru','Wheat',2011,1738,15436.91,17.03,1
+'Poland','Maize',2009,600,18493.03,8.5,0
+'Poland','Maize',2010,600,19449.02,7.67,0
+'Poland','Maize',2011,600,21779.27,8.84,0
+'Poland','Potatoes',2009,600,18493.03,8.5,0
+'Poland','Potatoes',2010,600,19449.02,7.67,0
+'Poland','Potatoes',2011,600,21779.27,8.84,0
+'Poland','Soybeans',2009,600,18493.03,8.5,0
+'Poland','Soybeans',2010,600,19449.02,7.67,0
+'Poland','Soybeans',2011,600,21779.27,8.84,0
+'Poland','Wheat',2009,600,18493.03,8.5,0
+'Poland','Wheat',2010,600,19449.02,7.67,0
+'Poland','Wheat',2011,600,21779.27,8.84,0
+'Portugal','Maize',2009,854,13984.91,16.84,0
+'Portugal','Maize',2010,854,13774.18,16.5,0
+'Portugal','Maize',2011,854,14024.98,16.91,0
+'Portugal','Potatoes',2009,854,13984.91,16.84,0
+'Portugal','Potatoes',2010,854,13774.18,16.5,0
+'Portugal','Potatoes',2011,854,14024.98,16.91,0
+'Portugal','Rice, paddy',2009,854,13984.91,16.84,0
+'Portugal','Rice, paddy',2010,854,13774.18,16.5,0
+'Portugal','Rice, paddy',2011,854,14024.98,16.91,0
+'Portugal','Sweet potatoes',2009,854,13984.91,16.84,0
+'Portugal','Sweet potatoes',2010,854,13774.18,16.5,0
+'Portugal','Sweet potatoes',2011,854,14024.98,16.91,0
+'Portugal','Wheat',2009,854,13984.91,16.84,0
+'Portugal','Wheat',2010,854,13774.18,16.5,1
+'Portugal','Wheat',2011,854,14024.98,16.91,1
+'Portugal','Yams',2009,854,13984.91,16.84,0
+'Portugal','Yams',2010,854,13774.18,16.5,0
+'Portugal','Yams',2011,854,14024.98,16.91,0
+'Qatar','Maize',2009,74,68,28.17,0
+'Qatar','Maize',2010,74,68,28.93,0
+'Qatar','Maize',2011,74,68,28.23,0
+'Qatar','Potatoes',2009,74,68,28.17,0
+'Qatar','Potatoes',2010,74,68,28.93,1
+'Qatar','Potatoes',2011,74,68,28.23,0
+'Qatar','Wheat',2009,74,68,28.17,0
+'Qatar','Wheat',2010,74,68,28.93,0
+'Qatar','Wheat',2011,74,68,28.23,0
+'Romania','Maize',2009,637,6548.7,12.47,0
+'Romania','Maize',2010,637,7249.2,11.94,0
+'Romania','Maize',2011,637,6582.9,11.26,0
+'Romania','Potatoes',2009,637,6548.7,12.47,0
+'Romania','Potatoes',2010,637,7249.2,11.94,0
+'Romania','Potatoes',2011,637,6582.9,11.26,0
+'Romania','Rice, paddy',2009,637,6548.7,12.47,0
+'Romania','Rice, paddy',2010,637,7249.2,11.94,0
+'Romania','Rice, paddy',2011,637,6582.9,11.26,0
+'Romania','Sorghum',2009,637,6548.7,12.47,0
+'Romania','Sorghum',2010,637,7249.2,11.94,0
+'Romania','Sorghum',2011,637,6582.9,11.26,0
+'Romania','Soybeans',2009,637,6548.7,12.47,0
+'Romania','Soybeans',2010,637,7249.2,11.94,0
+'Romania','Soybeans',2011,637,6582.9,11.26,0
+'Romania','Wheat',2009,637,6548.7,12.47,0
+'Romania','Wheat',2010,637,7249.2,11.94,0
+'Romania','Wheat',2011,637,6582.9,11.26,0
+'Rwanda','Cassava',2009,1212,1187.6,19.84,0
+'Rwanda','Cassava',2010,1212,953.85,20.12,0
+'Rwanda','Cassava',2011,1212,181.6,19.59,0
+'Rwanda','Maize',2009,1212,1187.6,19.84,0
+'Rwanda','Maize',2010,1212,953.85,20.12,0
+'Rwanda','Maize',2011,1212,181.6,19.59,0
+'Rwanda','Potatoes',2009,1212,1187.6,19.84,1
+'Rwanda','Potatoes',2010,1212,953.85,20.12,0
+'Rwanda','Potatoes',2011,1212,181.6,19.59,0
+'Rwanda','Rice, paddy',2009,1212,1187.6,19.84,0
+'Rwanda','Rice, paddy',2010,1212,953.85,20.12,0
+'Rwanda','Rice, paddy',2011,1212,181.6,19.59,0
+'Rwanda','Sorghum',2009,1212,1187.6,19.84,0
+'Rwanda','Sorghum',2010,1212,953.85,20.12,0
+'Rwanda','Sorghum',2011,1212,181.6,19.59,0
+'Rwanda','Soybeans',2009,1212,1187.6,19.84,1
+'Rwanda','Soybeans',2010,1212,953.85,20.12,1
+'Rwanda','Soybeans',2011,1212,181.6,19.59,1
+'Rwanda','Sweet potatoes',2009,1212,1187.6,19.84,0
+'Rwanda','Sweet potatoes',2010,1212,953.85,20.12,0
+'Rwanda','Sweet potatoes',2011,1212,181.6,19.59,0
+'Rwanda','Wheat',2009,1212,1187.6,19.84,0
+'Rwanda','Wheat',2010,1212,953.85,20.12,0
+'Rwanda','Wheat',2011,1212,181.6,19.59,0
+'Rwanda','Yams',2009,1212,1187.6,19.84,1
+'Rwanda','Yams',2010,1212,953.85,20.12,0
+'Rwanda','Yams',2011,1212,181.6,19.59,0
+'Saudi Arabia','Maize',2009,59,4528.51,26.805,0
+'Saudi Arabia','Maize',2010,59,4684.4,27.335,0
+'Saudi Arabia','Maize',2011,59,4840.3,26.485,0
+'Saudi Arabia','Potatoes',2009,59,4528.51,26.805,0
+'Saudi Arabia','Potatoes',2010,59,4684.4,27.335,0
+'Saudi Arabia','Potatoes',2011,59,4840.3,26.485,0
+'Saudi Arabia','Sorghum',2009,59,4528.51,26.805,0
+'Saudi Arabia','Sorghum',2010,59,4684.4,27.335,0
+'Saudi Arabia','Sorghum',2011,59,4840.3,26.485,0
+'Saudi Arabia','Wheat',2009,59,4528.51,26.805,0
+'Saudi Arabia','Wheat',2010,59,4684.4,27.335,0
+'Saudi Arabia','Wheat',2011,59,4840.3,26.485,0
+'Senegal','Cassava',2009,686,649.88,25.01,0
+'Senegal','Cassava',2010,686,695.86,26.1,0
+'Senegal','Cassava',2011,686,741.85,25.41,0
+'Senegal','Maize',2009,686,649.88,25.01,0
+'Senegal','Maize',2010,686,695.86,26.1,0
+'Senegal','Maize',2011,686,741.85,25.41,1
+'Senegal','Potatoes',2009,686,649.88,25.01,0
+'Senegal','Potatoes',2010,686,695.86,26.1,0
+'Senegal','Potatoes',2011,686,741.85,25.41,0
+'Senegal','Rice, paddy',2009,686,649.88,25.01,0
+'Senegal','Rice, paddy',2010,686,695.86,26.1,0
+'Senegal','Rice, paddy',2011,686,741.85,25.41,0
+'Senegal','Sorghum',2009,686,649.88,25.01,0
+'Senegal','Sorghum',2010,686,695.86,26.1,0
+'Senegal','Sorghum',2011,686,741.85,25.41,1
+'Senegal','Sweet potatoes',2009,686,649.88,25.01,0
+'Senegal','Sweet potatoes',2010,686,695.86,26.1,0
+'Senegal','Sweet potatoes',2011,686,741.85,25.41,0
+'Slovenia','Maize',2009,1162,1162.87,11.06,0
+'Slovenia','Maize',2010,1162,1134.37,10,0
+'Slovenia','Maize',2011,1162,1121.91,11.02,0
+'Slovenia','Potatoes',2009,1162,1162.87,11.06,0
+'Slovenia','Potatoes',2010,1162,1134.37,10,0
+'Slovenia','Potatoes',2011,1162,1121.91,11.02,0
+'Slovenia','Soybeans',2009,1162,1162.87,11.06,0
+'Slovenia','Soybeans',2010,1162,1134.37,10,0
+'Slovenia','Soybeans',2011,1162,1121.91,11.02,0
+'Slovenia','Wheat',2009,1162,1162.87,11.06,0
+'Slovenia','Wheat',2010,1162,1134.37,10,0
+'Slovenia','Wheat',2011,1162,1121.91,11.02,0
+'South Africa','Maize',2009,495,26857,17.565,0
+'South Africa','Maize',2010,495,26857,18.2675,0
+'South Africa','Maize',2011,495,26857,17.6125,0
+'South Africa','Potatoes',2009,495,26857,17.565,0
+'South Africa','Potatoes',2010,495,26857,18.2675,0
+'South Africa','Potatoes',2011,495,26857,17.6125,0
+'South Africa','Rice, paddy',2009,495,26857,17.565,0
+'South Africa','Rice, paddy',2010,495,26857,18.2675,0
+'South Africa','Rice, paddy',2011,495,26857,17.6125,0
+'South Africa','Sorghum',2009,495,26857,17.565,0
+'South Africa','Sorghum',2010,495,26857,18.2675,0
+'South Africa','Sorghum',2011,495,26857,17.6125,0
+'South Africa','Soybeans',2009,495,26857,17.565,0
+'South Africa','Soybeans',2010,495,26857,18.2675,0
+'South Africa','Soybeans',2011,495,26857,17.6125,0
+'South Africa','Sweet potatoes',2009,495,26857,17.565,1
+'South Africa','Sweet potatoes',2010,495,26857,18.2675,1
+'South Africa','Sweet potatoes',2011,495,26857,17.6125,1
+'South Africa','Wheat',2009,495,26857,17.565,0
+'South Africa','Wheat',2010,495,26857,18.2675,0
+'South Africa','Wheat',2011,495,26857,17.6125,0
+'Spain','Maize',2009,636,35199,16.0066666666667,0
+'Spain','Maize',2010,636,39043,15.1166666666667,0
+'Spain','Maize',2011,636,53549,16.3866666666667,0
+'Spain','Potatoes',2009,636,35199,16.0066666666667,0
+'Spain','Potatoes',2010,636,39043,15.1166666666667,0
+'Spain','Potatoes',2011,636,53549,16.3866666666667,0
+'Spain','Rice, paddy',2009,636,35199,16.0066666666667,0
+'Spain','Rice, paddy',2010,636,39043,15.1166666666667,0
+'Spain','Rice, paddy',2011,636,53549,16.3866666666667,0
+'Spain','Sorghum',2009,636,35199,16.0066666666667,0
+'Spain','Sorghum',2010,636,39043,15.1166666666667,0
+'Spain','Sorghum',2011,636,53549,16.3866666666667,0
+'Spain','Soybeans',2009,636,35199,16.0066666666667,0
+'Spain','Soybeans',2010,636,39043,15.1166666666667,0
+'Spain','Soybeans',2011,636,53549,16.3866666666667,0
+'Spain','Sweet potatoes',2009,636,35199,16.0066666666667,0
+'Spain','Sweet potatoes',2010,636,39043,15.1166666666667,0
+'Spain','Sweet potatoes',2011,636,53549,16.3866666666667,0
+'Spain','Wheat',2009,636,35199,16.0066666666667,0
+'Spain','Wheat',2010,636,39043,15.1166666666667,0
+'Spain','Wheat',2011,636,53549,16.3866666666667,0
+'Sri Lanka','Cassava',2009,1712,1170.36,26.67,0
+'Sri Lanka','Cassava',2010,1712,1450.54,26.83,0
+'Sri Lanka','Cassava',2011,1712,1290.31,26.65,0
+'Sri Lanka','Maize',2009,1712,1170.36,26.67,0
+'Sri Lanka','Maize',2010,1712,1450.54,26.83,0
+'Sri Lanka','Maize',2011,1712,1290.31,26.65,0
+'Sri Lanka','Plantains and others',2009,1712,1170.36,26.67,0
+'Sri Lanka','Plantains and others',2010,1712,1450.54,26.83,0
+'Sri Lanka','Plantains and others',2011,1712,1290.31,26.65,0
+'Sri Lanka','Potatoes',2009,1712,1170.36,26.67,0
+'Sri Lanka','Potatoes',2010,1712,1450.54,26.83,0
+'Sri Lanka','Potatoes',2011,1712,1290.31,26.65,0
+'Sri Lanka','Rice, paddy',2009,1712,1170.36,26.67,0
+'Sri Lanka','Rice, paddy',2010,1712,1450.54,26.83,0
+'Sri Lanka','Rice, paddy',2011,1712,1290.31,26.65,0
+'Sri Lanka','Sorghum',2009,1712,1170.36,26.67,0
+'Sri Lanka','Sorghum',2010,1712,1450.54,26.83,0
+'Sri Lanka','Sorghum',2011,1712,1290.31,26.65,0
+'Sri Lanka','Soybeans',2009,1712,1170.36,26.67,0
+'Sri Lanka','Soybeans',2010,1712,1450.54,26.83,0
+'Sri Lanka','Soybeans',2011,1712,1290.31,26.65,0
+'Sri Lanka','Sweet potatoes',2009,1712,1170.36,26.67,0
+'Sri Lanka','Sweet potatoes',2010,1712,1450.54,26.83,0
+'Sri Lanka','Sweet potatoes',2011,1712,1290.31,26.65,0
+'Suriname','Cassava',2009,2331,2191.37,27.45,0
+'Suriname','Cassava',2010,2331,1286.65,27.7,0
+'Suriname','Cassava',2011,2331,936.24,27.42,0
+'Suriname','Maize',2009,2331,2191.37,27.45,0
+'Suriname','Maize',2010,2331,1286.65,27.7,0
+'Suriname','Maize',2011,2331,936.24,27.42,0
+'Suriname','Plantains and others',2009,2331,2191.37,27.45,0
+'Suriname','Plantains and others',2010,2331,1286.65,27.7,0
+'Suriname','Plantains and others',2011,2331,936.24,27.42,0
+'Suriname','Rice, paddy',2009,2331,2191.37,27.45,0
+'Suriname','Rice, paddy',2010,2331,1286.65,27.7,0
+'Suriname','Rice, paddy',2011,2331,936.24,27.42,0
+'Suriname','Soybeans',2009,2331,2191.37,27.45,0
+'Suriname','Soybeans',2010,2331,1286.65,27.7,0
+'Suriname','Soybeans',2011,2331,936.24,27.42,1
+'Suriname','Sweet potatoes',2009,2331,2191.37,27.45,0
+'Suriname','Sweet potatoes',2010,2331,1286.65,27.7,0
+'Suriname','Sweet potatoes',2011,2331,936.24,27.42,0
+'Sweden','Potatoes',2009,624,1935,7.54,0
+'Sweden','Potatoes',2010,624,1982,6.01,0
+'Sweden','Potatoes',2011,624,1781,8.18,0
+'Sweden','Wheat',2009,624,1935,7.54,0
+'Sweden','Wheat',2010,624,1982,6.01,0
+'Sweden','Wheat',2011,624,1781,8.18,0
+'Switzerland','Maize',2009,1537,2170.4,8.15,0
+'Switzerland','Maize',2010,1537,2059.6,7.06,0
+'Switzerland','Maize',2011,1537,2132.14,8.68,0
+'Switzerland','Potatoes',2009,1537,2170.4,8.15,0
+'Switzerland','Potatoes',2010,1537,2059.6,7.06,0
+'Switzerland','Potatoes',2011,1537,2132.14,8.68,0
+'Switzerland','Soybeans',2009,1537,2170.4,8.15,0
+'Switzerland','Soybeans',2010,1537,2059.6,7.06,0
+'Switzerland','Soybeans',2011,1537,2132.14,8.68,0
+'Switzerland','Wheat',2009,1537,2170.4,8.15,0
+'Switzerland','Wheat',2010,1537,2059.6,7.06,0
+'Switzerland','Wheat',2011,1537,2132.14,8.68,0
+'Tajikistan','Maize',2009,691,258.1,8.42,0
+'Tajikistan','Maize',2010,691,262.1,8.98,0
+'Tajikistan','Maize',2011,691,264.6,8.45,0
+'Tajikistan','Potatoes',2009,691,258.1,8.42,0
+'Tajikistan','Potatoes',2010,691,262.1,8.98,0
+'Tajikistan','Potatoes',2011,691,264.6,8.45,0
+'Tajikistan','Rice, paddy',2009,691,258.1,8.42,0
+'Tajikistan','Rice, paddy',2010,691,262.1,8.98,0
+'Tajikistan','Rice, paddy',2011,691,264.6,8.45,0
+'Tajikistan','Sorghum',2009,691,258.1,8.42,0
+'Tajikistan','Sorghum',2010,691,262.1,8.98,0
+'Tajikistan','Sorghum',2011,691,264.6,8.45,0
+'Tajikistan','Soybeans',2009,691,258.1,8.42,1
+'Tajikistan','Soybeans',2010,691,262.1,8.98,1
+'Tajikistan','Soybeans',2011,691,264.6,8.45,1
+'Tajikistan','Wheat',2009,691,258.1,8.42,0
+'Tajikistan','Wheat',2010,691,262.1,8.98,0
+'Tajikistan','Wheat',2011,691,264.6,8.45,0
+'Thailand','Cassava',2009,1622,67933,27.79,0
+'Thailand','Cassava',2010,1622,68986,28.54,0
+'Thailand','Cassava',2011,1622,87191,27.56,0
+'Thailand','Maize',2009,1622,67933,27.79,0
+'Thailand','Maize',2010,1622,68986,28.54,0
+'Thailand','Maize',2011,1622,87191,27.56,0
+'Thailand','Potatoes',2009,1622,67933,27.79,0
+'Thailand','Potatoes',2010,1622,68986,28.54,0
+'Thailand','Potatoes',2011,1622,87191,27.56,0
+'Thailand','Rice, paddy',2009,1622,67933,27.79,0
+'Thailand','Rice, paddy',2010,1622,68986,28.54,0
+'Thailand','Rice, paddy',2011,1622,87191,27.56,0
+'Thailand','Sorghum',2009,1622,67933,27.79,0
+'Thailand','Sorghum',2010,1622,68986,28.54,0
+'Thailand','Sorghum',2011,1622,87191,27.56,0
+'Thailand','Soybeans',2009,1622,67933,27.79,0
+'Thailand','Soybeans',2010,1622,68986,28.54,0
+'Thailand','Soybeans',2011,1622,87191,27.56,0
+'Thailand','Wheat',2009,1622,67933,27.79,1
+'Thailand','Wheat',2010,1622,68986,28.54,1
+'Thailand','Wheat',2011,1622,87191,27.56,1
+'Tunisia','Potatoes',2009,207,422.24,19.64,0
+'Tunisia','Potatoes',2010,207,422.24,19.76,0
+'Tunisia','Potatoes',2011,207,422.24,19.53,0
+'Tunisia','Sorghum',2009,207,422.24,19.64,1
+'Tunisia','Sorghum',2010,207,422.24,19.76,1
+'Tunisia','Sorghum',2011,207,422.24,19.53,1
+'Tunisia','Wheat',2009,207,422.24,19.64,0
+'Tunisia','Wheat',2010,207,422.24,19.76,0
+'Tunisia','Wheat',2011,207,422.24,19.53,0
+'Turkey','Maize',2009,593,37651.15,15.536,0
+'Turkey','Maize',2010,593,38554.69,16.592,0
+'Turkey','Maize',2011,593,39534.43,14.52,0
+'Turkey','Potatoes',2009,593,37651.15,15.536,0
+'Turkey','Potatoes',2010,593,38554.69,16.592,0
+'Turkey','Potatoes',2011,593,39534.43,14.52,0
+'Turkey','Rice, paddy',2009,593,37651.15,15.536,0
+'Turkey','Rice, paddy',2010,593,38554.69,16.592,0
+'Turkey','Rice, paddy',2011,593,39534.43,14.52,0
+'Turkey','Sorghum',2009,593,37651.15,15.536,0
+'Turkey','Sorghum',2010,593,38554.69,16.592,0
+'Turkey','Sorghum',2011,593,39534.43,14.52,0
+'Turkey','Soybeans',2009,593,37651.15,15.536,0
+'Turkey','Soybeans',2010,593,38554.69,16.592,0
+'Turkey','Soybeans',2011,593,39534.43,14.52,0
+'Turkey','Wheat',2009,593,37651.15,15.536,0
+'Turkey','Wheat',2010,593,38554.69,16.592,0
+'Turkey','Wheat',2011,593,39534.43,14.52,0
+'Uganda','Cassava',2009,1180,88,24.18,0
+'Uganda','Cassava',2010,1180,88,24.14,0
+'Uganda','Cassava',2011,1180,88,23.89,1
+'Uganda','Maize',2009,1180,88,24.18,0
+'Uganda','Maize',2010,1180,88,24.14,0
+'Uganda','Maize',2011,1180,88,23.89,0
+'Uganda','Plantains and others',2009,1180,88,24.18,1
+'Uganda','Plantains and others',2010,1180,88,24.14,1
+'Uganda','Plantains and others',2011,1180,88,23.89,1
+'Uganda','Potatoes',2009,1180,88,24.18,1
+'Uganda','Potatoes',2010,1180,88,24.14,1
+'Uganda','Potatoes',2011,1180,88,23.89,1
+'Uganda','Rice, paddy',2009,1180,88,24.18,0
+'Uganda','Rice, paddy',2010,1180,88,24.14,0
+'Uganda','Rice, paddy',2011,1180,88,23.89,0
+'Uganda','Sorghum',2009,1180,88,24.18,0
+'Uganda','Sorghum',2010,1180,88,24.14,0
+'Uganda','Sorghum',2011,1180,88,23.89,0
+'Uganda','Soybeans',2009,1180,88,24.18,1
+'Uganda','Soybeans',2010,1180,88,24.14,1
+'Uganda','Soybeans',2011,1180,88,23.89,1
+'Uganda','Sweet potatoes',2009,1180,88,24.18,1
+'Uganda','Sweet potatoes',2010,1180,88,24.14,1
+'Uganda','Sweet potatoes',2011,1180,88,23.89,1
+'Uganda','Wheat',2009,1180,88,24.18,0
+'Uganda','Wheat',2010,1180,88,24.14,0
+'Uganda','Wheat',2011,1180,88,23.89,0
+'Ukraine','Maize',2009,565,36444.7,8.82,0
+'Ukraine','Maize',2010,565,62534.6,8.97,0
+'Ukraine','Maize',2011,565,79491.7,8.48,0
+'Ukraine','Potatoes',2009,565,36444.7,8.82,0
+'Ukraine','Potatoes',2010,565,62534.6,8.97,0
+'Ukraine','Potatoes',2011,565,79491.7,8.48,0
+'Ukraine','Rice, paddy',2009,565,36444.7,8.82,0
+'Ukraine','Rice, paddy',2010,565,62534.6,8.97,0
+'Ukraine','Rice, paddy',2011,565,79491.7,8.48,0
+'Ukraine','Sorghum',2009,565,36444.7,8.82,0
+'Ukraine','Sorghum',2010,565,62534.6,8.97,0
+'Ukraine','Sorghum',2011,565,79491.7,8.48,0
+'Ukraine','Soybeans',2009,565,36444.7,8.82,0
+'Ukraine','Soybeans',2010,565,62534.6,8.97,0
+'Ukraine','Soybeans',2011,565,79491.7,8.48,0
+'Ukraine','Wheat',2009,565,36444.7,8.82,0
+'Ukraine','Wheat',2010,565,62534.6,8.97,0
+'Ukraine','Wheat',2011,565,79491.7,8.48,0
+'United Kingdom','Potatoes',2009,1220,21324.22,9.71,0
+'United Kingdom','Potatoes',2010,1220,16770.87,8.562,0
+'United Kingdom','Potatoes',2011,1220,16401.66,10.244,0
+'United Kingdom','Wheat',2009,1220,21324.22,9.71,0
+'United Kingdom','Wheat',2010,1220,16770.87,8.562,0
+'United Kingdom','Wheat',2011,1220,16401.66,10.244,0
+'Uruguay','Maize',2009,1300,13475.41,16.96,0
+'Uruguay','Maize',2010,1300,14981.18,17.11,0
+'Uruguay','Maize',2011,1300,17517.76,16.9,0
+'Uruguay','Potatoes',2009,1300,13475.41,16.96,0
+'Uruguay','Potatoes',2010,1300,14981.18,17.11,0
+'Uruguay','Potatoes',2011,1300,17517.76,16.9,0
+'Uruguay','Rice, paddy',2009,1300,13475.41,16.96,0
+'Uruguay','Rice, paddy',2010,1300,14981.18,17.11,0
+'Uruguay','Rice, paddy',2011,1300,17517.76,16.9,0
+'Uruguay','Sorghum',2009,1300,13475.41,16.96,0
+'Uruguay','Sorghum',2010,1300,14981.18,17.11,0
+'Uruguay','Sorghum',2011,1300,17517.76,16.9,0
+'Uruguay','Soybeans',2009,1300,13475.41,16.96,0
+'Uruguay','Soybeans',2010,1300,14981.18,17.11,0
+'Uruguay','Soybeans',2011,1300,17517.76,16.9,0
+'Uruguay','Sweet potatoes',2009,1300,13475.41,16.96,0
+'Uruguay','Sweet potatoes',2010,1300,14981.18,17.11,0
+'Uruguay','Sweet potatoes',2011,1300,17517.76,16.9,0
+'Uruguay','Wheat',2009,1300,13475.41,16.96,0
+'Uruguay','Wheat',2010,1300,14981.18,17.11,0
+'Uruguay','Wheat',2011,1300,17517.76,16.9,0
+'Zambia','Cassava',2009,1020,1670,20.76,0
+'Zambia','Cassava',2010,1020,1670,21.34,0
+'Zambia','Cassava',2011,1020,1670,20.88,1
+'Zambia','Maize',2009,1020,1670,20.76,0
+'Zambia','Maize',2010,1020,1670,21.34,0
+'Zambia','Maize',2011,1020,1670,20.88,0
+'Zambia','Potatoes',2009,1020,1670,20.76,0
+'Zambia','Potatoes',2010,1020,1670,21.34,0
+'Zambia','Potatoes',2011,1020,1670,20.88,0
+'Zambia','Rice, paddy',2009,1020,1670,20.76,1
+'Zambia','Rice, paddy',2010,1020,1670,21.34,1
+'Zambia','Rice, paddy',2011,1020,1670,20.88,1
+'Zambia','Sorghum',2009,1020,1670,20.76,1
+'Zambia','Sorghum',2010,1020,1670,21.34,0
+'Zambia','Sorghum',2011,1020,1670,20.88,0
+'Zambia','Soybeans',2009,1020,1670,20.76,0
+'Zambia','Soybeans',2010,1020,1670,21.34,0
+'Zambia','Soybeans',2011,1020,1670,20.88,0
+'Zambia','Sweet potatoes',2009,1020,1670,20.76,1
+'Zambia','Sweet potatoes',2010,1020,1670,21.34,1
+'Zambia','Sweet potatoes',2011,1020,1670,20.88,1
+'Zambia','Wheat',2009,1020,1670,20.76,0
+'Zambia','Wheat',2010,1020,1670,21.34,0
+'Zambia','Wheat',2011,1020,1670,20.88,0
+'Zimbabwe','Cassava',2009,657,3269.99,20.52,1
+'Zimbabwe','Cassava',2010,657,3305.17,21.17,1
+'Zimbabwe','Cassava',2011,657,3340.35,20.78,1
+'Zimbabwe','Maize',2009,657,3269.99,20.52,1
+'Zimbabwe','Maize',2010,657,3305.17,21.17,1
+'Zimbabwe','Maize',2011,657,3340.35,20.78,1
+'Zimbabwe','Potatoes',2009,657,3269.99,20.52,0
+'Zimbabwe','Potatoes',2010,657,3305.17,21.17,0
+'Zimbabwe','Potatoes',2011,657,3340.35,20.78,0
+'Zimbabwe','Rice, paddy',2009,657,3269.99,20.52,0
+'Zimbabwe','Rice, paddy',2010,657,3305.17,21.17,0
+'Zimbabwe','Rice, paddy',2011,657,3340.35,20.78,0
+'Zimbabwe','Sorghum',2009,657,3269.99,20.52,1
+'Zimbabwe','Sorghum',2010,657,3305.17,21.17,1
+'Zimbabwe','Sorghum',2011,657,3340.35,20.78,1
+'Zimbabwe','Soybeans',2009,657,3269.99,20.52,0
+'Zimbabwe','Soybeans',2010,657,3305.17,21.17,0
+'Zimbabwe','Soybeans',2011,657,3340.35,20.78,0
+'Zimbabwe','Sweet potatoes',2009,657,3269.99,20.52,1
+'Zimbabwe','Sweet potatoes',2010,657,3305.17,21.17,1
+'Zimbabwe','Sweet potatoes',2011,657,3340.35,20.78,1
+'Zimbabwe','Wheat',2009,657,3269.99,20.52,0
+'Zimbabwe','Wheat',2010,657,3305.17,21.17,0
+'Zimbabwe','Wheat',2011,657,3340.35,20.78,0

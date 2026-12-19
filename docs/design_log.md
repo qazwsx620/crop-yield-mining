@@ -394,3 +394,73 @@
 - 成员 A 整理预测接口、支持范围和三个预测示例，支持 B 的系统联调。
 - 成员 A 编写模型接口文档、系统一致性测试和 Weka 对比表。
 
+## 2026-12-19 第 5 天
+
+### 已完成
+
+| 成员 | 完成内容 | 输出 |
+|---|---|---|
+| 成员 A | 拉取并检查成员 B 第四天关联规则提交 `0ead73c`，保留其 15 条规则与聚类/模型成果 | 在最新 `main` 上继续第五天任务 |
+| 成员 A | 导出训练、验证、测试、训练+验证四个 UTF-8 ARFF 文件 | `data/weka/classification_v1/crop_yield_*.arff` |
+| 成员 A | 用 Java 21 + Weka 3.8.6 运行 RandomForest 与 J48 的验证/测试对照并保存日志 | `src/08_weka_classification.py`、`data/weka/classification_v1/logs/` |
+| 成员 A | 从 Weka 逐实例输出重算准确率、Balanced Accuracy、低产精确率/召回率、Macro-F1、AUC、AP、Brier 和混淆矩阵 | `reports/tables/weka_comparison.csv`、`weka_predictions.csv` |
+| 成员 A | 与 Python ExtraTrees 主模型及调优随机森林对照并绘制工具比较图 | `reports/figures/weka_model_comparison.png`、`docs/weka_comparison.md` |
+| 成员 A | 实现稳定模型接口，统一处理输入校验、支持范围、外推警告和冻结阈值 | `src/model_interface.py` |
+| 成员 A | 提供正常、极端、非法三个 CLI 示例并补充接口说明 | `predict_demo.py`、`docs/model_interface.md` |
+| 成员 A | 编写并运行 7 项模型接口自动化测试 | `tests/test_model_interface.py`，7 项全部通过 |
+| 成员 A | 形成 Weka 校验清单与第五天交接单 | `evidence/weka_comparison_manifest.json`、`docs/day5_handoff.md` |
+
+### Weka 分类对照结果
+
+| 阶段 | 工具与模型 | Accuracy | Balanced Accuracy | 低产召回率 | Macro-F1 | ROC-AUC | AP | Brier |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 验证 | Python ExtraTrees 主模型，阈值 0.68 | 0.945 | 0.918 | 0.876 | **0.909** | 0.970 | 0.857 | 0.062 |
+| 验证 | Python 调优随机森林，阈值 0.62 | 0.942 | 0.912 | 0.866 | 0.903 | 0.967 | 0.843 | 0.067 |
+| 验证 | Weka RandomForest | 0.941 | 0.921 | **0.889** | 0.904 | **0.972** | **0.871** | **0.046** |
+| 验证 | Weka J48 | 0.939 | 0.893 | 0.822 | 0.896 | 0.952 | 0.821 | 0.052 |
+| 测试 | Python ExtraTrees 主模型，阈值 0.68 | **0.953** | **0.909** | **0.839** | **0.919** | 0.966 | 0.901 | 0.055 |
+| 测试 | Weka RandomForest | 0.946 | 0.903 | 0.834 | 0.908 | **0.970** | **0.919** | **0.041** |
+| 测试 | Weka J48 | 0.944 | 0.889 | 0.802 | 0.903 | 0.934 | 0.843 | 0.049 |
+
+结论：Python ExtraTrees 与 Weka RandomForest 的结果接近，树集成规律得到跨工具支持；J48 的单树排序能力较弱。Python 主模型在冻结阈值下 Macro-F1 更高，Weka RF 在 AUC、AP、Brier 上更好。两者预处理、类别权重、阈值规则不同，不能据此做严格控制变量后的库优劣判断；主模型仍保持第四天冻结结果。
+
+### 真实问题与处理
+
+| 问题 | 观察 | 处理 | 结果 |
+|---|---|---|---|
+| 本机没有安装 Weka | PATH 与常见安装目录都找不到 Weka | 从 Maven/SourceForge 获取 Weka 3.8.6，并在项目外临时工具目录保存 | Java 可运行，不向仓库提交大体积 jar |
+| Maven 的 9 MB `weka-stable` jar 缺少运行依赖 | 首次运行 RandomForest 报 `NoClassDefFoundError: org/bounce/net/DefaultAuthenticator` | 改用官方 3.8.6 完整压缩包内的 `weka.jar`，记录 jar 与 zip 的 SHA-1/SHA-256 | 4 个 Weka 实验全部退出码 0 |
+| Java 21 首次运行输出反射访问异常 | Weka 包管理器访问 `ClassLoader.defineClass` 被 Java 模块系统拒绝，虽然命令退出码为 0 | 在 JVM 参数加入 `--add-opens=java.base/java.lang=ALL-UNNAMED`，同时加入 UTF-8 编码选项 | 日志中正常输出预测，无反射异常 |
+| Weka CSV 的类标签和正类默认口径易混 | CSV 显示 `1:0`、`2:1`，分布两列对应类别 0 与 1；Weka 默认汇总可能把首个类当正类 | 解析冒号后的真实标签，取第二分布作为类别 1 概率，再用与 Python 相同的指标函数重算 | 7 行对照表与逐实例预测全部同口径 |
+| 两工具的预处理和决策规则不同 | Python 用 OneHot、`log1p` 和标准化；Weka 用名义/原始数值；Weka 不用 Python 类别权重和 0.68 阈值 | 在说明中列为口径差异，不把结果差异全部归因于算法库 | 对照结论保持描述性和谨慎 |
+| 模型接口需避免未知国家与缺失年份 | `Sudan` 不在 100 国支持集；2003、2012+ 不在最终重训支持年份 | 接口用元数据白名单校验，未知国家/不支持年份抛出结构化错误；数值超范围返回外推警告 | 7 项测试全部通过 |
+
+### 接口测试结果
+
+1. 正常支持记录：Eritrea / Maize / 2009，风险分数 0.9960，预测低产风险为真，无警告。
+2. 极端但有限记录：Brazil / Cassava / 2011 的降雨、农药、平均气温均超训练范围，返回对应三条外推警告，仍输出有限风险分数并标记未校准。
+3. 非法记录：`Sudan` 被拒绝并返回 `UNSUPPORTED_COUNTRY`；超年份、缺失 2003、负降雨和缺字段也分别通过拒绝测试。
+4. 接口固定返回模型版本、阈值 0.68、`probability_calibrated=false`、非因果说明及结构化输入/输出。
+
+### 当日决策
+
+1. Weka 仅作工具复核，不替换第四天已按验证 Macro-F1 冻结的 Python ExtraTrees 主模型。
+2. ARFF 保留六个原始逻辑特征和 `{0,1}` 低产标签，训练/验证/测试边界与 Python 完全一致。
+3. Weka RandomForest 使用 300 棵树、`K=2`、最小叶节点 2、种子 42、单线程；J48 使用默认剪枝参数 `C=0.25, M=2`。
+4. 模型接口以 `models/model_metadata_v1.json` 为唯一支持范围来源；支持 100 国、10 作物和 21 个有记录年份，拒绝 `Sudan`、2003 及 2012+。
+5. 合法有限数值超范围时返回外推警告而非静默正常预测；负降雨/负农药和非数值直接拒绝。
+6. 界面必须同时显示风险分数未校准、模型版本、阈值 0.68 和非因果声明。
+
+### 待成员 B 完成
+
+- 第五/六天按 `docs/day5_handoff.md` 将 `predict_or_error` 接入单页 Streamlit。
+- 完成正常、极端、非法输入测试，验证与 `predict_demo.py` 输出一致。
+- 完成 Weka 关联规则复核和系统截图。
+- 在界面落实支持国家/年份下拉限制、错误/警告状态与非因果声明。
+
+### 第 6 天准备
+
+- 成员 B 完成系统集成测试、Weka 关联规则对照、截图和异常修复。
+- 成员 A 核对系统输出与模型接口一致性，补充接口联调记录。
+- 两人冻结系统/模型/规则版本，准备第七天报告和 PPT。
+

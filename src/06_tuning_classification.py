@@ -1200,6 +1200,9 @@ def main():
             "year_min": int(train_validation["year"].min()),
             "year_max": int(train_validation["year"].max()),
             "recorded_years": int(train_validation["year"].nunique()),
+            "supported_years": sorted(
+                int(year) for year in train_validation["year"].unique()
+            ),
         },
         "validation_rows_used_for_selection": len(validation),
         "test_rows_held_out": len(test),
@@ -1244,6 +1247,10 @@ def main():
                 "type": "integer",
                 "role": "numeric",
                 "support": numeric_support["year"],
+                "allowed_values": sorted(
+                    int(year)
+                    for year in train_validation["year"].unique()
+                ),
             },
             {
                 "name": "rainfall_mm_per_year",

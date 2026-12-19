@@ -30,7 +30,30 @@
   "training_period": {
     "year_min": 1990,
     "year_max": 2011,
-    "recorded_years": 21
+    "recorded_years": 21,
+    "supported_years": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ]
   },
   "validation_rows_used_for_selection": 1752,
   "test_rows_held_out": 1185,

@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 4 天任务均已完成**。成员 A 冻结主模型与解释/稳健性结果；成员 B 只用训练期记录完成分位离散化、Apriori、去冗余和 15 条可解释关联规则。下一步进入第五天：模型加载联调与单页系统原型。
+当前状态：**成员 A 与成员 B 的第 4 天任务均已完成，成员 A 的第 5 天 Weka 对照和预测接口已完成**。Weka 3.8.6 随机森林/J48 已与 Python 主模型对照；可复用预测接口和三例演示已通过 7 项自动化测试。成员 B 可据此完成第五天单页系统和后续系统测试。
 
 ## 当前进度
 
@@ -41,6 +41,10 @@
 - [x] Apriori 最小支持度 0.03 得到 92 个频繁项集；41 条候选经正提升、去冗余和排序保留 15 条
 - [x] 最终规则低产 7 条、高产 8 条，逐条记录支持度、置信度、提升度、杠杆率和确信度
 - [x] 完成规则图、阈值表、候选审计、关联规则说明与校验清单，不把关联写成因果
+- [x] 导出 4 个冻结 ARFF 文件，保持与 Python 相同的六项特征和训练/验证/测试边界
+- [x] 用 Weka 3.8.6 完成 RandomForest、J48 的验证集与测试集对照
+- [x] 完成可复用预测接口、支持范围/外推/非法输入校验和三例 CLI 演示
+- [x] 通过 7 项模型接口自动化测试，形成 Weka 清单和第五天交接单
 
 ## 项目结构
 
@@ -136,6 +140,19 @@ crop_yield_project/
 - 作物低产/高产阈值：`reports/tables/association_yield_thresholds.csv`
 - 规则图：`reports/figures/rules_lift.png`、`rules_support_confidence.png`
 - 关联规则校验清单：`evidence/association_manifest.json`
+- Weka 分类脚本：`src/08_weka_classification.py`
+- Weka ARFF：`data/weka/classification_v1/crop_yield_train.arff`、`crop_yield_validation.arff`、`crop_yield_test.arff`、`crop_yield_train_validation.arff`
+- Weka 原始日志：`data/weka/classification_v1/logs/`
+- Python/Weka 分类对比：`reports/tables/weka_comparison.csv`
+- Weka 逐实例预测：`reports/tables/weka_predictions.csv`
+- 工具对比图：`reports/figures/weka_model_comparison.png`
+- Weka 对照说明：`docs/weka_comparison.md`
+- Weka 清单：`evidence/weka_comparison_manifest.json`
+- 预测接口：`src/model_interface.py`
+- 三例演示：`predict_demo.py`
+- 接口说明：`docs/model_interface.md`
+- 接口测试：`tests/test_model_interface.py`
+- 第五天交接单：`docs/day5_handoff.md`
 
 ## 复现数据准备
 
@@ -151,9 +168,14 @@ python src/04_classification.py
 python src/05_clustering.py
 python src/06_tuning_classification.py
 python src/07_association_rules.py
+python src/08_weka_classification.py --weka-jar "C:/path/to/weka.jar"
+python predict_demo.py
+python tests/test_model_interface.py
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
+
+Weka 对照需要 Java 21 和官方 Weka 3.8.6。`weka.jar` 不提交进项目仓库，运行时通过 `--weka-jar` 或环境变量 `WEKA_JAR` 指定；所用版本、SHA-1/SHA-256、命令和日志已写入 `evidence/weka_comparison_manifest.json`。
 
 ## 数据口径
 
@@ -165,5 +187,5 @@ python src/07_association_rules.py
 
 ## 下一日目标
 
-第五天成员 A 继续提供冻结模型接口、预测示例和 Weka 对照材料，支持系统联调。成员 B 以 `main_model_v1`、国家聚类类别和 `association_v1` 规则构建单页 Streamlit 原型，实际测试正常、极端、非法输入并保存截图；Weka 关联规则复核按八天计划在原型之后完成。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 1990—2011 年输入开放，未知国家必须提示不支持。
+第六天成员 B 完成单页 Streamlit 应用集成、Weka 关联规则复核和正常/极端/非法输入测试，保存截图并回报接口一致性；成员 A 支持联调，核对系统输出与 `predict_demo.py`、模型元数据和测试记录一致。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 21 个有记录年份开放，未知国家与不支持年份必须拒绝。
 

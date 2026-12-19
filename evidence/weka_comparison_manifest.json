@@ -1,0 +1,238 @@
+{
+  "weka_comparison_version": "weka_classification_v1",
+  "generated_on": "2026-12-19",
+  "script": "src/08_weka_classification.py",
+  "inputs": {
+    "clean_data": "data/processed/crop_yield_clean.csv",
+    "clean_data_sha256": "3ce7c35f144ee1edaeec71bfaeaded2d911b58fd08c5d3de903e92aa64d41d11",
+    "labels": "data/processed/modeling_labels_v1.csv",
+    "labels_sha256": "c02707a8af767df7a4178b38e3fae7961126f84c6560b4e9ab37289e497b5588"
+  },
+  "weka": {
+    "version": "3.8.6",
+    "jar_path_at_run": "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\work\\tools\\weka\\weka-3-8-6\\weka-3-8-6\\weka.jar",
+    "jar_sha1": "e3efde5c09eafa1968cb49506acdcbee852573eb",
+    "jar_sha256": "b89ae14ee7bf97627b07e8a932b3bebcd3a1288d2d25ebb348a04326f7cd0fd9",
+    "official_zip_sha1": "08c9c88f24fa26db875853dfc43e349e7dd7ba52",
+    "official_source_url": "https://downloads.sourceforge.net/project/weka/weka-3-8/3.8.6/weka-3-8-6.zip",
+    "java_version": "21.0.6",
+    "jvm_options": [
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "-Dfile.encoding=UTF-8"
+    ]
+  },
+  "arff": {
+    "feature_attributes": [
+      "country",
+      "crop",
+      "year",
+      "rainfall_mm_per_year",
+      "pesticides_tonnes",
+      "avg_temp"
+    ],
+    "class_attribute": "low_yield_risk {0,1}",
+    "encoding": "UTF-8",
+    "files": {
+      "crop_yield_train.arff": {
+        "rows": 10193,
+        "size_bytes": 485617,
+        "sha256": "b090a4e122bce7fe9dcdb6d080931b7783a9274aa30dae10035998f3ade752cc"
+      },
+      "crop_yield_validation.arff": {
+        "rows": 1752,
+        "size_bytes": 85546,
+        "sha256": "000ee3f651d3fb246f54a45bf9842b33b6e37576c84a91d51946414aaacb70fd"
+      },
+      "crop_yield_test.arff": {
+        "rows": 1185,
+        "size_bytes": 58595,
+        "sha256": "b9ece644bb503a611d6c562164d962f86b283c1a6deda489b574bb04b08e1677"
+      },
+      "crop_yield_train_validation.arff": {
+        "rows": 11945,
+        "size_bytes": 569703,
+        "sha256": "d945f9e4206139c8abb8aeb62fb7b0fcf00e4646fa09657d65d7710f5ac506d4"
+      }
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "weka_random_forest_validation",
+      "algorithm": "RandomForest (Weka)",
+      "weka_class": "weka.classifiers.trees.RandomForest",
+      "options": [
+        "-I",
+        "300",
+        "-K",
+        "2",
+        "-M",
+        "2",
+        "-S",
+        "42",
+        "-num-slots",
+        "1",
+        "-depth",
+        "0"
+      ],
+      "training_split": "train",
+      "evaluation_split": "validation",
+      "command": [
+        "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\work\\tools\\weka\\weka-3-8-6\\weka-3-8-6\\weka.jar",
+        "weka.classifiers.trees.RandomForest",
+        "-t",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_train.arff",
+        "-T",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_validation.arff",
+        "-I",
+        "300",
+        "-K",
+        "2",
+        "-M",
+        "2",
+        "-S",
+        "42",
+        "-num-slots",
+        "1",
+        "-depth",
+        "0",
+        "-classifications",
+        "weka.classifiers.evaluation.output.prediction.CSV -p first-last -distribution"
+      ],
+      "elapsed_seconds": 4.170502499999884,
+      "log_file": "data/weka/classification_v1/logs/weka_random_forest_validation.log"
+    },
+    {
+      "experiment_id": "weka_j48_validation",
+      "algorithm": "J48 (Weka)",
+      "weka_class": "weka.classifiers.trees.J48",
+      "options": [
+        "-C",
+        "0.25",
+        "-M",
+        "2"
+      ],
+      "training_split": "train",
+      "evaluation_split": "validation",
+      "command": [
+        "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\work\\tools\\weka\\weka-3-8-6\\weka-3-8-6\\weka.jar",
+        "weka.classifiers.trees.J48",
+        "-t",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_train.arff",
+        "-T",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_validation.arff",
+        "-C",
+        "0.25",
+        "-M",
+        "2",
+        "-classifications",
+        "weka.classifiers.evaluation.output.prediction.CSV -p first-last -distribution"
+      ],
+      "elapsed_seconds": 2.8657883999999285,
+      "log_file": "data/weka/classification_v1/logs/weka_j48_validation.log"
+    },
+    {
+      "experiment_id": "weka_random_forest_test",
+      "algorithm": "RandomForest (Weka)",
+      "weka_class": "weka.classifiers.trees.RandomForest",
+      "options": [
+        "-I",
+        "300",
+        "-K",
+        "2",
+        "-M",
+        "2",
+        "-S",
+        "42",
+        "-num-slots",
+        "1",
+        "-depth",
+        "0"
+      ],
+      "training_split": "train_validation",
+      "evaluation_split": "test",
+      "command": [
+        "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\work\\tools\\weka\\weka-3-8-6\\weka-3-8-6\\weka.jar",
+        "weka.classifiers.trees.RandomForest",
+        "-t",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_train_validation.arff",
+        "-T",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_test.arff",
+        "-I",
+        "300",
+        "-K",
+        "2",
+        "-M",
+        "2",
+        "-S",
+        "42",
+        "-num-slots",
+        "1",
+        "-depth",
+        "0",
+        "-classifications",
+        "weka.classifiers.evaluation.output.prediction.CSV -p first-last -distribution"
+      ],
+      "elapsed_seconds": 3.564631699999836,
+      "log_file": "data/weka/classification_v1/logs/weka_random_forest_test.log"
+    },
+    {
+      "experiment_id": "weka_j48_test",
+      "algorithm": "J48 (Weka)",
+      "weka_class": "weka.classifiers.trees.J48",
+      "options": [
+        "-C",
+        "0.25",
+        "-M",
+        "2"
+      ],
+      "training_split": "train_validation",
+      "evaluation_split": "test",
+      "command": [
+        "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\work\\tools\\weka\\weka-3-8-6\\weka-3-8-6\\weka.jar",
+        "weka.classifiers.trees.J48",
+        "-t",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_train_validation.arff",
+        "-T",
+        "C:\\Users\\wmh\\Documents\\Codex\\2026-12-15\\new-chat\\outputs\\crop_yield_project\\data\\weka\\classification_v1\\crop_yield_test.arff",
+        "-C",
+        "0.25",
+        "-M",
+        "2",
+        "-classifications",
+        "weka.classifiers.evaluation.output.prediction.CSV -p first-last -distribution"
+      ],
+      "elapsed_seconds": 2.1379143999999997,
+      "log_file": "data/weka/classification_v1/logs/weka_j48_test.log"
+    }
+  ],
+  "outputs": {
+    "comparison": "reports/tables/weka_comparison.csv",
+    "predictions": "reports/tables/weka_predictions.csv",
+    "figure": "reports/figures/weka_model_comparison.png",
+    "logs": "data/weka/classification_v1/logs"
+  },
+  "protocol_notes": [
+    "Validation experiments fit on train and evaluate on validation.",
+    "Test experiments fit on train+validation and evaluate on test.",
+    "Python reference rows come from the frozen Day-4 model outputs.",
+    "Metrics for Weka predictions are recomputed from its exported per-instance predicted labels and class-1 distribution.",
+    "Weka uses nominal country/crop and raw numeric variables; Python uses one-hot, log1p pesticides and scaling.",
+    "Weka RandomForest and J48 do not use Python class weighting or the frozen 0.68 threshold; differences are expected."
+  ]
+}
