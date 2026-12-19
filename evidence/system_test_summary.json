@@ -1,0 +1,46 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "by_group": {
+    "extreme": {
+      "total": 2,
+      "passed": 2
+    },
+    "illegal": {
+      "total": 8,
+      "passed": 8
+    },
+    "normal": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "all_interface_payloads_equal": true,
+  "all_non_causal_statements_present": true,
+  "normal_probability_examples": [
+    {
+      "test_id": "N01",
+      "low_yield_probability": 0.9960136087967602,
+      "predicted_low_yield": true
+    },
+    {
+      "test_id": "N02",
+      "low_yield_probability": 0.003557033748959404,
+      "predicted_low_yield": false
+    }
+  ],
+  "extreme_probability_examples": [
+    {
+      "test_id": "E01",
+      "low_yield_probability": 0.03505538732378749,
+      "predicted_low_yield": false
+    },
+    {
+      "test_id": "E02",
+      "low_yield_probability": 0.8514614756970619,
+      "predicted_low_yield": true
+    }
+  ],
+  "output": "reports/tables/system_tests.csv"
+}

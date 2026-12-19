@@ -2,7 +2,7 @@
 
 本项目是两人小组的数据挖掘应用开发项目，使用 Kaggle 数据集 `patelris/crop-yield-prediction-dataset`。目标是把气候、农业投入和作物产量数据组织成可复现的分析流水线，并通过低产风险分类、国家画像聚类、关联规则和应用系统形成可解释的稳产决策支持结果。
 
-当前状态：**成员 A 与成员 B 的第 4 天任务均已完成，成员 A 的第 5 天 Weka 对照和预测接口已完成**。Weka 3.8.6 随机森林/J48 已与 Python 主模型对照；可复用预测接口和三例演示已通过 7 项自动化测试。成员 B 可据此完成第五天单页系统和后续系统测试。
+当前状态：**成员 A 与成员 B 的第 5 天任务均已完成**。A 的 Weka 对照与真实模型接口已接通 B 的单页 Streamlit 原型；应用在同一次评估中展示未校准低产风险分数、C1–C4 国家群体、同向/反向规则与风险提示。12 项系统测试和 20 项自动化测试全部通过，真实浏览器首页与结果截图已保存。
 
 ## 当前进度
 
@@ -45,6 +45,11 @@
 - [x] 用 Weka 3.8.6 完成 RandomForest、J48 的验证集与测试集对照
 - [x] 完成可复用预测接口、支持范围/外推/非法输入校验和三例 CLI 演示
 - [x] 通过 7 项模型接口自动化测试，形成 Weka 清单和第五天交接单
+- [x] 成员 B 加载 A 的真实 `main_model_v1.joblib`，校验 SHA-256 与元数据一致并复用 `predict_or_error`
+- [x] 完成单页 Streamlit 输入、风险分数、国家群体、规则匹配、外推警告、错误状态和非因果提示
+- [x] 正常 2、极端 2、非法 8 共 12 项系统测试全部通过，模型载荷与直接接口逐项一致
+- [x] A 接口 7 项、B 综合逻辑 9 项、Streamlit AppTest 4 项，共 20 项自动化测试通过
+- [x] 真实浏览器保存 `app_home.png`、`app_result.png`，形成应用清单与使用说明
 
 ## 项目结构
 
@@ -153,10 +158,21 @@ crop_yield_project/
 - 接口说明：`docs/model_interface.md`
 - 接口测试：`tests/test_model_interface.py`
 - 第五天交接单：`docs/day5_handoff.md`
+- 单页应用：`src/app.py`
+- 综合逻辑：`src/application_logic.py`
+- 系统测试脚本：`src/09_system_tests.py`
+- 应用证据汇总：`src/10_build_app_evidence.py`
+- 综合逻辑测试：`tests/test_application_logic.py`
+- Streamlit 页面测试：`tests/test_streamlit_app.py`
+- 系统测试表：`reports/tables/system_tests.csv`
+- 系统测试摘要：`evidence/system_test_summary.json`
+- 应用清单：`evidence/app_manifest.json`
+- 应用截图：`reports/screenshots/app_home.png`、`app_result.png`
+- 使用说明：`docs/system_usage.md`
 
 ## 复现数据准备
 
-项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy；分类与调优需要 scikit-learn、SciPy、joblib 和 matplotlib。
+项目使用 Python 3.10 及以上版本。第一日脚本只依赖 Python 标准库；生成合并证据图需要 Pillow；数据清洗需要 pandas 和 numpy；分类与调优需要 scikit-learn、SciPy、joblib 和 matplotlib；单页系统运行需要 Streamlit 1.68。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -171,6 +187,9 @@ python src/07_association_rules.py
 python src/08_weka_classification.py --weka-jar "C:/path/to/weka.jar"
 python predict_demo.py
 python tests/test_model_interface.py
+python src/09_system_tests.py
+streamlit run src/app.py
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 `evidence/kaggle_dataset_page.png` 是通过浏览器捕获的 Kaggle 原页面截图。`kaggle_qualification_evidence.png` 保留该截图并在下方附加 API 元数据和本地 CSV 校验结果，便于报告直接引用。
@@ -187,5 +206,5 @@ Weka 对照需要 Java 21 和官方 Weka 3.8.6。`weka.jar` 不提交进项目�
 
 ## 下一日目标
 
-第六天成员 B 完成单页 Streamlit 应用集成、Weka 关联规则复核和正常/极端/非法输入测试，保存截图并回报接口一致性；成员 A 支持联调，核对系统输出与 `predict_demo.py`、模型元数据和测试记录一致。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 21 个有记录年份开放，未知国家与不支持年份必须拒绝。
+第六天成员 B 在同一训练事务上做 Weka 关联规则复核并解释差异，核对新终端启动、系统与冻结模型/聚类/规则的一致性并形成冻结输出清单与演示备份；成员 A 核对系统输出与 `predict_demo.py`、模型元数据和测试记录一致。所有报告和系统继续只引用冻结结果；主模型只对训练期支持的 100 个国家和 21 个有记录年份开放，未知国家与不支持年份必须拒绝。
 

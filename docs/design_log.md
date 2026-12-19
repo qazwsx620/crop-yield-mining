@@ -409,6 +409,12 @@
 | 成员 A | 提供正常、极端、非法三个 CLI 示例并补充接口说明 | `predict_demo.py`、`docs/model_interface.md` |
 | 成员 A | 编写并运行 7 项模型接口自动化测试 | `tests/test_model_interface.py`，7 项全部通过 |
 | 成员 A | 形成 Weka 校验清单与第五天交接单 | `evidence/weka_comparison_manifest.json`、`docs/day5_handoff.md` |
+| 成员 B | 同步第五天模型接口、元数据、交接单与真实主模型文件，校验31 MB模型 SHA-256 与元数据一致 | `models/main_model_v1.joblib`、`src/model_interface.py` |
+| 成员 B | 编写脱离界面的综合逻辑，接入模型、C1–C4国家群体、15条规则匹配、同向/反向规则区分与风险提示 | `src/application_logic.py` |
+| 成员 B | 完成单页 Streamlit 原型、主题配置、支持集控件、结果/警告/拒绝状态与非因果声明 | `src/app.py`、`.streamlit/config.toml`、`docs/system_usage.md` |
+| 成员 B | 运行A接口7项、B综合逻辑9项、Streamlit AppTest 4项，共20项全部通过 | `tests/test_model_interface.py`、`tests/test_application_logic.py`、`tests/test_streamlit_app.py` |
+| 成员 B | 完成正常2、极端2、非法8共12项三组系统测试，逐项与直接模型接口输出比对 | `reports/tables/system_tests.csv`、`evidence/system_test_summary.json` |
+| 成员 B | 启动真实 Streamlit 服务，用无头 Edge 完成输入、提交和页面文本核对，保存完整首页与结果截图 | `reports/screenshots/app_home.png`、`app_result.png`、`evidence/app_manifest.json` |
 
 ### Weka 分类对照结果
 
@@ -451,12 +457,49 @@
 5. 合法有限数值超范围时返回外推警告而非静默正常预测；负降雨/负农药和非数值直接拒绝。
 6. 界面必须同时显示风险分数未校准、模型版本、阈值 0.68 和非因果声明。
 
+### 成员 B 第五天系统集成记录
+
+#### 范围与输入回执
+
+- 已同步 A 的 `9cb3cb8`：模型接口 `src/model_interface.py`、`main_model_v1` 元数据/模式、`docs/model_interface.md`、`docs/day5_handoff.md`、Weka 分类对照和接口测试。A 的 Weka 分类结果仍是分类工具对照，不等于 B 的关联规则 Weka 复核；后者按原计划留待第6天。
+- 真实主模型 `models/main_model_v1.joblib` 为30,997,376字节，SHA-256 `92a23b54…953f` 与 `model_metadata_v1.json` 的 `artifact_sha256` 完全一致。模型是训练+验证重训的完整预处理+ExtraTrees流水线，B 不重写编码、标准化或 `log1p`。
+- A 提供的 `tests/test_model_interface.py` 7项在本机真实模型上全部通过；正常 Eritrea/Maize/2009 风险分数0.9960136088，极端 Brazil/Cassava/2011 分数0.0350553873并返回三条外推警告。
+
+#### 实现与真实问题
+
+1. **两层代码边界。** `src/application_logic.py` 负责调用 `predict_or_error`、查询冻结国家群体、按训练期阈值把原始输入映射为 R/P/T 规则项、查找完整满足前件的规则、分开同向与反向规则、组织风险提示；`src/app.py` 只做 Streamlit 展示。综合层可脱离浏览器独立测试。
+2. **输入限制来自冻结元数据。** 国家下拉100个支持国家不含 Sudan；作物10种；年份仅 1990–2002、2004–2011 共21个，不含2003与2012+。数值控件不设上下限以允许测试负值和高端外推，合法性统一交由 A 的接口判断，应用不绕过它。
+3. **模型/群体/规则合并口径。** 模型达到阈值0.68时只写“低产风险相对较高”，未达到时只写“未识别为低产风险”，不写确定结论或保证高产。C1–C4群体来自B第三天冻结分配与画像，不随输入年份重训。规则只展示前件全部命中的最终规则，并优先展示与模型方向一致者；方向相反但前件也命中的规则放到折叠区透明说明，不混入默认风险提示。
+4. **失效尝试与修正。** 隔离运行目录最初缺少 Streamlit/SciPy/scikit-learn 等；在工作区隔离目录按 `requirements.txt` 固定版本安装并把 `streamlit==1.68.0` 补入项目依赖。Streamlit AppTest 首次运行提示 `use_container_width` 已弃用，将按钮与 dataframe 改为 `width="stretch"` 后复跑通过。真实服务通过工作区安装首次启动时开发模式与自定义端口冲突，测试命令补充 `--global.developmentMode false`；正常 `pip install` 环境使用文档中的 `streamlit run src/app.py` 即可。
+5. **截图截断问题。** 首轮浏览器截图视口1460×1040，结果页检查发现 Streamlit 内部滚动高度为1443而视口仅1040，直接截图会漏掉下半部分。改为读取 `[data-testid="stMain"]` 的完整内容高度后重拍：首页1460×1069，结果页1460×1455；重新检查页面文本包含99.6%、0.68、main_model_v1、C3群体、R09、未校准和非因果声明。
+6. **大模型下载中断。** 30.99 MB joblib 通过单次 raw 连接多次超时；使用固定 Range 分段续传后得到完整文件，最终大小和 SHA-256与远端元数据一致。下载中的 `.part` 与临时缓存不进入项目或截图。
+
+#### 三组系统测试结果
+
+| 组别 | 用例数 | 通过 | 关键结果 |
+|---|---:|---:|---|
+| 正常 | 2 | 2 | N01 Eritrea：0.9960136088、低产风险、C3、同向 R09；N02 India：0.0035570337、未识别低产、C1、同向 R04/R13、另有反向 R14仅透明折叠 |
+| 极端 | 2 | 2 | E01 Brazil三数值超范围：0.0350553873、未识别低产、C1、R13、三项外推警告；E02 Eritrea降雨4000：0.8514614757、低产风险、C3、R09、仅降雨外推警告 |
+| 非法 | 8 | 8 | Sudan、2012、2003、负降雨、负农药、非数值、缺字段、NaN 全部拒绝并返回对应错误码；无概率、无群体、无规则 |
+
+系统测试共12项全部通过；每项综合结果的 `prediction` 都与直接调用 `predict_or_error(record)` 的字典完全相等，说明模型部分没有被界面重算或篡改。`reports/tables/system_tests.csv` 保存输入JSON、实际概率、状态、错误码、群体、同向/反向规则、警告和通过标记。
+
+#### 自动化与页面验收
+
+- A 接口测试7项、B 综合逻辑测试9项、Streamlit AppTest 4项，共 **20项全部通过**。综合逻辑覆盖支持范围、正常综合结果、极端外推、未知国家、超年份、缺失年份、负值、非数值、NaN、缺字段、100国群体完整性和规则完整前件匹配。
+- Streamlit AppTest 实际运行 `src/app.py`，验证首页组件与选项、正常提交显示99.6%/0.68/C3/R09、极端提交显示3项警告与3.5%结果且仍给C1/R13、负降雨显示 `NEGATIVE_VALUE_NOT_ALLOWED` 且无部分指标或规则表。
+- 实际 Uvicorn/Streamlit 服务于本地8517端口启动；无头 Edge 完成打开、等待首页、点击“评估低产风险”、等待结果并核对7项关键文本。两张截图来自真实渲染。
+- `evidence/app_manifest.json` 9项校验全部为真：模型哈希、资产存在、系统测试、三组覆盖、接口载荷一致、支持选项受限、截图完整、未校准声明、非因果声明。
+
+#### 本日边界与第6天准备
+
+- 本日完成 B6 单页原型、三组输入与截图；没有把 Weka 关联规则复核写成已完成。
+- 第6天：按同一训练事务做 Weka 关联分析对照并解释差异；复核A全新终端启动、系统与冻结规则/聚类/模型一致性的最终冻结清单；如有界面问题只修复并重跑相关测试。
+
 ### 待成员 B 完成
 
-- 第五/六天按 `docs/day5_handoff.md` 将 `predict_or_error` 接入单页 Streamlit。
-- 完成正常、极端、非法输入测试，验证与 `predict_demo.py` 输出一致。
-- 完成 Weka 关联规则复核和系统截图。
-- 在界面落实支持国家/年份下拉限制、错误/警告状态与非因果声明。
+- 第五天模型接入、正常/极端/非法测试、界面限制、截图和非因果声明已完成，见上。
+- 仍待第6天完成 Weka 关联规则复核、最终系统冻结与答辩用演示备份检查。
 
 ### 第 6 天准备
 

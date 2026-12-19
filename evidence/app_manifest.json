@@ -1,0 +1,303 @@
+{
+  "app_version": "app_v1",
+  "generated_at": "2026-12-19T21:18:16+08:00",
+  "owner": "成员 B",
+  "framework": "Streamlit single-page app",
+  "start_command": "streamlit run src/app.py",
+  "local_url": "http://localhost:8501",
+  "model_version": "main_model_v1",
+  "model_artifact_sha256": "92a23b54c57bac28e4f0c4b0d92217f717d6f48dfdddfb6a4ce08c6aba39953f",
+  "model_hash_matches_metadata": true,
+  "decision_threshold": 0.68,
+  "probability_calibrated": false,
+  "non_causal_statement": "本页面展示历史数据驱动的统计风险与共现模式，不是因果关系、田间诊断、农事处方、信贷保险依据或对单个农户的自动决策。",
+  "supported_scope": {
+    "countries": 100,
+    "country_names": [
+      "Albania",
+      "Algeria",
+      "Angola",
+      "Argentina",
+      "Armenia",
+      "Australia",
+      "Austria",
+      "Azerbaijan",
+      "Bahamas",
+      "Bahrain",
+      "Bangladesh",
+      "Belarus",
+      "Belgium",
+      "Botswana",
+      "Brazil",
+      "Bulgaria",
+      "Burkina Faso",
+      "Burundi",
+      "Cameroon",
+      "Canada",
+      "Central African Republic",
+      "Chile",
+      "Colombia",
+      "Croatia",
+      "Denmark",
+      "Dominican Republic",
+      "Ecuador",
+      "Egypt",
+      "El Salvador",
+      "Eritrea",
+      "Estonia",
+      "Finland",
+      "France",
+      "Germany",
+      "Ghana",
+      "Greece",
+      "Guatemala",
+      "Guinea",
+      "Guyana",
+      "Haiti",
+      "Honduras",
+      "Hungary",
+      "India",
+      "Indonesia",
+      "Iraq",
+      "Ireland",
+      "Italy",
+      "Jamaica",
+      "Japan",
+      "Kazakhstan",
+      "Kenya",
+      "Latvia",
+      "Lebanon",
+      "Lesotho",
+      "Libya",
+      "Lithuania",
+      "Madagascar",
+      "Malawi",
+      "Malaysia",
+      "Mali",
+      "Mauritania",
+      "Mauritius",
+      "Mexico",
+      "Montenegro",
+      "Morocco",
+      "Mozambique",
+      "Namibia",
+      "Nepal",
+      "Netherlands",
+      "New Zealand",
+      "Nicaragua",
+      "Niger",
+      "Norway",
+      "Pakistan",
+      "Papua New Guinea",
+      "Peru",
+      "Poland",
+      "Portugal",
+      "Qatar",
+      "Romania",
+      "Rwanda",
+      "Saudi Arabia",
+      "Senegal",
+      "Slovenia",
+      "South Africa",
+      "Spain",
+      "Sri Lanka",
+      "Suriname",
+      "Sweden",
+      "Switzerland",
+      "Tajikistan",
+      "Thailand",
+      "Tunisia",
+      "Turkey",
+      "Uganda",
+      "Ukraine",
+      "United Kingdom",
+      "Uruguay",
+      "Zambia",
+      "Zimbabwe"
+    ],
+    "country_sudan_present": false,
+    "crops": 10,
+    "supported_years": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ],
+    "year_2003_present": false,
+    "year_2012_or_later_present": false
+  },
+  "frozen_assets": [
+    {
+      "path": "models/main_model_v1.joblib",
+      "exists": true,
+      "size_bytes": 30997376,
+      "sha256": "92a23b54c57bac28e4f0c4b0d92217f717d6f48dfdddfb6a4ce08c6aba39953f"
+    },
+    {
+      "path": "models/model_metadata_v1.json",
+      "exists": true,
+      "size_bytes": 5650,
+      "sha256": "d4a548df4ee1833c505e09570e92519c6b32cf4b1756e22942c1b47e2cb65878"
+    },
+    {
+      "path": "models/feature_schema_v1.json",
+      "exists": true,
+      "size_bytes": 3708,
+      "sha256": "355bb31eb4bd4d173e92b54a809848d78fc19ced543f8f3c0bd4a4dcec3ca511"
+    },
+    {
+      "path": "reports/tables/cluster_assignments.csv",
+      "exists": true,
+      "size_bytes": 29875,
+      "sha256": "3889551e0a6916d9640c131d1abc4ada76dcbd019a678adac3999d4c61e22f1a"
+    },
+    {
+      "path": "reports/tables/cluster_profile.csv",
+      "exists": true,
+      "size_bytes": 3085,
+      "sha256": "356b0b5ca85123f2a8efe852769650253d68cd85d10b08496f3706f93ac87bcb"
+    },
+    {
+      "path": "reports/tables/association_rules.csv",
+      "exists": true,
+      "size_bytes": 5000,
+      "sha256": "626e1af6d6910b501f9a08d0ce777aaad3aa6f3babdade56f1d705f407f28de9"
+    },
+    {
+      "path": "reports/tables/association_thresholds.csv",
+      "exists": true,
+      "size_bytes": 854,
+      "sha256": "ea916719c66db4a894543d31444cdee0f89d239ff8f0aaf315a2684cc136b5c3"
+    },
+    {
+      "path": "src/model_interface.py",
+      "exists": true,
+      "size_bytes": 7600,
+      "sha256": "bf24fdbe09e668577e261937393ed2b7638e3a4a99fb658b2ee23d475bfb6f87"
+    },
+    {
+      "path": "src/application_logic.py",
+      "exists": true,
+      "size_bytes": 10969,
+      "sha256": "84b0270c9b0847d974967f4ce5585999e86ce9973d2159531b0d5d9a17c85751"
+    },
+    {
+      "path": "src/app.py",
+      "exists": true,
+      "size_bytes": 17895,
+      "sha256": "24f48d7fe69ae89f962dd025c8c0e3071272cffd0cb5fec624071bb11cf54f7f"
+    },
+    {
+      "path": "src/09_system_tests.py",
+      "exists": true,
+      "size_bytes": 9937,
+      "sha256": "97f0de4982d4cf9fb739b90c9c5f4aa190fd83ea159e10a388f5d33bdfa63fe9"
+    },
+    {
+      "path": "tests/test_application_logic.py",
+      "exists": true,
+      "size_bytes": 5807,
+      "sha256": "68539f2069ff88794448db8b944eb29c170a39f8324bfe9b6927a15ad78be01d"
+    },
+    {
+      "path": "tests/test_streamlit_app.py",
+      "exists": true,
+      "size_bytes": 3692,
+      "sha256": "a079d6f0f2bacc5500be1a1a635b71e5e849547c3d026eaff45bec61dc9a66ea"
+    }
+  ],
+  "system_tests": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "by_group": {
+      "extreme": {
+        "total": 2,
+        "passed": 2
+      },
+      "illegal": {
+        "total": 8,
+        "passed": 8
+      },
+      "normal": {
+        "total": 2,
+        "passed": 2
+      }
+    },
+    "all_interface_payloads_equal": true,
+    "all_non_causal_statements_present": true,
+    "normal_probability_examples": [
+      {
+        "test_id": "N01",
+        "low_yield_probability": 0.9960136087967602,
+        "predicted_low_yield": true
+      },
+      {
+        "test_id": "N02",
+        "low_yield_probability": 0.003557033748959404,
+        "predicted_low_yield": false
+      }
+    ],
+    "extreme_probability_examples": [
+      {
+        "test_id": "E01",
+        "low_yield_probability": 0.03505538732378749,
+        "predicted_low_yield": false
+      },
+      {
+        "test_id": "E02",
+        "low_yield_probability": 0.8514614756970619,
+        "predicted_low_yield": true
+      }
+    ],
+    "output": "reports/tables/system_tests.csv"
+  },
+  "screenshots": [
+    {
+      "path": "reports/screenshots/app_home.png",
+      "exists": true,
+      "size_bytes": 384620,
+      "sha256": "549996f20e431f397eb4b925b62a6c8cdd67af7beac37d355cce2914fe85f2e8",
+      "width": 1460,
+      "height": 1069,
+      "format": "PNG"
+    },
+    {
+      "path": "reports/screenshots/app_result.png",
+      "exists": true,
+      "size_bytes": 565438,
+      "sha256": "d5a5704d0cb068eec38087476a1e610fa132ee3223bd0b4a0bf649fd2e30de29",
+      "width": 1460,
+      "height": 1455,
+      "format": "PNG"
+    }
+  ],
+  "validation": {
+    "model_artifact_hash_matches_metadata": true,
+    "all_assets_present": true,
+    "all_system_tests_passed": true,
+    "normal_extreme_illegal_groups_passed": true,
+    "interface_payloads_equal_direct_calls": true,
+    "supported_options_restricted": true,
+    "home_and_result_screenshots_present": true,
+    "probability_calibration_claim_absent": true,
+    "non_causal_statement_present_in_logic_and_app": true
+  }
+}
